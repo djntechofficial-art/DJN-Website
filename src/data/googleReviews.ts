@@ -49,7 +49,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 3,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_10_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_10.webp"
   },
   {
     "id": "g-rev-1-mayursingh",
@@ -69,7 +70,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_1_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_1_img_3.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_1_img_4.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_1.webp"
   },
   {
     "id": "g-rev-12-alimemon",
@@ -87,7 +89,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_12_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_12_img_2.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_12.webp"
   },
   {
     "id": "g-rev-4-durgaprasadrawat",
@@ -104,14 +107,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 4,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_4_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_4.webp"
   },
   {
     "id": "g-rev-157-sahilshaikh",
     "authorName": "Sahil Shaikh",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUfI9b9fbM-ao5ckvxJFDZIkCAwdj2BOrrXqLZnaEWBZCaOOG5D=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_157.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -134,7 +138,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Kishan Bhandari",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVbBo__DRG5nBH4pTaQiMtfxDXGnma6RrxxK7fdBn2oVB-qnVzY=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_2.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 8,
     "rating": 5,
@@ -159,7 +163,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Rameez Mulla",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKPpIVbXk1Uu06iu8u86aiyoWBscwg4hnGL915DCmpKPMeXEA=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_7.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 20,
     "rating": 5,
@@ -182,7 +186,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "King Rider",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocK0eU8zVgTDGbUc68ixFPoE5oGkjh7RvmOE-bhOcsCL4TR6jQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_6.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -205,7 +209,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "AQDAS AK",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVC-MotIcsHgAmohn2P-TFTJ2NXav8_ZdLz_MTozeHZrHsCLPLq=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_8.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -229,7 +233,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Ojas Vaidya",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJIx3Zii0XhVquizVnrDNI_U3HClnSj8XPWFyLlG42xNfgUQQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_71.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -262,7 +266,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 5,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_5_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_5.webp"
   },
   {
     "id": "g-rev-17-abutalha",
@@ -279,7 +284,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 3,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_17_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_17.webp"
   },
   {
     "id": "g-rev-30-rupeshbhoir",
@@ -296,7 +302,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 2,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_30_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_30.webp"
   },
   {
     "id": "g-rev-33-adityaravetkar",
@@ -313,7 +320,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 5,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_33_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_33.webp"
   },
   {
     "id": "g-rev-65-venuravindranath",
@@ -330,7 +338,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 2,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_65_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_65.webp"
   },
   {
     "id": "g-rev-69-delishafernandez",
@@ -350,7 +359,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_69_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_69_img_3.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_69_img_4.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_69.webp"
   },
   {
     "id": "g-rev-73-adeebhumayun",
@@ -367,7 +377,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 3,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_73_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_73.webp"
   },
   {
     "id": "g-rev-83-aaryapatil",
@@ -384,7 +395,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 6,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_83_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_83.webp"
   },
   {
     "id": "g-rev-220-etazazshams",
@@ -406,14 +418,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_220.webp"
   },
   {
     "id": "g-rev-40-tejjaspersonal",
     "authorName": "Tejjas Personal",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUwye1V2YUJo89EDTPoDNhz-cCY23ABCA9KVEAhWb1cSjUvSrQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_40.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 3,
     "rating": 5,
@@ -438,7 +451,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Tushar Bhoir",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocL4HpogMPn6DJkgmdtxTAMLS81PGPBq9GWOtpLWV1lUH0k_FA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_58.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 3,
     "rating": 5,
@@ -474,14 +487,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 7,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_91_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_91.webp"
   },
   {
     "id": "g-rev-142-kritikgupta",
     "authorName": "Kritik Gupta",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWRsQ76qondWfx2O5Sk0w8pRfMvtIE_w7ImmMDh59_a8tcJ42pN=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_142.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 7,
     "rating": 5,
@@ -504,7 +518,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Drashta Shelawala",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUefQFXktg3UbjcYHw1YGeXq_VjF--Em4QrYVLW16ZWFmBHsl8IxQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_181.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 8,
     "rating": 5,
@@ -527,7 +541,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "DAM TIL",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXp_etnEIqRJ2EjxJHyszaNXnGtE7dRDipJ9ngENDJBIZleYwAn=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_9.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -563,14 +577,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_11_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_11_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_11_img_3.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_11.webp"
   },
   {
     "id": "g-rev-20-rishabhpittalia",
     "authorName": "Rishabh Pittalia",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJrfILdnWvbeIW5kmpRlseseMbOrLxBqqbudL4lTLH3eH_OJw=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_20.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -594,7 +609,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Amaan Farrukh",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLcflv7iuga0lBMX64jYKACeBHE2zLvkHrvLEi8JSoSTwCwYg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_25.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -618,7 +633,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Harsh Meshram",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIln4VtK3fc_LTbodbggPV2H12vcetUQC1nsK0H_rhNLvE4yJk=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_48.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 16,
     "rating": 5,
@@ -642,7 +657,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Dhruv Thakker",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKb5iuReD0KBlZJ6xr5enWu5_yim5dsTstral0NIwDehU562GM=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_55.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -677,14 +692,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 4,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_88_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_88.webp"
   },
   {
     "id": "g-rev-94-pranavnar",
     "authorName": "Pranav Nar",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXfbNoAXMx08GQtrhUaHLeh_EFtRvHwwm3eST49ZM3s9MPz3k3PXQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_94.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -707,7 +723,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Sheetal Jogadiya",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJYairOnyTIs3Cw-zkmFfu1FtKrFfNLxA4gBFYNC44QyNCjpQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_95.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -730,7 +746,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Tanishq Padhi",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWQ4cDeoEhc3bTxq-tcZndtEg_ISsKDfjmCvYS83Ll7vSMaQHE=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_96.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -763,14 +779,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 6,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_118_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_118.webp"
   },
   {
     "id": "g-rev-129-utkarshkrishna",
     "authorName": "Utkarsh Krishna",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWtLJwdlHVYgUPx99DkCLUpbxDovCisOZyrdIWMl5I7hdBbRaM=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_129.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 6,
     "rating": 5,
@@ -793,7 +810,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Shahil Shah",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIDjyrbBytS8jkkZ0zGW-ut1MmeV6LkxV3JeWmPmNTsRgUUjQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_140.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 8,
     "rating": 5,
@@ -816,7 +833,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Apurv Jha",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUFc5s5fvWmejWpQtm8cYoajtO7Fe_rTLSb0UomCje-b-1zzKbGVQ=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_165.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 16,
     "rating": 5,
@@ -839,7 +856,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Abdullah Shaikh",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIDFVCoEZ8XVgSuA-QEA-eyZbfPXCs07ZI5wshy2JxhBKHRDNDN=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_173.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 8,
     "rating": 5,
@@ -874,14 +891,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_174_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_174_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_174_img_3.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_174.webp"
   },
   {
     "id": "g-rev-179-sonupawar",
     "authorName": "Sonu Pawar",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVJduMJWvsbz6BPUo4dP61Gl6XeLb_jh5safDIZwSMbm9iW3oV_=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_179.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -904,7 +922,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Sarthak Jadhav",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJtodsqhfy1-fSevSlq6kd17jIIiOPQ2Rk1wpFtM3Hg8lZvQNKd=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_180.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 11,
     "rating": 5,
@@ -943,14 +961,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "8 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_234.webp"
   },
   {
     "id": "g-rev-18-yugmehta",
     "authorName": "Yug Mehta",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUAB3v-FiTsMM3VZ5J2ZEodDK6yhYXSshRMxMe2gjKT2136SIdJ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_18.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -976,7 +995,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "samson dsouza",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJfV3mrJ1ytx8Nlk9sOeSTgdx1h2fYb6F-xYHAc6HIHdKKm0w=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_22.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -1002,7 +1021,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Muzammil Shaikh",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXJTkxRzUiFVrAcQfzXMTlb4uWZtD6aQKvDeQYlwkN8HNhADLItgA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_51.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -1027,7 +1046,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Sarthak Bhatia",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJGjEwK6KPtKHKwe9-Xw6l2TQgKSb_q_vqro-E-VdgAeZFGJg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_124.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -1050,7 +1069,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "owais khan",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIUIbgyuSM9PQd9v_LISXu__EkwNwNJgfk2L_aTu8QePYw-Rw=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_148.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -1085,7 +1104,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_21_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_21_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_21_img_3.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_21.webp"
   },
   {
     "id": "g-rev-31-satyamdhotre",
@@ -1102,14 +1122,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 3,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_31_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_31.webp"
   },
   {
     "id": "g-rev-38-gulamtahashildar",
     "authorName": "Gulam Tahashildar",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWYNnVtg0BlZkUdubDlMZmoc7oGvg2XYWvuO-eqzwnvA6whmxoJ=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_38.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 10,
     "rating": 5,
@@ -1132,7 +1153,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Parth Kavi",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXgibQmukoYcvlw-uVJidLu_pxr7xaXN4bdUYghTDh359PoAT9viw=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_39.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 343,
     "rating": 5,
@@ -1168,7 +1189,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_42_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_42_img_3.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_42_img_4.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_42.webp"
   },
   {
     "id": "g-rev-47-kunalbhokare",
@@ -1185,7 +1207,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 5,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_47_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_47.webp"
   },
   {
     "id": "g-rev-56-deepsutaria",
@@ -1202,7 +1225,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 7,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_56_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_56.webp"
   },
   {
     "id": "g-rev-57-navjyotsingh",
@@ -1222,7 +1246,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_57_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_57_img_3.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_57_img_4.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_57.webp"
   },
   {
     "id": "g-rev-60-shouvikmukherjee",
@@ -1240,14 +1265,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_60_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_60_img_2.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_60.webp"
   },
   {
     "id": "g-rev-66-shadabpathan",
     "authorName": "Shadab Pathan",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLVdsKjJTAzFSoZbw_8eZheoykNeF6Gu7VAB-8G4cDmW3x07w=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_66.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -1270,7 +1296,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "ASHISH MISHRA",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJ6Nfxlba0dWxljY3MPA88t9Yd85wgiikBrFPsZaeOLag-tBA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_76.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -1303,14 +1329,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 6,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_97_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_97.webp"
   },
   {
     "id": "g-rev-100-kalim",
     "authorName": "Kalim",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLO8N7hK1gVtzwSyq7Vp9oMjPiSUS1e4ZrS7OpVgAKjSlQabQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_100.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -1344,7 +1371,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_102_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_102_img_2.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_102.webp"
   },
   {
     "id": "g-rev-113-narenrathod",
@@ -1361,14 +1389,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 1,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_113_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_113.webp"
   },
   {
     "id": "g-rev-127-prudhvirajsampathirao",
     "authorName": "PRUDHVIRAJ SAMPATHIRAO",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVGa8InVfNZk0GQy-NmiG7sE0JCYnjNKSh1dxH-C968P8VFXMqLsA=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_127.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 17,
     "rating": 5,
@@ -1404,7 +1433,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_134_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_134_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_134_img_3.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_134.webp"
   },
   {
     "id": "g-rev-135-harshitaggarwal",
@@ -1421,14 +1451,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 2,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_135_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_135.webp"
   },
   {
     "id": "g-rev-139-maroofkazi",
     "authorName": "maroof kazi",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocI-jwlPaqH9fwQzGnjlZr9fnLDt6hKIDTyCq4bqLzyMsS1KTLc=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_139.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -1462,14 +1493,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 1,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_141_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_141.webp"
   },
   {
     "id": "g-rev-143-kunalchavan",
     "authorName": "Kunal Chavan",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXT-O0UVkfni_706XkHKJbVz1zRV18TMPybhjp25puvGkfESPnM=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_143.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 7,
     "rating": 5,
@@ -1493,7 +1525,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Bireswar Basak",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIwQo0YbwabCtn6awaW2QkN177p7QCeQUTnh-nS9aZYhmxiPxI=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_146.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 10,
     "rating": 5,
@@ -1516,7 +1548,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Shiva Arun",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjX1Ynlg0az3sMRl-yU5QgbxWwe9yZkQUc1hQ3zTVZquX5ejzfCG=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_150.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -1549,14 +1581,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 4,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_158_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_158.webp"
   },
   {
     "id": "g-rev-161-adityashinde",
     "authorName": "Aditya Shinde",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVvuRETqb-CxvYgUjmFopHROPM_Ffj4FRcQkTS7NPfE6G6cl4sB=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_161.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -1591,7 +1624,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_168_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_168_img_2.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_168.webp"
   },
   {
     "id": "g-rev-172-anshuldosshi",
@@ -1608,7 +1642,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 4,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_172_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_172.webp"
   },
   {
     "id": "g-rev-253-devankmali",
@@ -1630,7 +1665,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_253.webp"
   },
   {
     "id": "g-rev-26-akki7ab",
@@ -1649,7 +1685,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_26_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_26_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_26_img_3.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_26.webp"
   },
   {
     "id": "g-rev-41-deepakkushwaha",
@@ -1669,7 +1706,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_41_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_41_img_3.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_41_img_4.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_41.webp"
   },
   {
     "id": "g-rev-72-mayurbhalara",
@@ -1686,7 +1724,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 2,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_72_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_72.webp"
   },
   {
     "id": "g-rev-77-binoddas",
@@ -1706,7 +1745,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_77_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_77_img_3.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_77_img_4.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_77.webp"
   },
   {
     "id": "g-rev-99-premgaikwad",
@@ -1723,7 +1763,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 1,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_99_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_99.webp"
   },
   {
     "id": "g-rev-105-parasramcharan",
@@ -1740,7 +1781,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 7,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_105_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_105.webp"
   },
   {
     "id": "g-rev-106-mizanshaikh",
@@ -1760,7 +1802,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_106_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_106_img_3.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_106_img_4.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_106.webp"
   },
   {
     "id": "g-rev-108-jaychourasiya",
@@ -1778,7 +1821,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_108_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_108_img_2.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_108.webp"
   },
   {
     "id": "g-rev-128-bhaveshrajpurohit",
@@ -1795,7 +1839,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 2,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_128_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_128.webp"
   },
   {
     "id": "g-rev-149-varunkasar",
@@ -1814,7 +1859,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_149_img_1.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_149_img_2.webp",
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_149_img_3.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_149.webp"
   },
   {
     "id": "g-rev-196-akshaywagh",
@@ -1831,7 +1877,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "helpfulCount": 7,
     "photos": [
       "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/reviews/review_196_img_1.webp"
-    ]
+    ],
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_196.webp"
   },
   {
     "id": "g-rev-199-amaansayed",
@@ -1845,7 +1892,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-12-05T17:07:17.682Z",
     "text": "Best service in Mumbai…fixed my playstation 5 in a day..…cost is also worth it…friendly staff….THE BEST",
     "categoryTag": "Console Repair & Service",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_199.webp"
   },
   {
     "id": "g-rev-200-stevesequeira",
@@ -1859,7 +1907,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-12-03T09:07:16.682Z",
     "text": "Had a great experience purchasing my PS5 1TB from DJN Tech! Excellent service, smooth buying experience and a great deal at ₹57,000. Highly recommended for anyone looking to buy gaming consoles for good rates and better quality!",
     "categoryTag": "PlayStation 5 & Gear",
-    "helpfulCount": 4
+    "helpfulCount": 4,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_200.webp"
   },
   {
     "id": "g-rev-3-sohailkhan",
@@ -1873,7 +1922,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-11-29T09:10:33.682Z",
     "text": "Great experience with DJN Tech! Purchased games from this seller and had a really good experience. The games were in good condition, and the overall service was smooth and reliable. The seller is helpful and provides a good experience for gaming enthusiasts. Definitely recommended for PlayStation gamers. Will surely consider buying again!",
     "categoryTag": "Pre-Owned Games & Discs",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_3.webp"
   },
   {
     "id": "g-rev-80-xilverwolf",
@@ -1887,7 +1937,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-11-29T09:09:16.682Z",
     "text": "Best man in town for your gaming needs❤️🫡 …",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_80.webp"
   },
   {
     "id": "g-rev-201-nimeshshah",
@@ -1906,7 +1957,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks sir 🙏",
       "relativeTime": "a week ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_201.webp"
   },
   {
     "id": "g-rev-13-samarjyoti",
@@ -1920,7 +1972,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-11-22T09:10:23.682Z",
     "text": "Brother has a really good way of dealing. Best deals and best quality pre-owned discs. Gives best prices on selling and exchanges as well.",
     "categoryTag": "Pre-Owned Games & Discs",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_13.webp"
   },
   {
     "id": "g-rev-15-imranansari",
@@ -1934,7 +1987,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-11-22T09:10:21.682Z",
     "text": "The deal was very crystal clear and smooth. The entire deal was done within 15 mins. And recieved the payment aswell in that time. One of the quickest deal i have ever done.",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_15.webp"
   },
   {
     "id": "g-rev-202-mihikashah",
@@ -1953,7 +2007,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks mam...",
       "relativeTime": "2 weeks ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_202.webp"
   },
   {
     "id": "g-rev-28-sidharthnair",
@@ -1967,14 +2022,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-11-08T09:10:08.682Z",
     "text": "Had a great experience selling my PS4 - Fat here. Quick response and smooth deal without any hassles.",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 7
+    "helpfulCount": 7,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_28.webp"
   },
   {
     "id": "g-rev-14-omkarchiplunkar",
     "authorName": "Omkar Chiplunkar",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWBb95OFEAIt7PeR1hOFO1T1-KdPYjK1WO9Fw1rC4YQ5D6YVb8AXw=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_14.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -2001,14 +2057,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-11-06T09:10:17.682Z",
     "text": "Had a very good experience with DJN Tech recently while selling my gaming console.. it's a Genuine shop offering very good prices .. And the owner is humble, responsive and polite !\nThey deal in both buying as well as selling, I will surely try them again, now that I want to buy another different gaming console ..\n\nDefinitely Recommend for sure 👍",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 5
+    "helpfulCount": 5,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_19.webp"
   },
   {
     "id": "g-rev-45-rampandey",
     "authorName": "Ram Pandey",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWbS9kmXxVXwIkWT1su0z5LCAxrEkHxpScKdOATnOTq8XGPsT1u=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_45.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 25,
     "rating": 5,
@@ -2028,7 +2085,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Gaurav Jain",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWUkMuYQTGgUviHCYq5Q0U1rOvRRSN_bLClFUkwEMNMP5-Gg9Qb=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_46.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -2048,7 +2105,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Yuvraj Shingte",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUF_t2EmUHDVtTO08fYPIvQlzgbOTAn07JQluyOCfSrgcMnMXI=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_81.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -2068,7 +2125,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Pulse Wave Lighting",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVljPXOp2SvnA965DStNwJt3yr6PEBel3vMUOoV5XH0_O6_MV8=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_159.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -2100,14 +2157,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "a month ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_203.webp"
   },
   {
     "id": "g-rev-32-usmankhan",
     "authorName": "Usman Khan",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVQigSaQfVkUtWBVV8zg3SAkEqOYzUMNi3LSFAb7jsoOHRSCtDC=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_32.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -2127,7 +2185,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Euan Sequeira",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVmyQWWwkT_6xB5DkGRYYy4vIIoRZk69O1ft9_8mnd8DMDrNiIc1Q=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_44.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -2147,7 +2205,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Haransh Kochhar",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJMTk8re3NlIMsisFukwC0vzxulxT_Wv0lrSAMySjdFPuOpTOs=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_52.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -2167,7 +2225,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Darshan Ajugya",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKPjIoaT7fIw56VnnFcAWBsFyChObdau_9mAoBAG0XVnkKvfg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_61.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -2187,7 +2245,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Furqan Hasanfatta",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKe_7Kr0eeH3LQ-NvjSeWwnqNN3yQeRf8fvS5vKSrFmCtvT3Q=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_63.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -2207,7 +2265,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "SAB S",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjX7rkkSqNb2LklqCY36NJWuBKwP6Qdiv6hu5Vt9337_VHe7eHji=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_92.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 6,
     "rating": 5,
@@ -2227,7 +2285,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "The Abhay Games",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVKSUyrl3yvJt-AzsHXAO2YM896QG0mQsCao74TrRpvJO18DNzKaw=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_130.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 21,
     "rating": 5,
@@ -2247,7 +2305,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Abhishek Shetty",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUb_UjAScBgBe9fEVLmR3CeaSFpgvlh4SCb30leA18z9HirStSo=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_169.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 3,
     "rating": 5,
@@ -2267,7 +2325,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Maroof Khan",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUle1y3GeOssg1quOrSHbw8XTImpT0aaSoJmZ9NiT9pSeaowq4-7w=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_187.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -2299,7 +2357,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "2 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_204.webp"
   },
   {
     "id": "g-rev-205-shahidaeranpurwala",
@@ -2318,7 +2377,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "3 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_205.webp"
   },
   {
     "id": "g-rev-206-adilkhan",
@@ -2337,14 +2397,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "3 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_206.webp"
   },
   {
     "id": "g-rev-29-gauravraut",
     "authorName": "Gaurav Raut",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjW2xUKQDH_E8YvjlTYkgJR8K0gaLaefwgz8nq0PrEp8CRg7eBo=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_29.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -2364,7 +2425,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Ojas Narvekar",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjU-2-45_9Isc_0g6fuztj3JsQmydc4fe6UnpubggqoJzbhDSYNB=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_35.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -2384,7 +2445,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Lakshya Shah",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXAtNHNJX7KLUF-WqX09B2wuOuHslfay0XMLll29cgDWZzDt1v_=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_37.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 19,
     "rating": 5,
@@ -2404,7 +2465,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Nikhil Mhatre",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVkxpZfMmOvOypzPY9jTXy0sNOyqmniXDjommk7Ov1re1RBBAk=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_50.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 3,
     "rating": 5,
@@ -2424,7 +2485,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "LEARN n rock",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJzoxN_HqgqioPgh3vUuN1fe9IA_jBdHed1u2zIUhk4Wh5e7Q=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_68.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -2444,7 +2505,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "dushyant pratap",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjX8N93PJH_3sfkeXQud1pmlTLmW_1-lpO3hA8UMyU4BWQrJdDYN=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_98.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -2464,7 +2525,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "PIYUSH GOHIL",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVY_UPWqXw1GZrnMuAx4WJFMZ6_03yAKZZZd_vfWSqaG7BHEhY=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_101.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -2491,7 +2552,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-08-08T09:07:46.682Z",
     "text": "Very good experience",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_170.webp"
   },
   {
     "id": "g-rev-189-archanaprovisionmumbai",
@@ -2505,7 +2567,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-08-08T09:07:27.682Z",
     "text": "Best",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 7
+    "helpfulCount": 7,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_189.webp"
   },
   {
     "id": "g-rev-207-ritikshitole",
@@ -2524,7 +2587,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "4 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_207.webp"
   },
   {
     "id": "g-rev-208-tausifansari",
@@ -2543,14 +2607,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "4 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_208.webp"
   },
   {
     "id": "g-rev-16-shounakkambli",
     "authorName": "shounak kambli",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKmk5AqgYsqrOEoJsdrEtkoVgkU7f3KppoM6KC9_29GKPbwTA=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_16.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 15,
     "rating": 5,
@@ -2570,7 +2635,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Mukesh Verma",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJbh3iQh7Ih0BBZXUwxU4f6HldRJo-2uOtkaQzwNQqGOnRHfw=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_24.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 3,
     "rating": 5,
@@ -2597,14 +2662,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:10:09.682Z",
     "text": "Highly recommended! Thank you so much, Danny. Excellent service, very professional, friendly, and helpful throughout the entire process. Everything was handled smoothly and efficiently. I am very satisfied with the experience and would definitely recommend Danny to anyone looking for reliable and quality service. Thanks again",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_27.webp"
   },
   {
     "id": "g-rev-53-aatishirani",
     "authorName": "Aatish Irani",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJWHgQka6Z-UFcdWxACDZmb9rYdJfd8ExB95cSHmZAUmoNVqw=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_53.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 18,
     "rating": 5,
@@ -2624,7 +2690,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Armaan Shaha",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUgi7A6MDyDWWSsR-6JbvwHCJJsKaIJqzVnffBOPw39ZUy_Fa0K_A=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_54.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 13,
     "rating": 5,
@@ -2644,7 +2710,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Shri Krishna Bandal",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKgdo93rbd3kBiCJGjkYXTc4-iU-MwSm7JeJFN-XOXsqJS9Xg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_67.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -2671,7 +2737,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:09:26.682Z",
     "text": "I just wanted to sell my nintendo and I got the best prices and response here.The the deal was fine very conveniently This is the best console store",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 7
+    "helpfulCount": 7,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_70.webp"
   },
   {
     "id": "g-rev-74-zainsorathiya",
@@ -2685,7 +2752,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:09:22.682Z",
     "text": "Danny bhai the best . Very humble , soft spoken , gives you guidance as well . Cheery on top he also gives very great deals .",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 4
+    "helpfulCount": 4,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_74.webp"
   },
   {
     "id": "g-rev-87-kshitijmojar",
@@ -2699,7 +2767,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:09:09.682Z",
     "text": "I sold ps4 console to Danny sir and it was a very good experience to deal with him",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_87.webp"
   },
   {
     "id": "g-rev-177-snehalatanayar",
@@ -2713,7 +2782,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:07:39.682Z",
     "text": "The best",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_177.webp"
   },
   {
     "id": "g-rev-188-altafansari",
@@ -2727,7 +2797,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:07:28.682Z",
     "text": "Good",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_188.webp"
   },
   {
     "id": "g-rev-190-pratikbhaumik",
@@ -2741,7 +2812,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:07:26.682Z",
     "text": "Great experience",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_190.webp"
   },
   {
     "id": "g-rev-192-amanshaikhviper",
@@ -2755,7 +2827,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-07-09T09:07:24.682Z",
     "text": "Trusted",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_192.webp"
   },
   {
     "id": "g-rev-209-allwynkharat",
@@ -2774,7 +2847,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_209.webp"
   },
   {
     "id": "g-rev-210-shivenjoshi",
@@ -2793,7 +2867,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_210.webp"
   },
   {
     "id": "g-rev-211-bilalzia",
@@ -2812,7 +2887,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_211.webp"
   },
   {
     "id": "g-rev-212-samrock",
@@ -2831,7 +2907,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_212.webp"
   },
   {
     "id": "g-rev-213-rahulsingh",
@@ -2850,7 +2927,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_213.webp"
   },
   {
     "id": "g-rev-214-drumil",
@@ -2869,7 +2947,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_214.webp"
   },
   {
     "id": "g-rev-215-affanshaikh",
@@ -2888,7 +2967,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_215.webp"
   },
   {
     "id": "g-rev-216-sanketbhagat",
@@ -2907,7 +2987,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "5 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_216.webp"
   },
   {
     "id": "g-rev-23-rayanam",
@@ -2921,7 +3002,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:10:13.682Z",
     "text": "Had a great experience selling my PS4 here. Very genuine person, quick response, and smooth deal without any hassle. Payment was clear and everything went perfectly. Definitely recommended for gamers looking to buy or sell consoles. 🎮 …",
     "categoryTag": "Pre-Owned Games & Discs",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_23.webp"
   },
   {
     "id": "g-rev-34-aswadshaikh",
@@ -2935,7 +3017,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:10:02.682Z",
     "text": "The process of selling my ps4 pro was very easy and smooth. I listed the ad in the morning and was able to sell the ps4 pro within few hours and the experience was seem less. Highly recommended.",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_34.webp"
   },
   {
     "id": "g-rev-49-prashantghawali",
@@ -2949,7 +3032,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:09:47.682Z",
     "text": "Top class service yar, loved it. With Dinesh Sir's help, I was able to sell my Xbox One S at a great price. Thank you, Dinesh bhai.",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 7
+    "helpfulCount": 7,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_49.webp"
   },
   {
     "id": "g-rev-64-shlokshah",
@@ -2963,7 +3047,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:09:32.682Z",
     "text": "Best place for pre owned tech. Sold my ps4 here. Excellent pricing, and ease of work. Didn't had to leave the home.",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_64.webp"
   },
   {
     "id": "g-rev-110-hamzashaikh",
@@ -2977,7 +3062,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:08:46.682Z",
     "text": "Owner is very awesome. Unbeatable prices. Must visit",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 5
+    "helpfulCount": 5,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_110.webp"
   },
   {
     "id": "g-rev-119-piyushshah",
@@ -2991,7 +3077,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:08:37.682Z",
     "text": "Great Customer Handeling . Very kind and patient\nLove the energy",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 7
+    "helpfulCount": 7,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_119.webp"
   },
   {
     "id": "g-rev-121-ekaanshbaweja",
@@ -3005,7 +3092,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:08:35.682Z",
     "text": "Very smooth experience..no delays ..from pickup to payment everything was on point",
     "categoryTag": "Express Delivery & Service",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_121.webp"
   },
   {
     "id": "g-rev-122-arhampatrawala",
@@ -3019,7 +3107,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:08:34.682Z",
     "text": "Best price smooth deal will surely refer to people 👍 …",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_122.webp"
   },
   {
     "id": "g-rev-123-fortnitelegendofbholifortnitelegendaaryan",
@@ -3033,7 +3122,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:08:33.682Z",
     "text": "Awesome service and good games collection to buy from as well!",
     "categoryTag": "Pre-Owned Games & Discs",
-    "helpfulCount": 4
+    "helpfulCount": 4,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_123.webp"
   },
   {
     "id": "g-rev-145-razasayyed",
@@ -3047,7 +3137,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:08:11.682Z",
     "text": "Good dealer trusted all over internet",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 5
+    "helpfulCount": 5,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_145.webp"
   },
   {
     "id": "g-rev-155-fardinansari",
@@ -3061,7 +3152,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:08:01.682Z",
     "text": "Great deals with Best price and quality",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_155.webp"
   },
   {
     "id": "g-rev-167-mehulgandhi",
@@ -3075,7 +3167,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:07:49.682Z",
     "text": "Very nice dealer.",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_167.webp"
   },
   {
     "id": "g-rev-182-sandeepkatkar",
@@ -3089,7 +3182,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-06-09T09:07:34.682Z",
     "text": "Trustful and quality person",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 7
+    "helpfulCount": 7,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_182.webp"
   },
   {
     "id": "g-rev-217-kevinchothani",
@@ -3108,7 +3202,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_217.webp"
   },
   {
     "id": "g-rev-218-aniketpatil",
@@ -3127,7 +3222,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_218.webp"
   },
   {
     "id": "g-rev-219-chinmaysurve",
@@ -3146,7 +3242,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "Edited 6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_219.webp"
   },
   {
     "id": "g-rev-221-jiyasejwani",
@@ -3165,7 +3262,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_221.webp"
   },
   {
     "id": "g-rev-222-rayyankhan",
@@ -3184,7 +3282,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_222.webp"
   },
   {
     "id": "g-rev-223-dhrubdas",
@@ -3203,7 +3302,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_223.webp"
   },
   {
     "id": "g-rev-224-junedbhati",
@@ -3222,14 +3322,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "6 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_224.webp"
   },
   {
     "id": "g-rev-36-kalpeshbhalia",
     "authorName": "Kalpesh Bhalia",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLnekIn8vbGzALRW6d1KdRW_Rbded5YwA-5pn6-IMfci9Ys-g=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_36.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -3256,14 +3357,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-05-10T09:09:34.682Z",
     "text": "Dinesh gave us very good advise on the PS4 issue and resolution and offered a cost effective solution. Got the PS4 repaired within 2 days as committed - working fine now 👍👍 …",
     "categoryTag": "Console Repair & Service",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_62.webp"
   },
   {
     "id": "g-rev-84-mandeepsatani",
     "authorName": "Mandeep Satani",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXeEkiZoE9sCxEwEjWuOQtMxZX-7tbNHKVbvWsY1BbHA_uFByNR=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_84.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -3283,7 +3385,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "GauVas",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjU7duZAb43laSZNVcsLezKRxMx5pnMCrWDYyIiwTsWakMpCbN8LlA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_90.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 3,
     "rating": 5,
@@ -3310,14 +3412,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-05-10T09:08:49.682Z",
     "text": "Sell console on call only. They pickup from your location. Instant cash in your account.",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_107.webp"
   },
   {
     "id": "g-rev-112-abdulbarikhan",
     "authorName": "Abdulbari Khan",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVcZXb9pcADJ75unmArm5yAoTryrd3YJ7B7id-5GFsZcHvtRLrC=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_112.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 8,
     "rating": 5,
@@ -3337,7 +3440,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Samrat Marathe",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJvEC8mLZdsfc2xrPDkhmHCLztWny3bKGujmDhgA20NbwNqVA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_175.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -3364,7 +3467,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-05-10T09:07:31.682Z",
     "text": "👍♥️ …",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_185.webp"
   },
   {
     "id": "g-rev-197-amanranawat",
@@ -3378,7 +3482,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-05-10T09:07:19.682Z",
     "text": "Great experience",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_197.webp"
   },
   {
     "id": "g-rev-225-callmealienedits",
@@ -3397,7 +3502,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_225.webp"
   },
   {
     "id": "g-rev-226-utkarshparasrampuria",
@@ -3416,7 +3522,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_226.webp"
   },
   {
     "id": "g-rev-227-jeffhardy",
@@ -3435,7 +3542,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_227.webp"
   },
   {
     "id": "g-rev-228-nikhilkharpude",
@@ -3454,7 +3562,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_228.webp"
   },
   {
     "id": "g-rev-229-reverse",
@@ -3473,7 +3582,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_229.webp"
   },
   {
     "id": "g-rev-230-hiteshpatel",
@@ -3492,7 +3602,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_230.webp"
   },
   {
     "id": "g-rev-231-saifchoudhary",
@@ -3511,7 +3622,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "Edited 7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_231.webp"
   },
   {
     "id": "g-rev-232-dhwaj",
@@ -3530,7 +3642,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_232.webp"
   },
   {
     "id": "g-rev-233-amirchoudhrey",
@@ -3549,7 +3662,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "7 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_233.webp"
   },
   {
     "id": "g-rev-43-jaimelwani",
@@ -3563,7 +3677,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-04-10T09:09:53.682Z",
     "text": "I had an excellent experience selling my PS4 Pro to DJN. Dinesh Bhai is a true professional—genuine, polite, and clearly values his customers. He offered a very fair price, and the entire process was seamless. Highly recommended for anyone looking for a transparent and respectful deal.",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_43.webp"
   },
   {
     "id": "g-rev-59-prateekdass",
@@ -3577,14 +3692,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-04-10T09:09:37.682Z",
     "text": "I just sold off my Xbox series S for the best price. Got it picked up from my home by Rapido and the process was smooth. Got my payment right away when the Rapido guy arrived. Thank you Danny bro",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_59.webp"
   },
   {
     "id": "g-rev-86-googlegamer18",
     "authorName": "Google Gamer18",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLyULOBobGFTdrs8SjaooPx9aWuDjGYzVl8hSewuVpiUBByRg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_86.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -3604,7 +3720,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Amey Patil",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLxZdvQP7gfzHupCGl-9z7bonj0ZUwvWJugvFi5NjIOpwdC7wU=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_89.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 9,
     "rating": 5,
@@ -3631,14 +3747,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-04-10T09:09:03.682Z",
     "text": "Danny and DJTech has been very helpful and prompt. His way of doing business is unique. Thank you for a quick sale ☺️",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_93.webp"
   },
   {
     "id": "g-rev-109-mandar",
     "authorName": "Mandar",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUE7ceufDZN_J0_bMuhVws06EtD_u_TfMgxxXaiXpzT8jKbXetV=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_109.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 7,
     "rating": 5,
@@ -3658,7 +3775,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Mohammed Aves Murghe",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjU-0xyMMyFmT_2cREmkd9ScGsJywVtJlGAJS6z8oyP7YdFhgvm-=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_125.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 7,
     "rating": 5,
@@ -3678,7 +3795,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "SHUBHAM PATANKAR",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUoEr0FiHvxCBbCNhmCo6L2v0BCYk_S87NmAhvzvukFe6L0cYXKDg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_136.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -3698,7 +3815,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Premm",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKZET5A0jnkeUh9cguDUBgjLICSBnnm-6Kr6ZjPzS4eyzgmsA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_144.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -3718,7 +3835,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Hemant Mahadik",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0891B2",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLIgu3dxINxhiMemZ5Osu4C5EKK0V7fhS4F1SsAbjaH1sSZnQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_152.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -3745,14 +3862,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2026-04-10T09:08:02.682Z",
     "text": "What is the price of ps5 fat disc version 2nd hand ?",
     "categoryTag": "PlayStation 5 & Gear",
-    "helpfulCount": 7
+    "helpfulCount": 7,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_154.webp"
   },
   {
     "id": "g-rev-160-vyomsolanki",
     "authorName": "Vyom Solanki",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKQmn0mSj6QMYHINJG3sv4DQynj8yOvOEMQc3a4DApgs0_2Ew=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_160.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -3772,7 +3890,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Mohamad rizwan Shaik",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLyc3ARgL2Aeli-wmLAzS2mnO8lxkKNeW4bEGMAL-XcGOHesXA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_162.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -3804,7 +3922,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "8 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_235.webp"
   },
   {
     "id": "g-rev-236-nikhilsharma",
@@ -3823,7 +3942,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "8 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_236.webp"
   },
   {
     "id": "g-rev-237-ojassharma",
@@ -3842,7 +3962,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "8 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_237.webp"
   },
   {
     "id": "g-rev-238-kritikprajapati",
@@ -3861,7 +3982,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "8 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_238.webp"
   },
   {
     "id": "g-rev-239-swastikasalesteam",
@@ -3880,7 +4002,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "8 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_239.webp"
   },
   {
     "id": "g-rev-240-viraj",
@@ -3899,14 +4022,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "8 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_240.webp"
   },
   {
     "id": "g-rev-194-saifmbubere",
     "authorName": "Saif M bubere",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXU5hY5MF2-YEj81Yom1-DUx2tdX_xGmhsjk4rlkmWxXiUOtOmr=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_194.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -3938,7 +4062,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "9 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_241.webp"
   },
   {
     "id": "g-rev-242-zaid",
@@ -3957,7 +4082,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "9 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_242.webp"
   },
   {
     "id": "g-rev-243-kiisshans",
@@ -3976,7 +4102,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "9 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_243.webp"
   },
   {
     "id": "g-rev-244-abhisheksawant",
@@ -3995,14 +4122,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "9 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_244.webp"
   },
   {
     "id": "g-rev-115-anshalghadge",
     "authorName": "Anshal Ghadge",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKa84jUVEEZz1kzchz3y71EqV2MgKK6-z9F00CTNHL8t-u7Xw=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_115.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -4034,14 +4162,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "10 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_245.webp"
   },
   {
     "id": "g-rev-75-neuclyadroid",
     "authorName": "Neuclya Droid",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVf3MZUb8qt32OZQJZ0uGLFaglvb5Hvu3h5LLfmy3rLWgNbiQBw=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_75.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -4061,7 +4190,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Ashish Sakpal",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#1E40AF",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWEvouq9LSsk0iU9X546WDZYlKj4SXUqqMmgcXnV4PWHsw6IxbR=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_131.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 8,
     "rating": 5,
@@ -4081,7 +4210,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Laxmi Katariya",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKWXpJP1LSlKeXgQvPtG9NQuVuaJobcgWNbXn5JVXErbYX6lA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_198.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -4113,7 +4242,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "11 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_246.webp"
   },
   {
     "id": "g-rev-247-somyasahana",
@@ -4132,14 +4262,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "11 months ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_247.webp"
   },
   {
     "id": "g-rev-78-hassanshaikh",
     "authorName": "Hassan Shaikh",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWCtNYr_d5UWnKhwjUzn_HdCkEad0A-U2jDzQpCYN1SEgjbNq5i=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_78.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -4159,7 +4290,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Glen Lobo",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWPOCX-qg6cE4UXo6Ix4GLZ5FPPAuFzluIsbb93VZ9JQL1yW8M=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_79.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 16,
     "rating": 5,
@@ -4179,7 +4310,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Siddhanth Shukla",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#4285F4",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUYbkqDiKA2o9hhHNdxtu-coLhHo1EQllpTcO4KYYehqhNrHiKbWg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_82.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -4199,7 +4330,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Punit Vakil",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIEBzN2hcJ-Rs_97RpVW5GyuZJIYatgS__FPqrJ3JMw-UDrmP8=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_85.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -4219,7 +4350,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Amit Singh",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjXY4dkL7fhYFAa-MKHM4wFV9b2w_zj_7raGlljDAnuiID390pbKRA=s1920-c-rp-mo-ba12-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_103.webp",
     "isLocalGuide": true,
     "guideReviewsCount": 20,
     "rating": 5,
@@ -4239,7 +4370,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "jigar shah",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVdn5B2qGHpkFmcaZyf188W54CxZlvf7M-ivgFgDBYWnyGWH8o=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_111.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 5,
     "rating": 5,
@@ -4266,7 +4397,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:08:42.682Z",
     "text": "Danny sir as been extremely supportive and very helpful at any point of time during the purchase of the ps3 super slim very humble person and will explain you and will u give all the time and guidance required will recommend strongly to …",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_114.webp"
   },
   {
     "id": "g-rev-116-adityatanawade",
@@ -4280,7 +4412,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:08:40.682Z",
     "text": "I have very good experience with DJN tech i purchased PS4 console and it’s in really awesome condition and the customer service is also great. I am very very happy with my purchase with DJN TECH 😇 …",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 4
+    "helpfulCount": 4,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_116.webp"
   },
   {
     "id": "g-rev-117-dhirajsolanki",
@@ -4294,7 +4427,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:08:39.682Z",
     "text": "Just before couple to weeks I purchased PS4, and it's just amazing, not only we easily lost in the gaming world, but it also too hard to get out our self from same. I love to play it. Thank you so much",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 5
+    "helpfulCount": 5,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_117.webp"
   },
   {
     "id": "g-rev-120-akashmaity",
@@ -4308,14 +4442,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:08:36.682Z",
     "text": "Such a helpful guy, bought a ps3 from him which is working flawlessly without any issues. installed games as per my list",
     "categoryTag": "Pre-Owned Games & Discs",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_120.webp"
   },
   {
     "id": "g-rev-126-pmgaming",
     "authorName": "PM gaming",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjVQq3N8udNePWPlpq4sSKIHrZ6UDSGBtcj__i3knNaOsGsHNPc=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_126.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -4335,7 +4470,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Joyal Thomas Saji",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#7C3AED",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocLeDwfFwzbJBx3lJghWnkhRVpBoLlEEq2fY0SC_vSwp3bXbIg=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_132.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -4355,7 +4490,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Nilesh Agarwal",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#0F9D58",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjWjMFWhtLJpvazqg7O53JUOaS9luW3eOlwC3ygk1mqfMnPc4i6q=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_133.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -4375,7 +4510,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "greenpungent",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#EA4335",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjU1uA6RWpKTnAUAuZVjzpR0M8U3kMn7CeUP54omL9SphtbKiE0=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_137.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -4395,7 +4530,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "Hannan Shaikh",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocILfNg0jQSvqoUmicX8R3Ejo_xBV_Hd3Wi8kYAlPzY84dFkiA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_147.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 4,
     "rating": 5,
@@ -4415,7 +4550,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "BattleNBite",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKj4F0pppCr5BDaV50f5EJ_5TJbYh0ul1iPxDNlWET8T0EZuA=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_156.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -4442,7 +4577,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:07:52.682Z",
     "text": "Got my ps4 controller repair in a day it working flawless 👌 …",
     "categoryTag": "Console Repair & Service",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_164.webp"
   },
   {
     "id": "g-rev-166-noname",
@@ -4456,14 +4592,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:07:50.682Z",
     "text": "Recently visited to upgrade my Nintendo Switch, it was a great experience would recommend",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 5
+    "helpfulCount": 5,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_166.webp"
   },
   {
     "id": "g-rev-171-tusharkoli",
     "authorName": "Tushar Koli",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#D97706",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjW0xnOk4QGQ6Pn7siW6AUrOLgfLRd9O6WvBt3n-ty7slbv_fZwh=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_171.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 1,
     "rating": 5,
@@ -4490,7 +4627,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:07:40.682Z",
     "text": "Genuine product and very trustworthy experience. Thanks",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 1
+    "helpfulCount": 1,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_176.webp"
   },
   {
     "id": "g-rev-178-rahulmajumdar",
@@ -4504,14 +4642,15 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:07:38.682Z",
     "text": "Had a great experience buying Xbox from DJN!",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 3
+    "helpfulCount": 3,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_178.webp"
   },
   {
     "id": "g-rev-183-rahulyadav",
     "authorName": "Rahul Yadav",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#FBBC05",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocJl3u6waD1fu8G2CWJOOrHRbdmdVbaSAQ1WR2oQoyL5ydSHpBPQ=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_183.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 2,
     "rating": 5,
@@ -4531,7 +4670,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "authorName": "jatin sharma",
     "authorLocation": "Mumbai",
     "authorAvatarColor": "#34A853",
-    "authorAvatarUrl": "https://lh3.googleusercontent.com/a-/ALV-UjUOf8XCmg3FFduQGAL62mekcUmlsxbw2WVWhJbX4cZhic7g4Dk=s1920-c-rp-mo-br100",
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_184.webp",
     "isLocalGuide": false,
     "guideReviewsCount": 8,
     "rating": 5,
@@ -4558,7 +4697,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:07:30.682Z",
     "text": "Very helpful and efficient work with detailed guidance and cost efficient!",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 4
+    "helpfulCount": 4,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_186.webp"
   },
   {
     "id": "g-rev-193-adilkhan",
@@ -4572,7 +4712,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2025-12-06T09:07:23.682Z",
     "text": "Thanks for your guidance. ☺️",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 4
+    "helpfulCount": 4,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_193.webp"
   },
   {
     "id": "g-rev-248-rohanambadiya",
@@ -4591,7 +4732,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_248.webp"
   },
   {
     "id": "g-rev-249-vedantraut",
@@ -4610,7 +4752,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "Edited a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_249.webp"
   },
   {
     "id": "g-rev-250-waqardosani",
@@ -4629,7 +4772,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_250.webp"
   },
   {
     "id": "g-rev-251-rohanpatel",
@@ -4648,7 +4792,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_251.webp"
   },
   {
     "id": "g-rev-252-bilalfazlani",
@@ -4667,7 +4812,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_252.webp"
   },
   {
     "id": "g-rev-254-pawankumarbharmotia",
@@ -4686,7 +4832,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother 🙏",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_254.webp"
   },
   {
     "id": "g-rev-255-zaidansari",
@@ -4705,7 +4852,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother...",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_255.webp"
   },
   {
     "id": "g-rev-256-atharva",
@@ -4724,7 +4872,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_256.webp"
   },
   {
     "id": "g-rev-257-hridhaanjhaveri",
@@ -4743,7 +4892,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother...",
       "relativeTime": "a year ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_257.webp"
   },
   {
     "id": "g-rev-104-sujalpawar",
@@ -4757,7 +4907,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2024-12-06T09:08:52.682Z",
     "text": "Best condition consoles will get over here very kind man.builds good relation with everyone and treats his costumers like family.many sellers ignores their costumers after selling products .but he is the best care taker pf his customers. I have also buyed ps4 from him.no one believed that I bought it second hand.support djntech❤️",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_104.webp"
   },
   {
     "id": "g-rev-138-caseymuivah",
@@ -4771,7 +4922,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2024-12-06T09:08:18.682Z",
     "text": "Very good condition,even if it a use product. And the owner is very friendly and helpful. Now this will be my game shop till my ages.",
     "categoryTag": "Pre-Owned Games & Discs",
-    "helpfulCount": 5
+    "helpfulCount": 5,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_138.webp"
   },
   {
     "id": "g-rev-151-preetupatel",
@@ -4785,7 +4937,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2024-12-06T09:08:05.682Z",
     "text": "Bought PS4, console is in very good condition. Satisfactory work done.",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 4
+    "helpfulCount": 4,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_151.webp"
   },
   {
     "id": "g-rev-153-vikramkamble",
@@ -4799,7 +4952,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2024-12-06T09:08:03.682Z",
     "text": "Bought PS4 best and Super Quality Stuff also got one Game CD Also 🥰 …",
     "categoryTag": "Pre-Owned Games & Discs",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_153.webp"
   },
   {
     "id": "g-rev-163-samirpatel",
@@ -4813,7 +4967,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2024-12-06T09:07:53.682Z",
     "text": "Dj Intech has been very informative and intelligent when it comes to gaming with\nproper guidance.",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_163.webp"
   },
   {
     "id": "g-rev-191-gauravdabhadee",
@@ -4827,7 +4982,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2024-12-06T09:07:25.682Z",
     "text": "Best service and genuine products 💖🙌 …",
     "categoryTag": "Verified Google Review",
-    "helpfulCount": 2
+    "helpfulCount": 2,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_191.webp"
   },
   {
     "id": "g-rev-195-shamimkhan",
@@ -4841,7 +4997,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
     "createdAt": "2024-12-06T09:07:21.682Z",
     "text": "Best Console Seller",
     "categoryTag": "Console Buyback & Trade-In",
-    "helpfulCount": 6
+    "helpfulCount": 6,
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_195.webp"
   },
   {
     "id": "g-rev-258-sajidkhafi",
@@ -4860,7 +5017,8 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thank you brother...",
       "relativeTime": "2 years ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_258.webp"
   },
   {
     "id": "g-rev-259-vickyshinde",
@@ -4879,6 +5037,7 @@ export const REAL_GOOGLE_REVIEWS: GoogleReview[] = [
       "author": "DJN TECH (Owner)",
       "text": "Thanks brother...",
       "relativeTime": "2 years ago"
-    }
+    },
+    "authorAvatarUrl": "https://rudqiwifokllmjpfcnbp.supabase.co/storage/v1/object/public/review-photos/avatars/avatar_259.webp"
   }
 ];

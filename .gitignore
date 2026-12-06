@@ -10,4 +10,5 @@ coverage/
 customer-photos/
 djn-customer-photos/
 review_images/
+review_avatars/
 *.zip
