@@ -1736,6 +1736,7 @@ export function mapRowToGoogleReview(row: any): GoogleReview {
     guideReviewsCount: Number(row.guide_reviews_count) || undefined,
     rating: Number(row.rating) || 5,
     relativeTime: row.relative_time || 'Recent',
+    createdAt: row.created_at || undefined,
     text: row.text || '',
     categoryTag: row.category_tag || 'Verified Customer',
     helpfulCount: Number(row.helpful_count) || 0,
@@ -1754,7 +1755,8 @@ export async function fetchGoogleReviewsFromDB(): Promise<GoogleReview[]> {
     const { data, error } = await supabase
       .from('google_reviews')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(500);
 
     if (error || !data || data.length === 0) {
       return [];

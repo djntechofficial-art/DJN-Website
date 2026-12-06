@@ -44,6 +44,23 @@ const isBrokenGooglePhoto = (url: string) => {
   return !url || url.includes('googleusercontent.com/grass-cs/');
 };
 
+const parseRelativeAgeMs = (relativeTime = ''): number => {
+  const cleaned = relativeTime.toLowerCase().replace(/^edited\s+/i, '').trim();
+  const match = cleaned.match(/^(\d+|a|an)\s+(second|minute|hour|day|week|month|year)s?\s+ago$/i);
+  if (!match) return Number.MAX_SAFE_INTEGER;
+  const num = match[1] === 'a' || match[1] === 'an' ? 1 : parseInt(match[1], 10);
+  const multipliers: Record<string, number> = {
+    second: 1000,
+    minute: 60 * 1000,
+    hour: 3600 * 1000,
+    day: 24 * 3600 * 1000,
+    week: 7 * 24 * 3600 * 1000,
+    month: 30 * 24 * 3600 * 1000,
+    year: 365 * 24 * 3600 * 1000,
+  };
+  return num * (multipliers[match[2]] || 365 * 24 * 3600 * 1000);
+};
+
 // Reviewer Avatar with automatic Google Photo loading and graceful fallback to colored initial
 const ReviewerAvatar: React.FC<{
   name: string;
@@ -94,6 +111,23 @@ export const GoogleReviewsSection: React.FC = () => {
     return photos.filter((p) => !isBrokenGooglePhoto(p) && !failedMap[p]);
   };
 
+  // Prioritize reviews with images first, then sort newest to oldest
+  const sortReviews = (list: GoogleReview[], failedMap: Record<string, boolean> = failedPhotos) => {
+    return [...list].sort((a, b) => {
+      const aHasPhotos = getValidPhotos(a.photos, failedMap).length > 0 ? 1 : 0;
+      const bHasPhotos = getValidPhotos(b.photos, failedMap).length > 0 ? 1 : 0;
+      if (bHasPhotos !== aHasPhotos) {
+        return bHasPhotos - aHasPhotos;
+      }
+      const aTime = a.createdAt ? Date.parse(a.createdAt) : NaN;
+      const bTime = b.createdAt ? Date.parse(b.createdAt) : NaN;
+      if (!Number.isNaN(aTime) && !Number.isNaN(bTime) && aTime !== bTime) {
+        return bTime - aTime;
+      }
+      return parseRelativeAgeMs(a.relativeTime) - parseRelativeAgeMs(b.relativeTime);
+    });
+  };
+
   // Mouse drag refs
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
@@ -111,7 +145,7 @@ export const GoogleReviewsSection: React.FC = () => {
           const cleanPhotos = (r.photos || []).filter((p) => !isBrokenGooglePhoto(p));
           map.set(r.id, { ...r, photos: cleanPhotos });
         });
-        setReviews(Array.from(map.values()));
+        setReviews(sortReviews(Array.from(map.values())));
       }
     });
     return () => {
@@ -188,65 +222,68 @@ export const GoogleReviewsSection: React.FC = () => {
     setExpandedReviews((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const filteredReviews = reviews.filter((r) => {
-    const textLower = (r.text || '').toLowerCase();
-    const tagLower = (r.categoryTag || '').toLowerCase();
+  const filteredReviews = sortReviews(
+    reviews.filter((r) => {
+      const textLower = (r.text || '').toLowerCase();
+      const tagLower = (r.categoryTag || '').toLowerCase();
 
-    if (selectedFilter === 'all') return true;
-    if (selectedFilter === 'buyback') {
-      return (
-        tagLower.includes('buyback') ||
-        textLower.includes('sold') ||
-        textLower.includes('sell') ||
-        textLower.includes('resale') ||
-        textLower.includes('bought from us') ||
-        textLower.includes('deal was fine')
-      );
-    }
-    if (selectedFilter === 'ps5') {
-      return (
-        tagLower.includes('ps5') ||
-        tagLower.includes('playstation 5') ||
-        textLower.includes('ps5') ||
-        textLower.includes('playstation 5')
-      );
-    }
-    if (selectedFilter === 'repair') {
-      return (
-        tagLower.includes('repair') ||
-        textLower.includes('repair') ||
-        textLower.includes('hdmi') ||
-        textLower.includes('stick') ||
-        textLower.includes('drift') ||
-        textLower.includes('solder') ||
-        textLower.includes('fixed') ||
-        textLower.includes('diagnosed')
-      );
-    }
-    if (selectedFilter === 'nintendo') {
-      return (
-        tagLower.includes('nintendo') ||
-        textLower.includes('switch') ||
-        textLower.includes('nintendo') ||
-        textLower.includes('3ds')
-      );
-    }
-    if (selectedFilter === 'discs') {
-      return (
-        tagLower.includes('discs') ||
-        tagLower.includes('games') ||
-        textLower.includes('disc') ||
-        textLower.includes('cd') ||
-        textLower.includes('games') ||
-        textLower.includes('titles') ||
-        textLower.includes('uncharted')
-      );
-    }
-    if (selectedFilter === 'photos') {
-      return getValidPhotos(r.photos, failedPhotos).length > 0;
-    }
-    return true;
-  });
+      if (selectedFilter === 'all') return true;
+      if (selectedFilter === 'buyback') {
+        return (
+          tagLower.includes('buyback') ||
+          textLower.includes('sold') ||
+          textLower.includes('sell') ||
+          textLower.includes('resale') ||
+          textLower.includes('bought from us') ||
+          textLower.includes('deal was fine')
+        );
+      }
+      if (selectedFilter === 'ps5') {
+        return (
+          tagLower.includes('ps5') ||
+          tagLower.includes('playstation 5') ||
+          textLower.includes('ps5') ||
+          textLower.includes('playstation 5')
+        );
+      }
+      if (selectedFilter === 'repair') {
+        return (
+          tagLower.includes('repair') ||
+          textLower.includes('repair') ||
+          textLower.includes('hdmi') ||
+          textLower.includes('stick') ||
+          textLower.includes('drift') ||
+          textLower.includes('solder') ||
+          textLower.includes('fixed') ||
+          textLower.includes('diagnosed')
+        );
+      }
+      if (selectedFilter === 'nintendo') {
+        return (
+          tagLower.includes('nintendo') ||
+          textLower.includes('switch') ||
+          textLower.includes('nintendo') ||
+          textLower.includes('3ds')
+        );
+      }
+      if (selectedFilter === 'discs') {
+        return (
+          tagLower.includes('discs') ||
+          tagLower.includes('games') ||
+          textLower.includes('disc') ||
+          textLower.includes('cd') ||
+          textLower.includes('games') ||
+          textLower.includes('titles') ||
+          textLower.includes('uncharted')
+        );
+      }
+      if (selectedFilter === 'photos') {
+        return getValidPhotos(r.photos, failedPhotos).length > 0;
+      }
+      return true;
+    }),
+    failedPhotos
+  );
 
   const reviewsWithPhotosCount = reviews.filter(
     (r) => getValidPhotos(r.photos, failedPhotos).length > 0
@@ -462,17 +499,25 @@ export const GoogleReviewsSection: React.FC = () => {
                   </div>
 
                   {/* Review Text with Read More */}
-                  <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
-                    "{displayText}"
-                  </p>
-                  {isLong && (
-                    <button
-                      type="button"
-                      onClick={() => toggleExpand(rev.id)}
-                      className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline mt-1 cursor-pointer"
-                    >
-                      {isExpanded ? 'Show less' : 'Read more'}
-                    </button>
+                  {rev.text && rev.text.trim() ? (
+                    <>
+                      <p className="text-xs text-gray-700 dark:text-gray-300 leading-relaxed">
+                        "{displayText}"
+                      </p>
+                      {isLong && (
+                        <button
+                          type="button"
+                          onClick={() => toggleExpand(rev.id)}
+                          className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline mt-1 cursor-pointer"
+                        >
+                          {isExpanded ? 'Show less' : 'Read more'}
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <p className="text-xs italic text-gray-500 dark:text-gray-400 leading-relaxed">
+                      Verified 5-star Google rating
+                    </p>
                   )}
 
                   {/* Customer Uploaded Verification Photos */}

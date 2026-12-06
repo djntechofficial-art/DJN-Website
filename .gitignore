@@ -9,4 +9,5 @@ coverage/
 .wrangler/
 customer-photos/
 djn-customer-photos/
+review_images/
 *.zip
