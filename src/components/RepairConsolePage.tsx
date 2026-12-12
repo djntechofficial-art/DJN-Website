@@ -45,7 +45,6 @@ interface RepairIssueOption {
   id: string;
   title: string;
   desc: string;
-  price: number;
   turnaround: string;
   popular?: boolean;
   iconName: 'tv' | 'flame' | 'gamepad' | 'disc' | 'power' | 'cpu';
@@ -57,7 +56,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-hdmi',
       title: 'HDMI 2.1 Port Replacement',
       desc: 'Fix bent pins, loose socket, black screen or 4K 120Hz signal dropping.',
-      price: 1799,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'tv'
@@ -66,7 +64,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-thermal',
       title: 'Liquid Metal & Deep Thermal Service',
       desc: 'Ultrasonic cleaning, dry liquid metal respread, thermal pads & silent fan.',
-      price: 999,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'flame'
@@ -75,7 +72,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-disc',
       title: 'Ultra HD Blu-Ray Laser & Mechanism',
       desc: 'Fix discs not reading, scratching, stuck disc roller or laser blindness.',
-      price: 1599,
       turnaround: '24-48 Hours',
       iconName: 'disc'
     },
@@ -83,7 +79,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-power',
       title: 'Power Supply (PSU) / BLOD Repair',
       desc: 'Fix console suddenly turning off while gaming, 1-beep shutoff, power surge.',
-      price: 2499,
       turnaround: '48 Hours',
       popular: true,
       iconName: 'power'
@@ -92,7 +87,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-usb',
       title: 'Front USB Type-C & Type-A Port Solder',
       desc: 'Fix loose or broken front USB ports, controllers not charging wired.',
-      price: 899,
       turnaround: '24 Hours',
       iconName: 'tv'
     },
@@ -100,7 +94,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-wifi',
       title: 'Wi-Fi & Bluetooth Controller Sync IC',
       desc: 'Fix DualSense disconnecting wirelessly, AW-XM510 IC & antenna repair.',
-      price: 1899,
       turnaround: '48 Hours',
       iconName: 'gamepad'
     },
@@ -108,7 +101,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-software',
       title: 'Safe Mode Loop / Storage Error CE-108255-1',
       desc: 'Corrupted system rebuild, NAND re-flash, clean OS restoration.',
-      price: 799,
       turnaround: '24 Hours',
       iconName: 'cpu'
     },
@@ -116,7 +108,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps5-motherboard',
       title: 'Motherboard Chip-Level Diagnostic',
       desc: 'Liquid damage, power rail shorts, Southbridge replacement, fuse restoration.',
-      price: 1999,
       turnaround: '48-72 Hours',
       iconName: 'cpu'
     }
@@ -126,7 +117,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps4-thermal',
       title: 'Thermal Overhaul & Fan Noise Fix',
       desc: 'Fix PS4 jet engine fan noise, Arctic MX-6 paste application, heat sink unblock.',
-      price: 899,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'flame'
@@ -135,7 +125,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps4-hdmi',
       title: 'HDMI Port & Panasonic IC Chip',
       desc: 'White Light of Death (WLOD) repair, bent HDMI port pins, no signal display.',
-      price: 1499,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'tv'
@@ -144,7 +133,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps4-hdd',
       title: 'Hard Drive (HDD) Failure & Error SU-42118-0',
       desc: 'Fix Cannot start the PS4, flashing blue light loop, 1TB Seagate drive upgrade.',
-      price: 1199,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'cpu'
@@ -153,7 +141,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps4-laser',
       title: 'Optical Laser Lens & Auto-Eject Sensor',
       desc: 'Fix unrecognized disc error, optical drive roller eject issue, continuous beeping.',
-      price: 1299,
       turnaround: '24-48 Hours',
       iconName: 'disc'
     },
@@ -161,7 +148,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps4-power',
       title: 'Power Supply Unit Replacement',
       desc: 'Fix console not powering on, no beeps, power board replacement.',
-      price: 1899,
       turnaround: '24-48 Hours',
       iconName: 'power'
     },
@@ -169,7 +155,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ps4-blod',
       title: 'Southbridge IC / BLOD Micro-soldering',
       desc: 'Pulsing Blue Light of Death fix, APU re-balling, power rail fuse repair.',
-      price: 2199,
       turnaround: '48-72 Hours',
       iconName: 'cpu'
     }
@@ -179,7 +164,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'xbox-hdmi',
       title: 'Xbox Series X/S HDMI Port Repair',
       desc: 'Official 4K 120Hz HDMI port replacement with micro-soldering.',
-      price: 1899,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'tv'
@@ -188,7 +172,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'xbox-thermal',
       title: 'Thermal Cleaning & Fan Service',
       desc: 'Deep internal vapor chamber cleaning & premium thermal interface paste.',
-      price: 999,
       turnaround: '24 Hours',
       iconName: 'flame'
     },
@@ -196,7 +179,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'xbox-disc',
       title: 'Series X Disc Drive Laser Repair',
       desc: 'Optical drive pickup lens replacement & drive calibration.',
-      price: 1699,
       turnaround: '48 Hours',
       iconName: 'disc'
     },
@@ -204,7 +186,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'xbox-storage',
       title: 'Green Screen of Death / Error E100/E101 Fix',
       desc: 'Internal NVMe SSD / HDD partition rebuild, offline OSU1 update restoration.',
-      price: 1499,
       turnaround: '24-48 Hours',
       popular: true,
       iconName: 'cpu'
@@ -213,7 +194,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'xbox-power',
       title: 'Power Supply Unit Diagnostic',
       desc: 'Short circuit protection recovery & internal PSU rebuild.',
-      price: 2299,
       turnaround: '48 Hours',
       iconName: 'power'
     },
@@ -221,7 +201,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'xbox-sync',
       title: 'Controller Wireless Sync / RF Module',
       desc: 'Fix controllers not syncing wirelessly, front RF antenna board swap.',
-      price: 1299,
       turnaround: '24 Hours',
       iconName: 'gamepad'
     }
@@ -231,7 +210,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'switch-charging',
       title: 'USB Type-C & M92T36 Power IC Repair',
       desc: 'Fix Switch not charging, dead battery indicator, dock mode output failure.',
-      price: 1499,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'power'
@@ -240,7 +218,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'switch-joycon',
       title: 'Joy-Con Drift / Hall Effect Magnetic Upgrade',
       desc: 'Fix drifting analog sticks, zero-friction electromagnetic sensors fitted.',
-      price: 599,
       turnaround: 'Same Day',
       popular: true,
       iconName: 'gamepad'
@@ -249,7 +226,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'switch-screen',
       title: 'LCD / OLED Screen & Touch Glass Digitizer',
       desc: 'Fix cracked screen, bleeding colors, unresponsive touch layer.',
-      price: 2299,
       turnaround: '24-48 Hours',
       iconName: 'tv'
     },
@@ -257,7 +233,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'switch-battery',
       title: 'OEM Battery Replacement',
       desc: 'Fix battery draining fast or swelling, original high-capacity cell.',
-      price: 899,
       turnaround: 'Same Day',
       iconName: 'power'
     },
@@ -265,7 +240,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'switch-card-reader',
       title: 'Game Card Reader & Audio Jack Board',
       desc: 'Fix The game card could not be read error and crackling headphone jack.',
-      price: 1199,
       turnaround: '24 Hours',
       iconName: 'disc'
     },
@@ -273,7 +247,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'switch-thermal',
       title: 'Cooling Fan & Thermal Repaste',
       desc: 'Fix loud buzzing fan noise, console overheating and going to sleep.',
-      price: 699,
       turnaround: 'Same Day',
       iconName: 'flame'
     }
@@ -283,7 +256,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ctrl-drift-standard',
       title: 'DualSense / Xbox Analog Stick Drift Fix',
       desc: 'Replace worn potentiometer sensors with calibrated Alps ALPS modules.',
-      price: 699,
       turnaround: 'Same Day',
       popular: true,
       iconName: 'gamepad'
@@ -292,7 +264,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ctrl-drift-hall',
       title: 'Hall Effect Magnetic Joysticks Upgrade',
       desc: 'Never get stick drift again! Electromagnetic zero-friction sensor installation.',
-      price: 1199,
       turnaround: '24 Hours',
       popular: true,
       iconName: 'gamepad'
@@ -301,7 +272,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ctrl-trigger',
       title: 'Adaptive Trigger Spring & Motor Repair',
       desc: 'Fix broken DualSense L2/R2 spring, loose haptic feedback gear.',
-      price: 499,
       turnaround: 'Same Day',
       iconName: 'gamepad'
     },
@@ -309,7 +279,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ctrl-usbc',
       title: 'USB-C Charging Port Solder Repair',
       desc: 'Fix loose controller charging cable, damaged pins, controller not turning on.',
-      price: 499,
       turnaround: 'Same Day',
       iconName: 'tv'
     },
@@ -317,7 +286,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ctrl-battery',
       title: 'Extended Battery Replacement',
       desc: 'New high-capacity OEM battery cell for longer wireless gaming sessions.',
-      price: 599,
       turnaround: 'Same Day',
       iconName: 'power'
     },
@@ -325,7 +293,6 @@ const REPAIR_ISSUES: Record<string, RepairIssueOption[]> = {
       id: 'ctrl-buttons',
       title: 'Conductive Rubber Pads & D-Pad Buttons Fix',
       desc: 'Fix sticky X/O/Square/Triangle buttons, unresponsive directional pad.',
-      price: 399,
       turnaround: 'Same Day',
       iconName: 'gamepad'
     }
@@ -378,10 +345,9 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
       ? 'PlayStation 4 (Pro / Slim / Fat)'
       : selectedDevice === 'xbox'
       ? 'Xbox Series X|S / Xbox One'
+      : selectedDevice === 'nintendo'
+      ? 'Nintendo Switch (OLED / V2 / Lite)'
       : 'DualSense / Wireless Controller';
-
-  const expressSurcharge = urgency === 'express' ? 300 : 0;
-  const totalEstimatedCost = currentIssue.price + expressSurcharge;
 
   // Field touch tracking for instant validation feedback
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -565,9 +531,9 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
     `Hi DJN Tech! I need a repair quote for my gaming hardware:\n\n` +
     `• Device: ${deviceName}\n` +
     `• Issue: ${currentIssue.title}\n` +
-    `• Service: ${urgency === 'express' ? 'Express (Same-Day / 24h)' : 'Standard'}\n` +
-    `• Estimated Cost: ₹${totalEstimatedCost.toLocaleString('en-IN')}\n\n` +
-    `Please assist me with doorstep pickup / service center instructions.`
+    `• Service Speed: ${urgency === 'express' ? 'Express Priority (Same-Day / 24h)' : 'Standard Diagnostic'}\n` +
+    `• Turnaround: ${currentIssue.turnaround}\n\n` +
+    `Please share the repair quote and doorstep pickup / service center instructions.`
   );
 
   const handleBookingSubmit = async (e: React.FormEvent) => {
@@ -619,7 +585,7 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
         consoleType: deviceName,
         issueId: currentIssue.id,
         issueTitle: currentIssue.title,
-        estimatedCost: totalEstimatedCost,
+        estimatedCost: 0,
         customerName: formData.fullName,
         customerPhone: formData.phone,
         customerEmail: formData.email,
@@ -787,8 +753,8 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between pt-2.5 border-t border-[#f3f4f6] dark:border-[#1e293b] text-xs">
-                      <span className="font-extrabold text-[#111827] dark:text-white text-sm">
-                        ₹{issue.price.toLocaleString('en-IN')}
+                      <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                        90-Day Warranty
                       </span>
                       <span className="text-[11px] text-[#6b7280] dark:text-gray-400 flex items-center gap-1">
                         <Clock className="w-3 h-3 text-blue-500" />
@@ -815,7 +781,7 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                     }`}
                   >
                     <p className="text-xs font-bold text-[#111827] dark:text-white">Standard Diagnostic & Bench Test</p>
-                    <p className="text-[11px] text-[#6b7280] dark:text-gray-400">Regular queue · Included in base price</p>
+                    <p className="text-[11px] text-[#6b7280] dark:text-gray-400">Regular workshop service queue</p>
                   </button>
 
                   <button
@@ -829,9 +795,8 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                   >
                     <div className="flex items-center justify-between">
                       <p className="text-xs font-bold text-[#111827] dark:text-white">Express Priority Bench</p>
-                      <span className="text-[10px] font-bold text-blue-600">+₹300</span>
                     </div>
-                    <p className="text-[11px] text-[#6b7280] dark:text-gray-400">Immediate diagnostic inspection</p>
+                    <p className="text-[11px] text-[#6b7280] dark:text-gray-400">Immediate priority diagnostic inspection</p>
                   </button>
                 </div>
               </div>
@@ -840,13 +805,13 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
 
           </div>
 
-          {/* Right Column: Live Repair Quote Summary */}
+          {/* Right Column: Selected Repair Summary & WhatsApp Redirect */}
           <div className="lg:col-span-4">
             <div className="sticky top-28 bg-white dark:bg-[#111827] rounded-3xl border border-[#e5e7eb] dark:border-[#1e293b] p-6 shadow-xl space-y-6">
               
               <div className="border-b border-[#f0f2f5] dark:border-[#1e293b] pb-4">
                 <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">
-                  Fixed Repair Quote
+                  Your Selected Repair Details
                 </span>
                 <h3 className="text-lg font-extrabold text-[#111827] dark:text-white leading-snug">
                   {currentIssue.title}
@@ -856,20 +821,26 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                 </p>
               </div>
 
-              {/* Price card */}
-              <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/40">
-                <div className="flex items-center justify-between text-xs font-semibold text-blue-800 dark:text-blue-300 mb-1">
-                  <span>Estimated Total (Parts + Labor)</span>
+              {/* Selected Summary Box */}
+              <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/40 space-y-2.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-blue-800 dark:text-blue-300 font-semibold">Service Speed</span>
+                  <span className="font-bold text-[#111827] dark:text-white">
+                    {urgency === 'express' ? 'Express Priority' : 'Standard'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-blue-800 dark:text-blue-300 font-semibold">Turnaround</span>
+                  <span className="font-bold text-[#111827] dark:text-white flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                    {currentIssue.turnaround}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between pt-1">
+                  <span className="text-blue-800 dark:text-blue-300 font-semibold">Coverage</span>
                   <span className="bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded text-[10px] font-bold">
                     90-DAY WARRANTY
                   </span>
-                </div>
-                <div className="text-3xl font-black text-blue-600 dark:text-blue-400 tracking-tight">
-                  ₹{totalEstimatedCost.toLocaleString('en-IN')}
-                </div>
-                <div className="flex items-center gap-2 text-[11px] text-blue-700 dark:text-blue-300 mt-2">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>Turnaround: {currentIssue.turnaround}</span>
                 </div>
               </div>
 
@@ -898,7 +869,7 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
               <div className="pt-3 border-t border-[#f0f2f5] dark:border-[#1e293b] text-[11px] text-[#6b7280] dark:text-gray-400 space-y-1.5">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>No Fix, No Fee — ₹0 if not repairable</span>
+                  <span>No Fix, No Fee — Zero diagnostic fee if not repairable</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -931,7 +902,7 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
               {
                 step: '01',
                 title: 'Book Pickup Online',
-                desc: 'Select your console issue and lock in your transparent quote with free insured courier pickup.'
+                desc: 'Select your console issue and schedule free insured courier pickup.'
               },
               {
                 step: '02',
@@ -1013,7 +984,7 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                       Book Console Repair Pickup
                     </h3>
                     <p className="text-xs text-[#6b7280] dark:text-gray-400">
-                      {currentIssue.title} (₹{totalEstimatedCost.toLocaleString('en-IN')})
+                      {deviceName} — {currentIssue.title}
                     </p>
                   </div>
                   <button
@@ -1446,7 +1417,7 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                       ) : (
                         <>
                           <Wrench className="w-4 h-4" />
-                          <span>Confirm Repair Booking (₹{totalEstimatedCost.toLocaleString('en-IN')})</span>
+                          <span>Confirm Repair Booking</span>
                         </>
                       )}
                     </button>

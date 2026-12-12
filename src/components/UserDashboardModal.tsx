@@ -1042,22 +1042,40 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
                                   </div>
                                   <div className="space-y-1 text-gray-600 dark:text-gray-300">
                                     <p>• Condition: <strong>{trade.condition}</strong></p>
-                                    <p>• Extra Controller: <strong>{trade.has_extra_controller ? 'Yes (+₹2,200)' : 'No'}</strong></p>
+                                    <p>• Extra Controller: <strong>{trade.has_extra_controller ? 'Yes' : 'No'}</strong></p>
                                     <p>• Warranty Seal: <strong>{trade.warranty_seal_intact ? 'Intact' : 'Opened / Damaged'}</strong></p>
                                   </div>
                                   <div className="pt-2 border-t border-gray-200/60 dark:border-gray-700/60 flex items-center justify-between">
-                                    <div>
-                                      <span className="text-[10px] text-gray-400">Locked Cash Quote</span>
-                                      <p className="font-mono text-base font-black text-emerald-600 dark:text-emerald-400">
-                                        ₹{trade.cash_estimate.toLocaleString('en-IN')}
-                                      </p>
-                                    </div>
-                                    <div className="text-right">
-                                      <span className="text-[10px] text-gray-400">Store Credit Option</span>
-                                      <p className="font-mono text-base font-black text-blue-600 dark:text-blue-400">
-                                        ₹{trade.store_credit_estimate.toLocaleString('en-IN')}
-                                      </p>
-                                    </div>
+                                    {trade.cash_estimate > 0 && trade.store_credit_estimate > 0 ? (
+                                      <>
+                                        <div>
+                                          <span className="text-[10px] text-gray-400">Locked Cash Quote</span>
+                                          <p className="font-mono text-base font-black text-emerald-600 dark:text-emerald-400">
+                                            ₹{trade.cash_estimate.toLocaleString('en-IN')}
+                                          </p>
+                                        </div>
+                                        <div className="text-right">
+                                          <span className="text-[10px] text-gray-400">Store Credit Option</span>
+                                          <p className="font-mono text-base font-black text-blue-600 dark:text-blue-400">
+                                            ₹{trade.store_credit_estimate.toLocaleString('en-IN')}
+                                          </p>
+                                        </div>
+                                      </>
+                                    ) : trade.cash_estimate > 0 ? (
+                                      <div>
+                                        <span className="text-[10px] text-gray-400">Your Expected Price</span>
+                                        <p className="font-mono text-base font-black text-emerald-600 dark:text-emerald-400">
+                                          ₹{trade.cash_estimate.toLocaleString('en-IN')}
+                                        </p>
+                                      </div>
+                                    ) : (
+                                      <div>
+                                        <span className="text-[10px] text-gray-400">Valuation Quote</span>
+                                        <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                                          Confirmed post-inspection
+                                        </p>
+                                      </div>
+                                    )}
                                   </div>
                                 </div>
 
@@ -1316,9 +1334,9 @@ export const UserDashboardModal: React.FC<UserDashboardModalProps> = ({
 
                                   <div className="pt-2 border-t border-gray-200/60 dark:border-gray-700/60 flex items-center justify-between">
                                     <div>
-                                      <span className="text-[10px] text-gray-400">Estimated Repair Cost</span>
-                                      <p className="font-mono text-base font-black text-blue-600 dark:text-blue-400">
-                                        ₹{repair.estimated_cost.toLocaleString('en-IN')}
+                                      <span className="text-[10px] text-gray-400">Repair Quote</span>
+                                      <p className={repair.estimated_cost > 0 ? 'font-mono text-base font-black text-blue-600 dark:text-blue-400' : 'text-xs font-bold text-blue-600 dark:text-blue-400'}>
+                                        {repair.estimated_cost > 0 ? `₹${repair.estimated_cost.toLocaleString('en-IN')}` : 'Shared via WhatsApp'}
                                       </p>
                                     </div>
                                     <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">

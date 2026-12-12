@@ -2071,28 +2071,46 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             <p>
                               <strong>Warranty Seal:</strong>{' '}
                               <span className={trade.warranty_seal_intact ? 'text-emerald-600' : 'text-amber-600'}>
-                                {trade.warranty_seal_intact ? 'Intact (Never opened)' : 'Opened / Damaged (-₹1,000)'}
+                                {trade.warranty_seal_intact ? 'Intact (Never opened)' : 'Opened / Damaged'}
                               </span>
                             </p>
                             <p>
                               <strong>Extra Controller:</strong>{' '}
-                              {trade.has_extra_controller ? 'Yes (+₹2,200)' : 'No'}
+                              {trade.has_extra_controller ? 'Yes' : 'No'}
                             </p>
                           </div>
 
                           <div className="pt-2 border-t border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between">
-                            <div>
-                              <span className="text-[10px] text-gray-500">Cash Quote</span>
-                              <p className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
-                                ₹{trade.cash_estimate.toLocaleString('en-IN')}
-                              </p>
-                            </div>
-                            <div className="text-right">
-                              <span className="text-[10px] text-gray-500">Store Credit</span>
-                              <p className="text-base font-extrabold text-blue-600 dark:text-blue-400">
-                                ₹{trade.store_credit_estimate.toLocaleString('en-IN')}
-                              </p>
-                            </div>
+                            {trade.cash_estimate > 0 && trade.store_credit_estimate > 0 ? (
+                              <>
+                                <div>
+                                  <span className="text-[10px] text-gray-500">Cash Quote</span>
+                                  <p className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
+                                    ₹{trade.cash_estimate.toLocaleString('en-IN')}
+                                  </p>
+                                </div>
+                                <div className="text-right">
+                                  <span className="text-[10px] text-gray-500">Store Credit</span>
+                                  <p className="text-base font-extrabold text-blue-600 dark:text-blue-400">
+                                    ₹{trade.store_credit_estimate.toLocaleString('en-IN')}
+                                  </p>
+                                </div>
+                              </>
+                            ) : trade.cash_estimate > 0 ? (
+                              <div>
+                                <span className="text-[10px] text-gray-500">Customer Expected Price</span>
+                                <p className="text-base font-extrabold text-emerald-600 dark:text-emerald-400">
+                                  ₹{trade.cash_estimate.toLocaleString('en-IN')}
+                                </p>
+                              </div>
+                            ) : (
+                              <div>
+                                <span className="text-[10px] text-gray-500">Quote</span>
+                                <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                                  Pending Inspection
+                                </p>
+                              </div>
+                            )}
                           </div>
                         </div>
 
@@ -2453,9 +2471,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                           <div className="pt-2 border-t border-gray-200/50 dark:border-gray-700/50 flex items-center justify-between">
                             <div>
-                              <span className="text-[10px] text-gray-500">Estimated Cost</span>
-                              <p className="text-base font-extrabold text-blue-600 dark:text-blue-400">
-                                ₹{repair.estimated_cost.toLocaleString('en-IN')}
+                              <span className="text-[10px] text-gray-500">Quote</span>
+                              <p className={repair.estimated_cost > 0 ? 'text-base font-extrabold text-blue-600 dark:text-blue-400' : 'text-xs font-bold text-blue-600 dark:text-blue-400'}>
+                                {repair.estimated_cost > 0 ? `₹${repair.estimated_cost.toLocaleString('en-IN')}` : 'Custom Quote (WhatsApp)'}
                               </p>
                             </div>
                             <div className="text-right">

@@ -39,45 +39,44 @@ interface ConsoleModelOption {
   id: string;
   brand: 'playstation' | 'xbox' | 'nintendo' | 'handheld';
   name: string;
-  basePrice: number;
   popular?: boolean;
 }
 
 const CONSOLE_MODELS: ConsoleModelOption[] = [
   // PlayStation
-  { id: 'ps5-pro', brand: 'playstation', name: 'PlayStation 5 Pro (2TB)', basePrice: 52000, popular: true },
-  { id: 'ps5-slim-disc', brand: 'playstation', name: 'PlayStation 5 Slim (Disc Edition 1TB)', basePrice: 36500, popular: true },
-  { id: 'ps5-slim-digital', brand: 'playstation', name: 'PlayStation 5 Slim (Digital Edition 1TB)', basePrice: 31500 },
-  { id: 'ps5-fat-disc', brand: 'playstation', name: 'PlayStation 5 Original (Disc Model 825GB)', basePrice: 33000 },
-  { id: 'ps5-fat-digital', brand: 'playstation', name: 'PlayStation 5 Original (Digital Model 825GB)', basePrice: 28500 },
-  { id: 'ps-portal', brand: 'playstation', name: 'PlayStation Portal Remote Player (8" 1080p)', basePrice: 14500, popular: true },
-  { id: 'psvr2', brand: 'playstation', name: 'PlayStation VR2 Horizon Bundle + Sense Controllers', basePrice: 24000 },
-  { id: 'ps4-pro', brand: 'playstation', name: 'PlayStation 4 Pro (1TB 4K Enhanced)', basePrice: 17500, popular: true },
-  { id: 'ps4-slim-1tb', brand: 'playstation', name: 'PlayStation 4 Slim (1TB)', basePrice: 14500 },
-  { id: 'ps4-slim-500gb', brand: 'playstation', name: 'PlayStation 4 Slim (500GB)', basePrice: 13000 },
-  { id: 'ps4-fat-1tb', brand: 'playstation', name: 'PlayStation 4 Original Fat (1TB Matte/Gloss)', basePrice: 11500 },
-  { id: 'ps4-fat-500gb', brand: 'playstation', name: 'PlayStation 4 Original Fat (500GB)', basePrice: 10500 },
+  { id: 'ps5-pro', brand: 'playstation', name: 'PlayStation 5 Pro (2TB)', popular: true },
+  { id: 'ps5-slim-disc', brand: 'playstation', name: 'PlayStation 5 Slim (Disc Edition 1TB)', popular: true },
+  { id: 'ps5-slim-digital', brand: 'playstation', name: 'PlayStation 5 Slim (Digital Edition 1TB)' },
+  { id: 'ps5-fat-disc', brand: 'playstation', name: 'PlayStation 5 Original (Disc Model 825GB)' },
+  { id: 'ps5-fat-digital', brand: 'playstation', name: 'PlayStation 5 Original (Digital Model 825GB)' },
+  { id: 'ps-portal', brand: 'playstation', name: 'PlayStation Portal Remote Player (8" 1080p)', popular: true },
+  { id: 'psvr2', brand: 'playstation', name: 'PlayStation VR2 Horizon Bundle + Sense Controllers' },
+  { id: 'ps4-pro', brand: 'playstation', name: 'PlayStation 4 Pro (1TB 4K Enhanced)', popular: true },
+  { id: 'ps4-slim-1tb', brand: 'playstation', name: 'PlayStation 4 Slim (1TB)' },
+  { id: 'ps4-slim-500gb', brand: 'playstation', name: 'PlayStation 4 Slim (500GB)' },
+  { id: 'ps4-fat-1tb', brand: 'playstation', name: 'PlayStation 4 Original Fat (1TB Matte/Gloss)' },
+  { id: 'ps4-fat-500gb', brand: 'playstation', name: 'PlayStation 4 Original Fat (500GB)' },
 
   // Xbox
-  { id: 'xbox-series-x-2tb', brand: 'xbox', name: 'Xbox Series X (2TB Galaxy Black Edition)', basePrice: 38000 },
-  { id: 'xbox-series-x', brand: 'xbox', name: 'Xbox Series X (1TB True 4K UHD)', basePrice: 33500, popular: true },
-  { id: 'xbox-series-s-1tb', brand: 'xbox', name: 'Xbox Series S (1TB Carbon Black)', basePrice: 21000 },
-  { id: 'xbox-series-s-512', brand: 'xbox', name: 'Xbox Series S (512GB Robot White)', basePrice: 18500, popular: true },
-  { id: 'xbox-one-x', brand: 'xbox', name: 'Xbox One X (1TB 4K HDR)', basePrice: 12500 },
-  { id: 'xbox-one-s', brand: 'xbox', name: 'Xbox One S (1TB / 500GB 4K Streaming)', basePrice: 9500 },
-  { id: 'xbox-one-fat', brand: 'xbox', name: 'Xbox One Original Fat (500GB / 1TB)', basePrice: 7500 },
+  { id: 'xbox-series-x-2tb', brand: 'xbox', name: 'Xbox Series X (2TB Galaxy Black Edition)' },
+  { id: 'xbox-series-x', brand: 'xbox', name: 'Xbox Series X (1TB True 4K UHD)', popular: true },
+  { id: 'xbox-series-s-1tb', brand: 'xbox', name: 'Xbox Series S (1TB Carbon Black)' },
+  { id: 'xbox-series-s-512', brand: 'xbox', name: 'Xbox Series S (512GB Robot White)', popular: true },
+  { id: 'xbox-one-x', brand: 'xbox', name: 'Xbox One X (1TB 4K HDR)' },
+  { id: 'xbox-one-s', brand: 'xbox', name: 'Xbox One S (1TB / 500GB 4K Streaming)' },
+  { id: 'xbox-one-fat', brand: 'xbox', name: 'Xbox One Original Fat (500GB / 1TB)' },
 
   // Nintendo
-  { id: 'switch-oled', brand: 'nintendo', name: 'Nintendo Switch OLED Model (64GB Neon/White)', basePrice: 19500, popular: true },
-  { id: 'switch-v2', brand: 'nintendo', name: 'Nintendo Switch V2 (Enhanced Battery Life)', basePrice: 14000 },
-  { id: 'switch-v1', brand: 'nintendo', name: 'Nintendo Switch V1 (Original / Unpatched HAC-001)', basePrice: 12500 },
-  { id: 'switch-lite', brand: 'nintendo', name: 'Nintendo Switch Lite (Compact Handheld)', basePrice: 9500 },
+  { id: 'switch-oled', brand: 'nintendo', name: 'Nintendo Switch OLED Model (64GB Neon/White)', popular: true },
+  { id: 'switch-v2', brand: 'nintendo', name: 'Nintendo Switch V2 (Enhanced Battery Life)' },
+  { id: 'switch-v1', brand: 'nintendo', name: 'Nintendo Switch V1 (Original / Unpatched HAC-001)' },
+  { id: 'switch-lite', brand: 'nintendo', name: 'Nintendo Switch Lite (Compact Handheld)' },
 
   // Handheld Gaming PCs
-  { id: 'steam-deck-oled', brand: 'handheld', name: 'Valve Steam Deck OLED (512GB / 1TB 90Hz HDR)', basePrice: 34000, popular: true },
-  { id: 'steam-deck-lcd', brand: 'handheld', name: 'Valve Steam Deck LCD (256GB / 512GB NVMe)', basePrice: 24000 },
-  { id: 'rog-ally-x', brand: 'handheld', name: 'ASUS ROG Ally X (Z1 Extreme 24GB RAM 1TB)', basePrice: 42000, popular: true },
-  { id: 'rog-ally-z1', brand: 'handheld', name: 'ASUS ROG Ally (AMD Z1 Extreme 512GB 120Hz)', basePrice: 28500 },
+  { id: 'steam-deck-oled', brand: 'handheld', name: 'Valve Steam Deck OLED (512GB / 1TB 90Hz HDR)', popular: true },
+  { id: 'steam-deck-lcd', brand: 'handheld', name: 'Valve Steam Deck LCD (256GB / 512GB NVMe)' },
+  { id: 'rog-ally-x', brand: 'handheld', name: 'ASUS ROG Ally X (Z1 Extreme 24GB RAM 1TB)', popular: true },
+  { id: 'rog-ally-z1', brand: 'handheld', name: 'ASUS ROG Ally (AMD Z1 Extreme 512GB 120Hz)' },
 ];
 
 export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
@@ -91,6 +90,11 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
   const [hasExtraController, setHasExtraController] = useState(false);
   const [hasOriginalBox, setHasOriginalBox] = useState(true);
   const [extraGamesCount, setExtraGamesCount] = useState(0);
+
+  // Expected selling price entered by customer
+  const [expectedPrice, setExpectedPrice] = useState<string>('');
+  const [expectedPriceError, setExpectedPriceError] = useState<string | null>(null);
+  const expectedPriceInputRef = useRef<HTMLInputElement>(null);
 
   // Doorstep Pickup Modal / Form State
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -125,16 +129,14 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
   const brandModels = CONSOLE_MODELS.filter((m) => m.brand === selectedBrand);
   const currentModel = CONSOLE_MODELS.find((m) => m.id === selectedModelId) || brandModels[0];
 
-  // Calculate pricing
-  const conditionMultiplier = condition === 'flawless' ? 1.0 : condition === 'good' ? 0.88 : 0.75;
-  const sealBonus = warrantySealIntact ? 0 : -1000; // Small deduction if seal was opened
-  const controllerBonus = hasExtraController ? 2200 : 0;
-  const boxBonus = hasOriginalBox ? 500 : 0;
-  const gamesBonus = extraGamesCount * 600;
-
-  const baseCalculated = Math.round(currentModel.basePrice * conditionMultiplier);
-  const totalCashEstimate = Math.max(3000, baseCalculated + sealBonus + controllerBonus + boxBonus + gamesBonus);
-  const storeCreditEstimate = Math.round(totalCashEstimate * 1.1); // +10% store credit bonus
+  const brandLabel =
+    selectedBrand === 'playstation'
+      ? 'PlayStation'
+      : selectedBrand === 'xbox'
+      ? 'Xbox'
+      : selectedBrand === 'nintendo'
+      ? 'Nintendo'
+      : 'Handheld PC';
 
   // Field touch tracking for instant validation feedback
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -221,11 +223,9 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
       errs.email = null;
     }
 
-    // UPI ID
+    // UPI ID (Optional)
     const cleanUpi = formData.upiId.trim();
-    if (!cleanUpi) {
-      errs.upiId = 'UPI ID is required for instant payout';
-    } else if (!/^[a-zA-Z0-9.\-_]{2,64}@[a-zA-Z]{2,64}$/.test(cleanUpi)) {
+    if (cleanUpi && !/^[a-zA-Z0-9.\-_]{2,64}@[a-zA-Z]{2,64}$/.test(cleanUpi)) {
       errs.upiId = 'Enter a valid UPI ID (e.g. yourname@bank or 9876543210@paytm)';
     } else {
       errs.upiId = null;
@@ -338,9 +338,34 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
       ? 'Good (Minor wear, 100% working)'
       : 'Fair (Visible marks, fully functional)';
 
+  const parsedExpectedPrice = parseInt(expectedPrice.replace(/\D/g, ''), 10) || 0;
+
+  const handleExpectedPriceChange = (val: string) => {
+    const clean = val.replace(/\D/g, '').slice(0, 7);
+    setExpectedPrice(clean);
+    if (clean && parseInt(clean, 10) > 0) {
+      setExpectedPriceError(null);
+    }
+  };
+
+  const handleOpenPickupModal = () => {
+    if (!parsedExpectedPrice || parsedExpectedPrice <= 0) {
+      setExpectedPriceError('Please enter your expected selling price before requesting pickup.');
+      expectedPriceInputRef.current?.focus();
+      return;
+    }
+    setExpectedPriceError(null);
+    setIsBookingOpen(true);
+  };
+
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+
+    if (!parsedExpectedPrice || parsedExpectedPrice <= 0) {
+      setFormError('Please enter your expected selling price.');
+      return;
+    }
 
     // Mark all fields touched
     setTouched({
@@ -392,8 +417,8 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
         condition: conditionLabel,
         warrantySealIntact,
         hasExtraController,
-        cashEstimate: totalCashEstimate,
-        storeCreditEstimate,
+        cashEstimate: parsedExpectedPrice,
+        storeCreditEstimate: 0,
         customerName: formData.fullName,
         customerPhone: formData.phone,
         customerEmail: formData.email,
@@ -442,11 +467,11 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
     },
     {
       q: 'What if my console has cosmetic scratches or no original box?',
-      a: 'No problem! We buy consoles in all functional conditions. Select "Good" or "Fair" in our calculator above for an accurate quote. We only require the power cable, HDMI cord, and at least one working controller.'
+      a: 'No problem! We buy consoles in all functional conditions. Select "Good" or "Fair" above and share the details on WhatsApp for a custom quote. We only require the power cable, HDMI cord, and at least one working controller.'
     },
     {
       q: 'Can I choose Store Credit instead of Cash?',
-      a: 'Yes! When choosing DJN Tech Store Credit, you get an extra +10% bonus valuation to spend on any PS5 Slim, Pro consoles, DualSense controllers, or tested pre-owned games in our store.'
+      a: 'Yes! You can choose instant Bank/UPI payout or DJN Tech Store Credit to upgrade toward any PS5 Slim, Pro console, DualSense controller, or tested pre-owned game in our store.'
     }
   ];
 
@@ -474,7 +499,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
             Sell Your Gaming Console
           </h1>
           <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-3xl leading-relaxed">
-            Get an instant valuation quote for your PlayStation, Xbox, or Nintendo hardware below. Free doorstep pickup across India with direct payment via UPI or bank transfer upon inspection.
+            Select your PlayStation, Xbox, Nintendo, or handheld console details below and enter your expected selling price. Free doorstep pickup across India with direct payment via UPI or bank transfer upon inspection.
           </p>
         </div>
 
@@ -547,13 +572,10 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                         <p className="text-xs sm:text-sm font-semibold text-[#111827] dark:text-white">{m.name}</p>
                         {m.popular && (
                           <span className="text-[9px] bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 px-1.5 py-0.5 rounded font-bold">
-                            TOP VALUE
+                            POPULAR
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-[#6b7280] dark:text-gray-400 mt-0.5">
-                        Max Buyback: Up to ₹{m.basePrice.toLocaleString('en-IN')}
-                      </p>
                     </div>
                     <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
                       selectedModelId === m.id ? 'border-blue-600 bg-blue-600' : 'border-gray-300 dark:border-gray-600'
@@ -582,19 +604,16 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                     id: 'flawless',
                     title: 'Flawless / Mint',
                     desc: 'Zero scratches, runs silent, with all cords & controller.',
-                    badge: '100% Value'
                   },
                   {
                     id: 'good',
                     title: 'Good Condition',
                     desc: 'Minor cosmetic marks, 100% functional, power cable.',
-                    badge: '88% Value'
                   },
                   {
                     id: 'fair',
                     title: 'Fair / Working',
                     desc: 'Visible wear or scuffs, fully working disc/HDMI.',
-                    badge: '75% Value'
                   },
                 ].map((c) => (
                   <button
@@ -608,9 +627,6 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-xs sm:text-sm font-bold text-[#111827] dark:text-white">{c.title}</span>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">
-                        {c.badge}
-                      </span>
                     </div>
                     <p className="text-[11px] text-[#6b7280] dark:text-gray-400 leading-relaxed">{c.desc}</p>
                   </button>
@@ -633,7 +649,6 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                     }`}
                   >
                     <span>Seal Intact (Never Opened)</span>
-                    <span className="text-[10px] text-emerald-600 font-bold">Full Value</span>
                   </button>
                   <button
                     type="button"
@@ -645,7 +660,6 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                     }`}
                   >
                     <span>Seal Broken / Previously Opened</span>
-                    <span className="text-[10px] text-amber-600 font-bold">-₹1,000</span>
                   </button>
                 </div>
               </div>
@@ -660,7 +674,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                   <label className="flex items-center justify-between p-3 rounded-xl border border-[#e5e7eb] dark:border-[#2d3748] hover:bg-[#f9fafb] dark:hover:bg-[#161f30] cursor-pointer transition-colors">
                     <div className="text-xs">
                       <p className="font-semibold text-[#111827] dark:text-white">Extra Wireless Controller</p>
-                      <p className="text-[#6b7280] dark:text-gray-400 text-[11px]">+₹2,200 added to quote</p>
+                      <p className="text-[#6b7280] dark:text-gray-400 text-[11px]">Include extra original wireless controller</p>
                     </div>
                     <input
                       type="checkbox"
@@ -673,7 +687,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                   <label className="flex items-center justify-between p-3 rounded-xl border border-[#e5e7eb] dark:border-[#2d3748] hover:bg-[#f9fafb] dark:hover:bg-[#161f30] cursor-pointer transition-colors">
                     <div className="text-xs">
                       <p className="font-semibold text-[#111827] dark:text-white">Original Box & Manuals</p>
-                      <p className="text-[#6b7280] dark:text-gray-400 text-[11px]">+₹500 bonus added</p>
+                      <p className="text-[#6b7280] dark:text-gray-400 text-[11px]">Include original packaging & manuals</p>
                     </div>
                     <input
                       type="checkbox"
@@ -688,7 +702,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                 <div className="p-3 rounded-xl border border-[#e5e7eb] dark:border-[#2d3748] flex items-center justify-between text-xs">
                   <div>
                     <p className="font-semibold text-[#111827] dark:text-white">Selling Any Original Game Discs?</p>
-                    <p className="text-[#6b7280] dark:text-gray-400 text-[11px]">₹600 added per tested disc</p>
+                    <p className="text-[#6b7280] dark:text-gray-400 text-[11px]">Select number of working game discs</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
@@ -724,13 +738,13 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
 
           </div>
 
-          {/* Right Column: Instant Live Quote Card */}
+          {/* Right Column: Selected Summary & WhatsApp Redirect */}
           <div className="lg:col-span-4">
             <div className="sticky top-24 bg-white dark:bg-[#111827] rounded-3xl border border-[#e5e7eb] dark:border-[#1e293b] p-6 shadow-xl space-y-6">
               
               <div className="border-b border-[#f0f2f5] dark:border-[#1e293b] pb-4">
                 <span className="text-[11px] font-bold text-[#10b981] uppercase tracking-wider block mb-1">
-                  Verified Buyback Valuation
+                  Your Selected Console Details
                 </span>
                 <h3 className="text-lg font-extrabold text-[#111827] dark:text-white leading-snug">
                   {currentModel.name}
@@ -740,41 +754,76 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                 </p>
               </div>
 
-              {/* Instant Valuation Numbers */}
-              <div className="space-y-3.5">
-                {/* Cash Option */}
-                <div className="p-4 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40">
-                  <div className="flex items-center justify-between text-xs font-semibold text-emerald-800 dark:text-emerald-300 mb-1">
-                    <span>Instant Cash (Bank / UPI)</span>
-                    <span className="bg-emerald-200 dark:bg-emerald-900/60 px-2 py-0.5 rounded text-[10px] font-bold">SAME DAY</span>
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
-                    ₹{totalCashEstimate.toLocaleString('en-IN')}
-                  </div>
-                  <p className="text-[11px] text-emerald-700 dark:text-emerald-300 mt-1">
-                    Direct transfer to Google Pay, PhonePe, or Bank NEFT.
-                  </p>
+              {/* Selected Options Summary */}
+              <div className="p-4 rounded-2xl bg-[#f8f9fa] dark:bg-[#161f30] border border-[#eaedf0] dark:border-[#2d3748] space-y-2.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-[#6b7280] dark:text-gray-400">Brand</span>
+                  <span className="font-bold text-[#111827] dark:text-white">{brandLabel}</span>
                 </div>
-
-                {/* Store Credit Option with 10% bonus */}
-                <div className="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/40">
-                  <div className="flex items-center justify-between text-xs font-semibold text-blue-800 dark:text-blue-300 mb-1">
-                    <span>DJN Store Credit</span>
-                    <span className="bg-amber-400 text-gray-900 px-2 py-0.5 rounded text-[10px] font-black">+10% EXTRA</span>
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400 tracking-tight">
-                    ₹{storeCreditEstimate.toLocaleString('en-IN')}
-                  </div>
-                  <p className="text-[11px] text-blue-700 dark:text-blue-300 mt-1">
-                    Upgrade to PS5 Slim/Pro or get latest tested games.
-                  </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#6b7280] dark:text-gray-400">Warranty Seal</span>
+                  <span className="font-bold text-[#111827] dark:text-white">
+                    {warrantySealIntact ? 'Intact' : 'Opened / Broken'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#6b7280] dark:text-gray-400">Extra Controller</span>
+                  <span className="font-bold text-[#111827] dark:text-white">
+                    {hasExtraController ? 'Yes' : 'No'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#6b7280] dark:text-gray-400">Original Box & Manuals</span>
+                  <span className="font-bold text-[#111827] dark:text-white">
+                    {hasOriginalBox ? 'Yes' : 'No'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-[#6b7280] dark:text-gray-400">Extra Game Discs</span>
+                  <span className="font-bold text-[#111827] dark:text-white">{extraGamesCount}</span>
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="pt-2">
+              {/* Expected Selling Price Column */}
+              <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/40 space-y-2">
+                <label
+                  htmlFor="expected-selling-price"
+                  className="block text-xs font-bold text-emerald-900 dark:text-emerald-300"
+                >
+                  Your Expected Price for Selling *
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-500 dark:text-gray-400 select-none">
+                    ₹
+                  </span>
+                  <input
+                    id="expected-selling-price"
+                    ref={expectedPriceInputRef}
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="e.g. 25000"
+                    value={expectedPrice}
+                    onChange={(e) => handleExpectedPriceChange(e.target.value)}
+                    className={`w-full pl-8 pr-4 py-2.5 rounded-xl border text-sm font-bold text-[#111827] dark:text-white bg-white dark:bg-[#111827] focus:outline-none transition-colors ${
+                      expectedPriceError
+                        ? 'border-red-400 focus:border-red-500'
+                        : 'border-emerald-300 dark:border-emerald-700/70 focus:border-emerald-600'
+                    }`}
+                  />
+                </div>
+                {expectedPriceError ? (
+                  <p className="text-[11px] font-medium text-red-600 dark:text-red-400">{expectedPriceError}</p>
+                ) : (
+                  <p className="text-[11px] text-emerald-700 dark:text-emerald-300">
+                    Share the price you expect; our team will review and confirm after inspection.
+                  </p>
+                )}
+              </div>
+
+              {/* Action Button */}
+              <div className="pt-1">
                 <button
-                  onClick={() => setIsBookingOpen(true)}
+                  onClick={handleOpenPickupModal}
                   className="w-full bg-[#111827] dark:bg-blue-600 hover:bg-[#1a73e8] dark:hover:bg-blue-700 text-white font-bold py-3.5 px-4 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Truck className="w-4 h-4 text-emerald-400" />
@@ -818,8 +867,8 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
             {[
               {
                 step: '01',
-                title: 'Instant Online Quote',
-                desc: 'Select your console model, condition, and accessories to lock in your live instant cash quote.'
+                title: 'Share Details & Expected Price',
+                desc: 'Select your console model, condition, and accessories and enter your expected selling price.'
               },
               {
                 step: '02',
@@ -901,7 +950,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                       Schedule Free Doorstep Pickup
                     </h3>
                     <p className="text-xs text-[#6b7280] dark:text-gray-400">
-                      Selling: {currentModel.name} (₹{totalCashEstimate.toLocaleString('en-IN')})
+                      Selling: {currentModel.name} · Expected Price: ₹{parsedExpectedPrice.toLocaleString('en-IN')}
                     </p>
                   </div>
                   <button
@@ -1032,13 +1081,12 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                   {/* UPI ID */}
                   <div>
                     <label className="block font-semibold text-[#374151] dark:text-gray-300 mb-1">
-                      UPI ID for Instant Payment *
+                      UPI ID for Instant Payment (Optional)
                     </label>
                     <div className="relative">
                       <CreditCard className="absolute left-3 top-2.5 w-4 h-4 text-gray-400" />
                       <input
                         type="text"
-                        required
                         placeholder="e.g. yourname@okhdfcbank / 9876543210@paytm"
                         value={formData.upiId}
                         onChange={(e) => handleUpiChange(e.target.value)}
@@ -1046,7 +1094,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                         className={`w-full pl-9 pr-9 py-2.5 rounded-xl border text-xs text-[#111827] dark:text-white bg-[#f9fafb] dark:bg-[#161f30] transition-colors focus:outline-none ${
                           touched.upiId && formValidationErrors.upiId
                             ? 'border-red-400 focus:border-red-500 bg-red-50/20'
-                            : touched.upiId && !formValidationErrors.upiId
+                            : touched.upiId && !formValidationErrors.upiId && formData.upiId
                             ? 'border-emerald-500 focus:border-emerald-600'
                             : 'border-[#e5e7eb] dark:border-[#2d3748] focus:border-blue-500'
                         }`}
@@ -1353,7 +1401,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                       ) : (
                         <>
                           <CheckCircle2 className="w-4 h-4" />
-                          <span>Confirm Pickup & Lock Quote (₹{totalCashEstimate.toLocaleString('en-IN')})</span>
+                          <span>Confirm Doorstep Pickup Request</span>
                         </>
                       )}
                     </button>
@@ -1385,7 +1433,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
                     • Please keep the console, power cable, HDMI cord, and controller in a safe box.
                   </p>
                   <p className="text-[#374151] dark:text-gray-300">
-                    • Instant payment of <strong>₹{totalCashEstimate.toLocaleString('en-IN')}</strong> will be sent to your UPI (<strong>{formData.upiId || formData.phone}</strong>) post-bench test.
+                    • Your expected price of <strong>₹{parsedExpectedPrice.toLocaleString('en-IN')}</strong> has been saved. Payment will be sent via Bank / UPI (<strong>{formData.upiId || formData.phone}</strong>) post-inspection.
                   </p>
                 </div>
 
