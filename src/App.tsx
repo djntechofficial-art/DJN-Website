@@ -31,6 +31,7 @@ const PolicyModal = React.lazy(() => import('./components/PolicyModal').then(m =
 const AuthModal = React.lazy(() => import('./components/AuthModal').then(m => ({ default: m.AuthModal })));
 const UserOrdersModal = React.lazy(() => import('./components/UserOrdersModal').then(m => ({ default: m.UserOrdersModal })));
 const MaintenancePage = React.lazy(() => import('./components/MaintenancePage').then(m => ({ default: m.MaintenancePage })));
+const PushOfferModal = React.lazy(() => import('./components/PushOfferPrompt').then(m => ({ default: m.PushOfferModal })));
 import { DEFAULT_SITE_CONFIG } from './data/siteConfig';
 import {
   fetchProductsFromDB,
@@ -44,6 +45,7 @@ import {
   upsertProductToDB,
   upsertSiteConfigToDB,
 } from './lib/supabase';
+import { getActivePushSubscription, triggerAdminOrderPush } from './lib/push';
 import { Check } from 'lucide-react';
 
 export interface ResolvedRoute {
@@ -355,6 +357,14 @@ export default function App() {
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+  const [isPushModalOpen, setIsPushModalOpen] = useState(false);
+  const [alertsEnabled, setAlertsEnabled] = useState(false);
+
+  React.useEffect(() => {
+    getActivePushSubscription().then((sub) => {
+      setAlertsEnabled(Boolean(sub));
+    });
+  }, []);
 
   // User Google Authentication State
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => {
@@ -952,10 +962,16 @@ export default function App() {
       return prevProducts;
     });
 
-    // 2. Persist order to Supabase
-    createOrderInDB(order).catch((err) => {
-      console.warn('[Supabase] Failed to persist order online:', err);
-    });
+    // 2. Persist order to Supabase & trigger admin push alert
+    createOrderInDB(order)
+      .then((ok) => {
+        if (ok) {
+          triggerAdminOrderPush('order', order.id);
+        }
+      })
+      .catch((err) => {
+        console.warn('[Supabase] Failed to persist order online:', err);
+      });
 
     showToast(`Order #${order.id} confirmed! Thank you for choosing DJN Tech.`);
   };
@@ -1302,6 +1318,8 @@ export default function App() {
         onOpenAuth={() => setIsAuthModalOpen(true)}
         onOpenUserOrders={() => setIsUserOrdersOpen(true)}
         userOrdersCount={userOrders.length}
+        onOpenAlerts={() => setIsPushModalOpen(true)}
+        alertsEnabled={alertsEnabled}
       />
 
       {/* Main Content Area: Conditional Routing Based on currentPage */}
@@ -1550,6 +1568,18 @@ export default function App() {
             isOpen={isAuthModalOpen}
             onClose={() => setIsAuthModalOpen(false)}
             onLoginSuccess={handleLoginSuccess}
+          />
+        </React.Suspense>
+      )}
+
+      {/* PWA Push Offer Alerts Modal */}
+      {isPushModalOpen && (
+        <React.Suspense fallback={null}>
+          <PushOfferModal
+            isOpen={isPushModalOpen}
+            onClose={() => setIsPushModalOpen(false)}
+            userEmail={authUser?.email}
+            onStatusChange={setAlertsEnabled}
           />
         </React.Suspense>
       )}

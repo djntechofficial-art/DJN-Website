@@ -34,6 +34,7 @@ import {
 } from 'lucide-react';
 import { Category, Platform, Product } from '../types/store';
 import { submitRepairRequestToDB, uploadRequestPhotos } from '../lib/supabase';
+import { triggerAdminOrderPush } from '../lib/push';
 
 interface RepairConsolePageProps {
   onNavigateHome: () => void;
@@ -527,15 +528,6 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
     }
   };
 
-  const waMessage = encodeURIComponent(
-    `Hi DJN Tech! I need a repair quote for my gaming hardware:\n\n` +
-    `• Device: ${deviceName}\n` +
-    `• Issue: ${currentIssue.title}\n` +
-    `• Service Speed: ${urgency === 'express' ? 'Express Priority (Same-Day / 24h)' : 'Standard Diagnostic'}\n` +
-    `• Turnaround: ${currentIssue.turnaround}\n\n` +
-    `Please share the repair quote and doorstep pickup / service center instructions.`
-  );
-
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -597,6 +589,7 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
       });
 
       if (success) {
+        triggerAdminOrderPush('repair', newId);
         setBookingId(newId);
         setBookingSuccess(true);
         try {
@@ -844,8 +837,8 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="space-y-3 pt-2">
+              {/* Action Button */}
+              <div className="pt-2">
                 <button
                   onClick={() => setIsBookingOpen(true)}
                   className="w-full bg-[#111827] dark:bg-blue-600 hover:bg-[#1a73e8] dark:hover:bg-blue-700 text-white font-bold py-3.5 px-4 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
@@ -853,16 +846,6 @@ export const RepairConsolePage: React.FC<RepairConsolePageProps> = ({
                   <Truck className="w-4 h-4 text-emerald-400" />
                   <span>Schedule Free Doorstep Pickup</span>
                 </button>
-
-                <a
-                  href={`https://wa.me/918446439374?text=${waMessage}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full bg-[#25d366] hover:bg-[#20ba59] text-white font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Chat with Technician (+91 84464 39374)</span>
-                </a>
               </div>
 
               {/* Assurances */}

@@ -34,8 +34,12 @@ import {
   purgeTradeInPhotos,
   purgeRepairPhotos,
   autoPurgeExpiredOrCompletedPhotos,
+  supabase,
+  fetchOrdersFromDB,
 } from '../lib/supabase';
 import { AdminAnalytics } from './AdminAnalytics';
+import { AdminNotificationsTab } from './AdminNotificationsTab';
+import { getActivePushSubscription, playNotificationChime } from '../lib/push';
 import {
   Package,
   Settings,
@@ -94,6 +98,8 @@ import {
   Maximize2,
   MapPin,
   Camera,
+  Bell,
+  BellRing,
 } from 'lucide-react';
 
 interface AdminPanelProps {
@@ -115,6 +121,7 @@ type AdminTab =
   | 'orders'
   | 'trade_ins'
   | 'repairs'
+  | 'notifications'
   | 'content'
   | 'backup'
   | 'security';
@@ -143,6 +150,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [activeTab, setActiveTab] = useState<AdminTab>('analytics');
   const [activeProductTab, setActiveProductTab] = useState<ProductNavTab>('all');
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
+  const [isAdminPushActive, setIsAdminPushActive] = useState(false);
 
   // Smooth touch navigation refs
   const adminMobileRibbonRef = useRef<HTMLDivElement>(null);
@@ -284,6 +292,53 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     loadRepairs();
     // Auto-purge photos older than 10 days or for completed requests in background
     autoPurgeExpiredOrCompletedPhotos(10).catch(() => {});
+
+    getActivePushSubscription().then((sub) => {
+      setIsAdminPushActive(Boolean(sub) && localStorage.getItem('djn_push_role') === 'admin');
+    });
+
+    // Live Supabase Realtime listener for instant in-app order/sell/repair notifications & chime
+    const channel = supabase
+      .channel('djn-admin-live-alerts')
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'orders' },
+        (payload: any) => {
+          const rec = payload?.new;
+          playNotificationChime();
+          showToast(`New Order #${rec?.id || ''} from ${rec?.customer_name || 'Customer'}!`);
+          fetchOrdersFromDB().then((dbOrders) => {
+            if (dbOrders && dbOrders.length > 0) {
+              onUpdateOrders(dbOrders);
+            }
+          });
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'trade_in_requests' },
+        (payload: any) => {
+          const rec = payload?.new;
+          playNotificationChime();
+          showToast(`New Sell Request #${rec?.id || ''} (${rec?.model_name || 'Console'})!`);
+          loadTradeIns();
+        }
+      )
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'repair_requests' },
+        (payload: any) => {
+          const rec = payload?.new;
+          playNotificationChime();
+          showToast(`New Repair Request #${rec?.id || ''} (${rec?.console_type || 'Console'})!`);
+          loadRepairs();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   const handleUpdateTradeInStatus = async (id: string, newStatus: string) => {
@@ -927,6 +982,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
           {/* Quick Actions & Exit Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <button
+              onClick={() => setActiveTab('notifications')}
+              title={isAdminPushActive ? 'Order Alerts Active (Manage)' : 'Enable Push Order Alerts'}
+              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                isAdminPushActive
+                  ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 hover:bg-amber-100'
+              }`}
+            >
+              {isAdminPushActive ? (
+                <BellRing className="w-3.5 h-3.5" />
+              ) : (
+                <Bell className="w-3.5 h-3.5" />
+              )}
+              <span className="hidden lg:inline">{isAdminPushActive ? 'Alerts ON' : 'Enable Alerts'}</span>
+            </button>
+
             {canManageProducts && (
               <button
                 onClick={handleOpenAddProduct}
@@ -981,6 +1053,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             { id: 'orders' as AdminTab, label: 'Orders', count: orders.length, icon: ShoppingBag },
             { id: 'trade_ins' as AdminTab, label: 'Sell Requests', count: tradeInRequests.length, icon: ArrowLeftRight },
             { id: 'repairs' as AdminTab, label: 'Repairs', count: repairRequests.length, icon: Wrench },
+            { id: 'notifications' as AdminTab, label: 'Alerts & Offers', count: null, icon: Bell },
             { id: 'content' as AdminTab, label: 'Banners', count: null, icon: Settings },
             { id: 'backup' as AdminTab, label: 'Backup', count: null, icon: Database },
             ...(isSuperAdmin
@@ -1039,6 +1112,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               { id: 'orders' as AdminTab, label: 'Customer Orders', shortLabel: 'Orders', count: orders.length, icon: ShoppingBag },
               { id: 'trade_ins' as AdminTab, label: 'Sell & Trade-In', shortLabel: 'Sell Requests', count: tradeInRequests.length, icon: ArrowLeftRight },
               { id: 'repairs' as AdminTab, label: 'Console Repairs', shortLabel: 'Repairs', count: repairRequests.length, icon: Wrench },
+              { id: 'notifications' as AdminTab, label: 'Alerts & Offers', shortLabel: 'Alerts', count: null, icon: Bell },
               { id: 'content' as AdminTab, label: 'Banners & Marketing', shortLabel: 'Marketing', count: null, icon: Settings },
               { id: 'backup' as AdminTab, label: 'Backup & Restore', shortLabel: 'Backup', count: null, icon: Database },
               ...(isSuperAdmin
@@ -3560,6 +3634,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             </div>
           </div>
         )}
+
+        {/* ========================================================================= */}
+        {/* TAB: PWA PUSH ALERTS & CUSTOMER OFFERS */}
+        {/* ========================================================================= */}
+        {activeTab === 'notifications' && (
+          <AdminNotificationsTab
+            adminEmail={authUser?.email}
+            showToast={showToast}
+            onAdminSubscriptionChange={setIsAdminPushActive}
+          />
+        )}
       </main>
     </div>
 
@@ -4259,6 +4344,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
                 <span className="text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-bold">
                   {repairRequests.length}
+                </span>
+              </button>
+
+              <button
+                onClick={() => {
+                  setActiveTab('notifications');
+                  setIsMobileMoreOpen(false);
+                }}
+                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  activeTab === 'notifications'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <BellRing className="w-4 h-4 text-blue-500" />
+                  <span>Order Alerts &amp; Offer Broadcasts</span>
+                </div>
+                <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${isAdminPushActive ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+                  {isAdminPushActive ? 'ON' : 'OFF'}
                 </span>
               </button>
 

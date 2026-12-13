@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { Category, Platform, Product } from '../types/store';
 import { submitTradeInRequestToDB, uploadRequestPhotos } from '../lib/supabase';
+import { triggerAdminOrderPush } from '../lib/push';
 
 interface SellConsolesPageProps {
   onNavigateHome: () => void;
@@ -430,6 +431,7 @@ export const SellConsolesPage: React.FC<SellConsolesPageProps> = ({
       });
 
       if (success) {
+        triggerAdminOrderPush('trade_in', newId);
         setBookingId(newId);
         setBookingSuccess(true);
         try {

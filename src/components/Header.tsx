@@ -19,6 +19,8 @@ import {
   Layers,
   Home,
   ShieldCheck,
+  Bell,
+  BellRing,
 } from 'lucide-react';
 import { AuthUser, Product, Category, Platform, SiteConfig } from '../types/store';
 import { BrandLogo } from './BrandLogo';
@@ -48,6 +50,8 @@ interface HeaderProps {
   onOpenAuth?: () => void;
   onOpenUserOrders?: () => void;
   userOrdersCount?: number;
+  onOpenAlerts?: () => void;
+  alertsEnabled?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -74,6 +78,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenAuth,
   onOpenUserOrders,
   userOrdersCount,
+  onOpenAlerts,
+  alertsEnabled = false,
 }) => {
   const [localSearch, setLocalSearch] = useState(searchQuery);
   const [showSearchDropdown, setShowSearchDropdown] = useState(false);
@@ -306,6 +312,29 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Search className="w-4.5 h-4.5 stroke-[1.8]" />
           </button>
+
+          {/* Offer & Restock Push Alerts Bell */}
+          {onOpenAlerts && (
+            <button
+              onClick={onOpenAlerts}
+              title={alertsEnabled ? 'Offer Alerts Enabled (Manage)' : 'Enable Offer & Restock Alerts'}
+              className={`relative p-2 transition-colors rounded-full hover:bg-[#f3f4f6] dark:hover:bg-[#1e293b] cursor-pointer ${
+                alertsEnabled
+                  ? 'text-blue-600 dark:text-blue-400'
+                  : 'text-[#424242] dark:text-gray-200 hover:text-[#1a73e8] dark:hover:text-[#60a5fa]'
+              }`}
+              aria-label="Offer Alerts"
+            >
+              {alertsEnabled ? (
+                <BellRing className="w-4.5 h-4.5 stroke-[1.9]" />
+              ) : (
+                <Bell className="w-4.5 h-4.5 stroke-[1.8]" />
+              )}
+              {!alertsEnabled && (
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-blue-600" />
+              )}
+            </button>
+          )}
 
           {/* Theme Toggle Button (Desktop only, available in mobile drawer) */}
           <button
@@ -768,6 +797,34 @@ export const Header: React.FC<HeaderProps> = ({
                   {wishlistCount}
                 </span>
               </button>
+
+              {onOpenAlerts && (
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onOpenAlerts();
+                  }}
+                  className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-2.5">
+                    {alertsEnabled ? (
+                      <BellRing className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    ) : (
+                      <Bell className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    )}
+                    <span>Offer &amp; Restock Alerts</span>
+                  </div>
+                  <span
+                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                      alertsEnabled
+                        ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                        : 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300'
+                    }`}
+                  >
+                    {alertsEnabled ? 'ON' : 'Enable'}
+                  </span>
+                </button>
+              )}
 
               {onOpenAdmin && (
                 <button
