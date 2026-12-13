@@ -46,7 +46,7 @@ import {
   upsertProductToDB,
   upsertSiteConfigToDB,
 } from './lib/supabase';
-import { getActivePushSubscription, triggerAdminOrderPush } from './lib/push';
+import { getActivePushSubscription, triggerAdminOrderPush, isPushSupported, getNotificationPermission, subscribeToPush } from './lib/push';
 import { Check } from 'lucide-react';
 
 export interface ResolvedRoute {
@@ -499,6 +499,55 @@ export default function App() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isUserOrdersOpen, setIsUserOrdersOpen] = useState(false);
   const [userOrders, setUserOrders] = useState<Order[]>([]);
+
+  // Automatically ask new visitors for notification permission ~2.2s after storefront loads
+  useEffect(() => {
+    if (isSiteLoading) return;
+    if (currentPage === 'admin') return;
+    if (siteConfig.maintenanceMode && !adminBypassMaintenance) return;
+    if (isAuthModalOpen || isUserOrdersOpen || completedOrder) return;
+    if (!isPushSupported()) return;
+
+    const perm = getNotificationPermission();
+    if (perm === 'denied') return;
+
+    let cancelled = false;
+    let timerId: number | undefined;
+
+    getActivePushSubscription().then((sub) => {
+      if (cancelled) return;
+      if (sub) {
+        setAlertsEnabled(true);
+        return;
+      }
+
+      if (perm === 'granted') {
+        // Permission already granted in browser — silently register subscription
+        subscribeToPush(isAdminUser ? 'admin' : 'customer', authUser?.email).then((res) => {
+          if (!cancelled && res.success) setAlertsEnabled(true);
+        });
+        return;
+      }
+
+      try {
+        const dismissedAt = Number(localStorage.getItem('djn_push_prompt_dismissed_at') || '0');
+        if (dismissedAt && Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000) {
+          return;
+        }
+      } catch {}
+
+      timerId = window.setTimeout(() => {
+        if (!cancelled) {
+          setIsPushModalOpen(true);
+        }
+      }, 2200);
+    });
+
+    return () => {
+      cancelled = true;
+      if (timerId) window.clearTimeout(timerId);
+    };
+  }, [isSiteLoading, currentPage, siteConfig.maintenanceMode, adminBypassMaintenance, isAuthModalOpen, isUserOrdersOpen, completedOrder, isAdminUser, authUser?.email]);
 
   // Helper to accurately extract Google profile details (avatar, name, email)
   const parseGoogleUser = (u: any): AuthUser => {
@@ -1601,7 +1650,7 @@ export default function App() {
 
       {/* PWA Install Popup Banner (Android/Desktop 1-click install & iOS Add to Home Screen guide) */}
       <React.Suspense fallback={null}>
-        <PwaInstallBanner ready={!isSiteLoading} />
+        <PwaInstallBanner ready={!isSiteLoading} hidden={isPushModalOpen || isAuthModalOpen} />
       </React.Suspense>
 
       {/* Mobile Sticky Bottom Icon Navigation Bar */}

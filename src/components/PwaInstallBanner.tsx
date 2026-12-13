@@ -13,15 +13,17 @@ const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 interface PwaInstallBannerProps {
   ready?: boolean;
+  hidden?: boolean;
 }
 
-export const PwaInstallBanner: React.FC<PwaInstallBannerProps> = ({ ready = true }) => {
+export const PwaInstallBanner: React.FC<PwaInstallBannerProps> = ({ ready = true, hidden = false }) => {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [showIosSteps, setShowIosSteps] = useState(false);
 
   const iosDevice = isIOS();
   const alreadyInstalled = isStandalonePWA();
+  const canDirectInstall = Boolean(deferredPrompt);
 
   useEffect(() => {
     return subscribeToInstallPrompt((promptEvent) => {
@@ -33,7 +35,7 @@ export const PwaInstallBanner: React.FC<PwaInstallBannerProps> = ({ ready = true
   }, [iosDevice]);
 
   useEffect(() => {
-    if (!ready || alreadyInstalled) return;
+    if (!ready || hidden || alreadyInstalled) return;
     if (!deferredPrompt && !iosDevice) return;
 
     try {
@@ -47,12 +49,12 @@ export const PwaInstallBanner: React.FC<PwaInstallBannerProps> = ({ ready = true
 
     const timer = window.setTimeout(() => {
       setIsVisible(true);
-    }, 3500);
+    }, 3000);
 
     return () => window.clearTimeout(timer);
-  }, [ready, alreadyInstalled, deferredPrompt, iosDevice]);
+  }, [ready, hidden, alreadyInstalled, deferredPrompt, iosDevice]);
 
-  if (!isVisible || alreadyInstalled) return null;
+  if (!isVisible || hidden || alreadyInstalled) return null;
   if (!deferredPrompt && !iosDevice) return null;
 
   const handleDismiss = () => {
@@ -65,15 +67,17 @@ export const PwaInstallBanner: React.FC<PwaInstallBannerProps> = ({ ready = true
   };
 
   const handleInstallClick = async () => {
-    if (iosDevice) {
-      setShowIosSteps((prev) => !prev);
+    if (canDirectInstall) {
+      const outcome = await promptPWAInstall();
+      if (outcome === 'accepted') {
+        setIsVisible(false);
+      } else if (outcome === 'dismissed') {
+        handleDismiss();
+      }
       return;
     }
-    const outcome = await promptPWAInstall();
-    if (outcome === 'accepted') {
-      setIsVisible(false);
-    } else if (outcome === 'dismissed') {
-      handleDismiss();
+    if (iosDevice) {
+      setShowIosSteps((prev) => !prev);
     }
   };
 
@@ -103,14 +107,14 @@ export const PwaInstallBanner: React.FC<PwaInstallBannerProps> = ({ ready = true
             Install DJN Tech App
           </h4>
           <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
-            {iosDevice
-              ? 'Add to your Home Screen for quick access & instant order/offer alerts.'
-              : 'Get one-tap access, faster checkout & instant restock/offer alerts.'}
+            {canDirectInstall
+              ? 'Get one-tap access, faster checkout & instant restock/offer alerts.'
+              : 'Add to your Home Screen for quick access & instant order/offer alerts.'}
           </p>
         </div>
       </div>
 
-      {iosDevice && showIosSteps && (
+      {!canDirectInstall && iosDevice && showIosSteps && (
         <div className="mt-3 p-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/60 text-[11px] text-gray-700 dark:text-gray-200 space-y-1.5">
           <p className="font-bold text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
             <Smartphone className="w-3.5 h-3.5" />
@@ -139,11 +143,11 @@ export const PwaInstallBanner: React.FC<PwaInstallBannerProps> = ({ ready = true
         >
           <Download className="w-3.5 h-3.5" />
           <span>
-            {iosDevice
-              ? showIosSteps
-                ? 'Hide Steps'
-                : 'How to Install'
-              : 'Install App'}
+            {canDirectInstall
+              ? 'Install App'
+              : showIosSteps
+              ? 'Hide Steps'
+              : 'How to Install'}
           </span>
         </button>
 
