@@ -142,7 +142,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
           content: (
             <div className="space-y-4 text-sm text-[#4b5563] dark:text-gray-300 leading-relaxed">
               <p>
-                Welcome to <strong>DJN Tech</strong> (djntech.in). By accessing our website, purchasing products, or booking repair and trade-in services, you agree to our terms compliant with the <em>Consumer Protection Act, 2019</em> and the <em>Consumer Protection (E-Commerce) Rules, 2020</em>:
+                Welcome to <strong>DJN Tech</strong> (djntech.net). By accessing our website, purchasing products, or booking repair and trade-in services, you agree to our terms compliant with the <em>Consumer Protection Act, 2019</em> and the <em>Consumer Protection (E-Commerce) Rules, 2020</em>:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-xs">
                 <li><strong>100% Genuine Inventory:</strong> All consoles, controllers, and accessories are covered under our dedicated DJN Tech Store Warranty (including 1 Month Shop Warranty on PlayStation & Xbox consoles and controllers, and Testing Warranty on Nintendo series). All pre-owned game discs and consoles undergo technical verification and testing before dispatch.</li>
@@ -198,7 +198,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-gray-200/60 dark:border-gray-700/60 gap-1">
                   <span className="font-bold text-gray-900 dark:text-white">Legal Platform Entity:</span>
-                  <span>DJN Tech Console Store (djntech.in)</span>
+                  <span>DJN Tech Console Store (djntech.net)</span>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-gray-200/60 dark:border-gray-700/60 gap-1">
                   <span className="font-bold text-gray-900 dark:text-white">Registered Address:</span>

@@ -291,7 +291,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Right Zone: Support, Theme, Account, Wishlist, Cart */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
           
           {/* Quick Help Link (desktop only) */}
           <a
@@ -427,6 +427,40 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="absolute top-1 right-0 w-4 h-4 bg-[#1a73e8] text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-in scale-in-75 duration-150">
               {cartCount}
             </span>
+          </button>
+
+          {/* Mobile Profile / Account Button (between Cart and Menu) */}
+          <button
+            onClick={() => {
+              if (authUser && onOpenUserOrders) {
+                onOpenUserOrders();
+              } else if (onOpenAuth) {
+                onOpenAuth();
+              }
+            }}
+            className="md:hidden relative p-1.5 text-[#424242] dark:text-gray-200 hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors rounded-full hover:bg-[#f3f4f6] dark:hover:bg-[#1e293b] cursor-pointer flex items-center justify-center"
+            title={authUser ? 'Open My Dashboard' : 'Sign In / Account'}
+            aria-label={authUser ? 'User Account Dashboard' : 'Sign In'}
+          >
+            {authUser ? (
+              authUser.avatarUrl ? (
+                <img
+                  src={authUser.avatarUrl}
+                  alt={authUser.fullName}
+                  referrerPolicy="no-referrer"
+                  className="w-6 h-6 rounded-full object-cover border border-blue-500"
+                />
+              ) : (
+                <div className="w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-[11px] flex items-center justify-center">
+                  {authUser.fullName.charAt(0).toUpperCase()}
+                </div>
+              )
+            ) : (
+              <User className="w-4.5 h-4.5 stroke-[1.8]" />
+            )}
+            {authUser && (userOrdersCount || 0) > 0 && (
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-blue-600 border border-white dark:border-gray-900" />
+            )}
           </button>
 
           {/* Mobile Menu Button (Horizontal lines) */}
@@ -762,87 +796,92 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             {/* Bottom Footer Area */}
-            <div className="p-4 border-t border-[#e5e7eb] dark:border-[#1e293b] bg-gray-50/50 dark:bg-[#0c121e] space-y-2 shrink-0">
-              {/* Appearance / Dark Mode Toggle */}
-              <button
-                onClick={onToggleTheme}
-                className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
-                aria-label="Toggle dark/light theme"
-              >
-                <div className="flex items-center gap-2.5">
-                  {theme === 'dark' ? (
-                    <Sun className="w-4 h-4 text-amber-400" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-gray-700 dark:text-gray-300" />
-                  )}
-                  <span>{theme === 'dark' ? 'Light Appearance' : 'Dark Appearance'}</span>
-                </div>
-                <span className="text-[10px] uppercase font-bold text-gray-500 bg-gray-200 dark:bg-gray-700 px-2 py-0.5 rounded-full">
-                  {theme === 'dark' ? 'Dark' : 'Light'}
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  onOpenWishlist();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Heart className="w-4 h-4 text-[#d0473e]" />
-                  <span>Wishlist</span>
-                </div>
-                <span className="text-xs bg-gray-200 dark:bg-gray-700 px-2 py-0.5 rounded-full font-bold">
-                  {wishlistCount}
-                </span>
-              </button>
-
-              {onOpenAlerts && (
+            <div className="p-3 border-t border-[#e5e7eb] dark:border-[#1e293b] bg-gray-50/60 dark:bg-[#0c121e] space-y-2.5 shrink-0">
+              <div className="grid grid-cols-2 gap-2">
+                {/* Appearance / Dark Mode Button */}
                 <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onOpenAlerts();
-                  }}
-                  className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                  onClick={onToggleTheme}
+                  className="flex items-center justify-between gap-1.5 px-2.5 py-2.5 rounded-xl bg-white dark:bg-[#151e32] border border-gray-200 dark:border-gray-700/80 text-xs font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-400 dark:hover:border-blue-500 active:scale-[0.98] transition-all shadow-2xs cursor-pointer"
+                  aria-label="Toggle dark/light theme"
                 >
-                  <div className="flex items-center gap-2.5">
-                    {alertsEnabled ? (
-                      <BellRing className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    {theme === 'dark' ? (
+                      <Sun className="w-4 h-4 text-amber-400 shrink-0" />
                     ) : (
-                      <Bell className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                      <Moon className="w-4 h-4 text-gray-700 dark:text-gray-300 shrink-0" />
                     )}
-                    <span>Offer &amp; Restock Alerts</span>
+                    <span className="truncate">Theme</span>
                   </div>
-                  <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                      alertsEnabled
-                        ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                        : 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300'
-                    }`}
-                  >
-                    {alertsEnabled ? 'ON' : 'Enable'}
+                  <span className="text-[10px] uppercase font-bold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded-md shrink-0">
+                    {theme === 'dark' ? 'Dark' : 'Light'}
                   </span>
                 </button>
-              )}
 
-              {onOpenAdmin && (
+                {/* Wishlist Button */}
                 <button
                   onClick={() => {
+                    onOpenWishlist();
                     setIsMobileMenuOpen(false);
-                    onOpenAdmin();
                   }}
-                  className="w-full flex items-center justify-between py-2 px-3 rounded-lg text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+                  className="flex items-center justify-between gap-1.5 px-2.5 py-2.5 rounded-xl bg-white dark:bg-[#151e32] border border-gray-200 dark:border-gray-700/80 text-xs font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-400 dark:hover:border-blue-500 active:scale-[0.98] transition-all shadow-2xs cursor-pointer"
                 >
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                    <span>Admin Panel</span>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <Heart className="w-4 h-4 text-[#d0473e] shrink-0" />
+                    <span className="truncate">Wishlist</span>
                   </div>
-                  <span className="text-[10px] bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-md font-bold">
-                    EDIT SITE
+                  <span className="text-[11px] bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 px-2 py-0.5 rounded-md font-bold shrink-0">
+                    {wishlistCount}
                   </span>
                 </button>
-              )}
+
+                {/* Offer & Restock Alerts Button */}
+                {onOpenAlerts && (
+                  <button
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      onOpenAlerts();
+                    }}
+                    className="flex items-center justify-between gap-1.5 px-2.5 py-2.5 rounded-xl bg-white dark:bg-[#151e32] border border-gray-200 dark:border-gray-700/80 text-xs font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-400 dark:hover:border-blue-500 active:scale-[0.98] transition-all shadow-2xs cursor-pointer"
+                  >
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      {alertsEnabled ? (
+                        <BellRing className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      ) : (
+                        <Bell className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      )}
+                      <span className="truncate">Alerts</span>
+                    </div>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded-md font-bold shrink-0 ${
+                        alertsEnabled
+                          ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300'
+                      }`}
+                    >
+                      {alertsEnabled ? 'ON' : 'Enable'}
+                    </span>
+                  </button>
+                )}
+
+                {/* Admin Panel Button */}
+                {onOpenAdmin && (
+                  <button
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      onOpenAdmin();
+                    }}
+                    className="flex items-center justify-between gap-1.5 px-2.5 py-2.5 rounded-xl bg-white dark:bg-[#151e32] border border-gray-200 dark:border-gray-700/80 text-xs font-semibold text-gray-800 dark:text-gray-200 hover:border-blue-400 dark:hover:border-blue-500 active:scale-[0.98] transition-all shadow-2xs cursor-pointer"
+                  >
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <span className="truncate">Admin</span>
+                    </div>
+                    <span className="text-[10px] bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 px-1.5 py-0.5 rounded-md font-bold shrink-0">
+                      EDIT
+                    </span>
+                  </button>
+                )}
+              </div>
 
               <a
                 href={`https://wa.me/${siteConfig?.whatsappNumber || '918446439374'}`}

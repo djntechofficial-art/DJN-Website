@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Gamepad2, Disc, Banknote, User } from 'lucide-react';
+import { Home, Gamepad2, Disc, Banknote, Wrench } from 'lucide-react';
 import { AuthUser, Category, Platform } from '../types/store';
 
 interface MobileBottomNavProps {
@@ -8,6 +8,7 @@ interface MobileBottomNavProps {
   onNavigateHome: () => void;
   onSelectCategory: (category: Category | 'all', platform?: Platform | 'all') => void;
   onNavigateSellConsoles: () => void;
+  onNavigateRepairConsole: () => void;
   authUser?: AuthUser | null;
   onOpenAuth?: () => void;
   onOpenUserOrders?: () => void;
@@ -20,15 +21,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   onNavigateHome,
   onSelectCategory,
   onNavigateSellConsoles,
-  authUser,
-  onOpenAuth,
-  onOpenUserOrders,
-  userOrdersCount = 0,
+  onNavigateRepairConsole,
 }) => {
   const isHomeActive = currentPage === 'home';
   const isConsolesActive = currentPage === 'consoles';
   const isGamesActive = currentPage === 'preowned_games';
   const isTradeActive = currentPage === 'sell-consoles';
+  const isRepairActive = currentPage === 'repair-console';
 
   return (
     <nav
@@ -94,36 +93,18 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           <span className="text-[10px] mt-0.5 leading-none">Trade</span>
         </button>
 
-        {/* 5. ACCOUNT / PROFILE */}
+        {/* 5. REPAIR (Console & Controller Repairs) */}
         <button
-          onClick={() => {
-            if (authUser && onOpenUserOrders) {
-              onOpenUserOrders();
-            } else if (onOpenAuth) {
-              onOpenAuth();
-            }
-          }}
-          className="flex flex-col items-center justify-center py-1 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors cursor-pointer select-none relative"
-          aria-label={authUser ? 'User Dashboard' : 'Sign In'}
+          onClick={onNavigateRepairConsole}
+          className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none ${
+            isRepairActive
+              ? 'text-blue-600 dark:text-blue-400 font-bold'
+              : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+          }`}
+          aria-label="Console Repair Service"
         >
-          <div className="relative">
-            {authUser?.avatarUrl ? (
-              <img
-                src={authUser.avatarUrl}
-                alt={authUser.fullName}
-                referrerPolicy="no-referrer"
-                className="w-5 h-5 rounded-full object-cover border border-blue-500"
-              />
-            ) : (
-              <User className="w-5 h-5 stroke-[1.8]" />
-            )}
-            {userOrdersCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-blue-600 border border-white dark:border-gray-900" />
-            )}
-          </div>
-          <span className="text-[10px] mt-0.5 leading-none">
-            {authUser ? 'Account' : 'Sign In'}
-          </span>
+          <Wrench className={`w-5 h-5 ${isRepairActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+          <span className="text-[10px] mt-0.5 leading-none">Repair</span>
         </button>
 
       </div>

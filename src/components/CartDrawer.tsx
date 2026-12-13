@@ -109,7 +109,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
               <h3 className="text-base font-bold text-[#212121] dark:text-white">Your cart is currently empty.</h3>
               <p className="text-xs text-[#64748b] dark:text-gray-400 max-w-xs">
-                Before proceed to checkout you must add some products to your shopping cart.
+                Add products to your cart to proceed to checkout.
               </p>
               <button
                 onClick={onClose}
@@ -228,7 +228,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </button>
 
             <p className="text-center text-[10px] text-[#94a3b8] dark:text-gray-400">
-              1 Month Shop Warranty on Consoles & Controllers (Testing Warranty on Nintendo; Warranty does not cover physical and liquid damage) · Express Shipping Available
+              1 Month Shop Warranty on hardware · Express delivery across India
             </p>
           </div>
         )}

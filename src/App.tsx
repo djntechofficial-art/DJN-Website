@@ -1407,8 +1407,6 @@ export default function App() {
             {/* Infinite Running Marquee Ticker */}
             <Marquee announcementText={siteConfig.marqueeAnnouncement} />
 
-
-
             {/* SECTION 1: Featured Products (Horizontal Carousel) */}
             <ProductSectionCarousel
               title="Featured Products"
@@ -1468,7 +1466,7 @@ export default function App() {
             />
 
             {/* SECTION 4: Trust Pillars & Customer Feedback */}
-            <section className="w-full py-6 sm:py-14 lg:py-20 bg-[#f8f9fb] dark:bg-[#0c121e] border-t border-[#eaedf0] dark:border-[#1e293b]">
+            <section className="w-full py-6 sm:py-10 lg:py-12 bg-[#f8f9fb] dark:bg-[#0c121e] border-t border-[#eaedf0] dark:border-[#1e293b]">
               <HomeTrustSections onShopNow={() => handleNavigateCategory('all')} />
             </section>
 
@@ -1613,6 +1611,7 @@ export default function App() {
         onNavigateHome={handleNavigateHome}
         onSelectCategory={handleNavigateCategory}
         onNavigateSellConsoles={handleNavigateSellConsoles}
+        onNavigateRepairConsole={handleNavigateRepairConsole}
         authUser={authUser}
         onOpenAuth={() => setIsAuthModalOpen(true)}
         onOpenUserOrders={() => setIsUserOrdersOpen(true)}

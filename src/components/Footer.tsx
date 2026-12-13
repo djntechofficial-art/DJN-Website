@@ -20,22 +20,22 @@ export const Footer: React.FC<FooterProps> = ({
   siteConfig,
 }) => {
   return (
-    <footer className="bg-white dark:bg-[#080d14] text-[#424242] dark:text-gray-300 border-t border-[#e5e7eb] dark:border-[#1e293b] pt-12 pb-8 transition-colors duration-200">
+    <footer className="bg-white dark:bg-[#080d14] text-[#424242] dark:text-gray-300 border-t border-[#e5e7eb] dark:border-[#1e293b] pt-8 sm:pt-12 pb-24 md:pb-8 transition-colors duration-200">
       <div className="max-w-[1920px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20">
         
         {/* Brand Banner Strip */}
-        <div className="mb-10 pb-8 border-b border-[#e5e7eb] dark:border-[#1e293b] flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mb-6 sm:mb-8 pb-5 sm:pb-6 border-b border-[#e5e7eb] dark:border-[#1e293b] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6">
           <BrandLogo variant="horizontal" />
           <p className="text-xs text-[#64748b] dark:text-gray-400 max-w-md text-center sm:text-right">
-            India's premier console store for authentic PlayStation 5, PS4 consoles, DualSense controllers, and certified tested pre-owned games.
+            Authentic PlayStation, Xbox &amp; Nintendo consoles, controllers, and tested pre-owned games.
           </p>
         </div>
 
         {/* 5 Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-[#e5e7eb] dark:border-[#1e293b] text-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-8 pb-8 border-b border-[#e5e7eb] dark:border-[#1e293b] text-xs">
           
           {/* Column 1: Help Customers */}
-          <div className="space-y-3">
+          <div className="col-span-2 lg:col-span-1 space-y-2.5">
             <h4 className="font-bold text-[#212121] dark:text-white text-sm">Help Customers</h4>
             <p className="text-[#64748b] dark:text-gray-400 leading-relaxed">
               Contact us via WhatsApp or call for fast assistance.
@@ -200,7 +200,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Column 5: Social Connect & Compliance Badge */}
-          <div className="space-y-3">
+          <div className="col-span-2 lg:col-span-1 space-y-3">
             <h4 className="font-bold text-[#212121] dark:text-white text-sm">Regulatory Compliance</h4>
             <div className="p-2.5 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-200/80 dark:border-gray-800 text-[11px] space-y-1">
               <p className="font-semibold text-gray-900 dark:text-white flex items-center gap-1">
@@ -247,7 +247,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom Copyright & Compliance Strip */}
         <div className="pt-6 text-center text-xs text-[#64748b] dark:text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p>© {new Date().getFullYear()} DJN Tech (djntech.in) · Registered in India · All prices inclusive of all taxes (GST)</p>
+          <p>© {new Date().getFullYear()} DJN Tech (djntech.net) · Registered in India · All prices inclusive of GST</p>
           <div className="flex flex-wrap items-center justify-center gap-3 text-[11px]">
             <button onClick={() => onOpenPolicy('shipping')} className="hover:text-[#111827] dark:hover:text-white cursor-pointer">Free Delivery</button>
             <span>·</span>

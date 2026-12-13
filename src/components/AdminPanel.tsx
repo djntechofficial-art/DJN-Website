@@ -149,22 +149,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<AdminTab>('analytics');
   const [activeProductTab, setActiveProductTab] = useState<ProductNavTab>('all');
-  const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
   const [isAdminPushActive, setIsAdminPushActive] = useState(false);
 
-  // Smooth touch navigation refs
-  const adminMobileRibbonRef = useRef<HTMLDivElement>(null);
+  // Smooth touch navigation ref
   const productTabsRef = useRef<HTMLDivElement>(null);
-
-  // Auto-center active admin tab in mobile ribbon
-  useEffect(() => {
-    if (adminMobileRibbonRef.current) {
-      const activeEl = adminMobileRibbonRef.current.querySelector<HTMLElement>(`[data-admin-tab="${activeTab}"]`);
-      if (activeEl) {
-        activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-    }
-  }, [activeTab]);
 
   // Auto-center active category tab in catalog ribbon
   useEffect(() => {
@@ -227,7 +215,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     features: ['100% Genuine Certified', 'Bench tested and verified by DJN Tech'],
     description: 'High quality gaming product inspected and verified by DJN Tech.',
     inTheBox: ['Original Retail Item'],
-    warranty: 'DJN Tech Store Warranty',
+    warranty: '1 Day Testing Warranty',
     themeColor: '#00439c',
     imageUrl: '',
     reviews: [],
@@ -724,7 +712,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       return;
     }
     setEditingProduct(product);
-    setProductForm({ ...product });
+    setProductForm({
+      ...product,
+      warranty: product.warranty || '1 Day Testing Warranty',
+    });
     setFeaturesText((product.features || []).join('\n'));
     setInTheBoxText((product.inTheBox || []).join('\n'));
     setModalTab('basic');
@@ -961,31 +952,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   return (
     <div className="h-screen overflow-hidden bg-[#f8fafc] dark:bg-[#0b1120] text-gray-900 dark:text-gray-100 flex flex-col transition-colors selection:bg-blue-500 selection:text-white">
       
-      {/* TOP EXECUTIVE HEADER BAR */}
-      <header className="shrink-0 h-16 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-gray-200/80 dark:border-gray-800 shadow-2xs">
-        <div className="w-full max-w-[1920px] mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      {/* TOP COMPACT HEADER BAR */}
+      <header className="shrink-0 h-13 sm:h-14 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-gray-200/80 dark:border-gray-800 shadow-2xs">
+        <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2">
           
-          {/* Brand & Connection Indicator */}
-          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-xs sm:text-sm shadow-md shadow-blue-500/20 shrink-0">
+          {/* Brand */}
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-700 via-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-xs shadow-sm shrink-0">
               DJN
             </div>
-            <div className="min-w-0">
-              <h1 className="text-xs sm:text-base font-extrabold text-gray-900 dark:text-white leading-none tracking-tight truncate">
-                Store Management
-              </h1>
-              <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 truncate hidden xs:block">
-                Catalog, inventory, and customer orders
-              </p>
-            </div>
+            <h1 className="text-sm sm:text-base font-extrabold text-gray-900 dark:text-white leading-none tracking-tight truncate">
+              Admin
+            </h1>
           </div>
 
           {/* Quick Actions & Exit Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setActiveTab('notifications')}
-              title={isAdminPushActive ? 'Order Alerts Active (Manage)' : 'Enable Push Order Alerts'}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              title={isAdminPushActive ? 'Order Alerts Active' : 'Enable Push Order Alerts'}
+              className={`flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                 isAdminPushActive
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300'
                   : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 hover:bg-amber-100'
@@ -996,191 +982,190 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               ) : (
                 <Bell className="w-3.5 h-3.5" />
               )}
-              <span className="hidden lg:inline">{isAdminPushActive ? 'Alerts ON' : 'Enable Alerts'}</span>
+              <span className="hidden lg:inline">{isAdminPushActive ? 'Alerts ON' : 'Alerts'}</span>
             </button>
 
             {canManageProducts && (
               <button
                 onClick={handleOpenAddProduct}
-                className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+                className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold shadow-xs transition-all cursor-pointer"
               >
-                <Plus className="w-4 h-4 stroke-[2.5]" />
+                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span className="hidden sm:inline">Add Product</span>
-                <span className="sm:hidden text-[11px]">Add</span>
+                <span className="sm:hidden">Add</span>
               </button>
             )}
 
             <button
               onClick={onExit}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-xs font-semibold text-gray-700 dark:text-gray-200 transition-colors cursor-pointer"
-              title="Return to customer store view"
+              className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-xs font-semibold text-gray-700 dark:text-gray-200 transition-colors cursor-pointer"
+              title="View Store"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">View Store</span>
+              <span className="hidden md:inline">Store</span>
             </button>
 
             <button
               onClick={onLogout}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-950/30 text-xs font-semibold text-red-600 dark:text-red-400 transition-colors cursor-pointer"
-              title="Lock & Exit Admin"
+              className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-950/30 text-xs font-semibold text-red-600 dark:text-red-400 transition-colors cursor-pointer"
+              title="Logout"
             >
               <LogOut className="w-3.5 h-3.5" />
-              <span>Logout</span>
-            </button>
-
-            {/* Mobile More Sheet Trigger */}
-            <button
-              onClick={() => setIsMobileMoreOpen(true)}
-              className="md:hidden p-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 cursor-pointer"
-              aria-label="Open Admin System Menu"
-            >
-              <Menu className="w-4.5 h-4.5 stroke-[2]" />
+              <span className="hidden lg:inline">Logout</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* MOBILE HORIZONTAL SCROLLABLE TABS RIBBON (Touch-optimized swipeable navigation) */}
-      <div className="md:hidden shrink-0 bg-white dark:bg-[#0f172a] border-b border-gray-200/80 dark:border-gray-800/80 px-3 py-2 z-20 shadow-2xs">
-        <div
-          ref={adminMobileRibbonRef}
-          className="flex items-center gap-2 overflow-x-auto overscroll-x-contain no-scrollbar"
-          style={{ WebkitOverflowScrolling: 'touch' }}
-        >
-          {[
-            { id: 'analytics' as AdminTab, label: 'Analytics', count: null, icon: TrendingUp },
-            { id: 'products' as AdminTab, label: 'Catalog', count: products.length, icon: Package },
-            { id: 'orders' as AdminTab, label: 'Orders', count: orders.length, icon: ShoppingBag },
-            { id: 'trade_ins' as AdminTab, label: 'Sell Requests', count: tradeInRequests.length, icon: ArrowLeftRight },
-            { id: 'repairs' as AdminTab, label: 'Repairs', count: repairRequests.length, icon: Wrench },
-            { id: 'notifications' as AdminTab, label: 'Alerts & Offers', count: null, icon: Bell },
-            { id: 'content' as AdminTab, label: 'Banners', count: null, icon: Settings },
-            { id: 'backup' as AdminTab, label: 'Backup', count: null, icon: Database },
-            ...(isSuperAdmin
-              ? [{ id: 'security' as AdminTab, label: 'Security', count: null, icon: KeyRound }]
-              : []),
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                data-admin-tab={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer select-none whitespace-nowrap active:scale-95 ${
-                  isActive
-                    ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/20'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700'
-                }`}
-              >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-gray-400'}`} />
-                <span>{tab.label}</span>
-                {tab.count !== null && (
-                  <span
-                    className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
-                      isActive
-                        ? 'bg-white/25 text-white'
-                        : 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300'
-                    }`}
-                  >
-                    {tab.count}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* BODY WITH VERTICAL SIDEBAR + MAIN WORKSPACE */}
+      {/* BODY WITH GROUPED SIDEBAR + MAIN WORKSPACE */}
       <div className="flex-1 w-full max-w-[1920px] mx-auto flex flex-col md:flex-row overflow-hidden min-h-0">
         
-        {/* VERTICAL SIDEBAR NAVIGATION (DESKTOP ONLY - STATIONARY & LOCKED) */}
-        <aside className="hidden md:flex md:w-64 lg:w-72 shrink-0 bg-white dark:bg-[#0f172a] border-r border-gray-200/80 dark:border-gray-800/80 flex-col p-4 md:p-5 h-full overflow-y-auto no-scrollbar z-10">
+        {/* GROUPED SIDEBAR NAVIGATION (DESKTOP ONLY) */}
+        <aside className="hidden md:flex md:w-56 lg:w-64 shrink-0 bg-white dark:bg-[#0f172a] border-r border-gray-200/80 dark:border-gray-800/80 flex-col p-3.5 h-full overflow-y-auto no-scrollbar z-10">
           
-          <div className="mb-3 px-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-              Navigation
-            </span>
-          </div>
-
-          {/* Vertical Tabs List */}
-          <nav className="flex flex-col gap-1.5">
+          <nav className="flex flex-col gap-4">
             {[
-              { id: 'analytics' as AdminTab, label: 'Analytics & Insights', shortLabel: 'Analytics', count: null, icon: TrendingUp },
-              { id: 'products' as AdminTab, label: 'Product Catalog', shortLabel: 'Catalog', count: products.length, icon: Package },
-              { id: 'orders' as AdminTab, label: 'Customer Orders', shortLabel: 'Orders', count: orders.length, icon: ShoppingBag },
-              { id: 'trade_ins' as AdminTab, label: 'Sell & Trade-In', shortLabel: 'Sell Requests', count: tradeInRequests.length, icon: ArrowLeftRight },
-              { id: 'repairs' as AdminTab, label: 'Console Repairs', shortLabel: 'Repairs', count: repairRequests.length, icon: Wrench },
-              { id: 'notifications' as AdminTab, label: 'Alerts & Offers', shortLabel: 'Alerts', count: null, icon: Bell },
-              { id: 'content' as AdminTab, label: 'Banners & Marketing', shortLabel: 'Marketing', count: null, icon: Settings },
-              { id: 'backup' as AdminTab, label: 'Backup & Restore', shortLabel: 'Backup', count: null, icon: Database },
-              ...(isSuperAdmin
-                ? [{ id: 'security' as AdminTab, label: 'Admin Security', shortLabel: 'Security', count: null, icon: KeyRound }]
-                : []),
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer group ${
-                    isActive
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20 scale-[1.02]'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/60'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-blue-500'}`} />
-                    <span className="truncate">{tab.label}</span>
-                  </div>
-                  {tab.count !== null && (
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ml-2 ${
+              {
+                heading: 'Store',
+                items: [
+                  { id: 'analytics' as AdminTab, label: 'Overview', count: null, icon: TrendingUp },
+                  { id: 'products' as AdminTab, label: 'Catalog', count: products.length, icon: Package },
+                  { id: 'orders' as AdminTab, label: 'Orders', count: orders.length, icon: ShoppingBag },
+                ],
+              },
+              {
+                heading: 'Requests',
+                items: [
+                  { id: 'trade_ins' as AdminTab, label: 'Sell / Trade-In', count: tradeInRequests.length, icon: ArrowLeftRight },
+                  { id: 'repairs' as AdminTab, label: 'Repairs', count: repairRequests.length, icon: Wrench },
+                ],
+              },
+              {
+                heading: 'Settings',
+                items: [
+                  { id: 'content' as AdminTab, label: 'Banners & Site', count: null, icon: Settings },
+                  { id: 'notifications' as AdminTab, label: 'Alerts & Offers', count: null, icon: Bell },
+                  { id: 'backup' as AdminTab, label: 'Backup', count: null, icon: Database },
+                  ...(isSuperAdmin
+                    ? [{ id: 'security' as AdminTab, label: 'Security', count: null, icon: KeyRound }]
+                    : []),
+                ],
+              },
+            ].map((group) => (
+              <div key={group.heading} className="space-y-1">
+                <span className="px-2.5 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 block">
+                  {group.heading}
+                </span>
+                {group.items.map((tab) => {
+                  const Icon = tab.icon;
+                  const isActive = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer group ${
                         isActive
-                          ? 'bg-white/25 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400'
+                          ? 'bg-blue-600 text-white shadow-sm'
+                          : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800/60'
                       }`}
                     >
-                      {tab.count}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-blue-500'}`} />
+                        <span className="truncate">{tab.label}</span>
+                      </div>
+                      {tab.count !== null && (
+                        <span
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ml-2 ${
+                            isActive
+                              ? 'bg-white/25 text-white'
+                              : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400'
+                          }`}
+                        >
+                          {tab.count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </nav>
 
-          {/* Sidebar Bottom Status Card */}
-          <div className="mt-auto pt-4 space-y-3 border-t border-gray-100 dark:border-gray-800">
-            <div className="p-3 rounded-2xl bg-gray-50 dark:bg-[#111827] border border-gray-200/60 dark:border-gray-800 space-y-1.5 text-xs">
-              <div className="flex items-center justify-between text-gray-500 dark:text-gray-400">
-                <span>Currency:</span>
-                <span className="font-bold text-gray-900 dark:text-white">INR (₹)</span>
-              </div>
-              <div className="flex items-center justify-between text-gray-500 dark:text-gray-400">
-                <span>Catalog:</span>
-                <span className="font-bold text-blue-600 dark:text-blue-400">{totalProducts} Products</span>
-              </div>
-            </div>
-
-            {canManageProducts && (
+          {/* Sidebar Bottom Add Product CTA */}
+          {canManageProducts && (
+            <div className="mt-auto pt-3 border-t border-gray-100 dark:border-gray-800">
               <button
                 onClick={handleOpenAddProduct}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-blue-50 hover:bg-blue-100/80 dark:bg-blue-950/40 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400 font-bold text-xs transition-colors cursor-pointer border border-blue-200/60 dark:border-blue-900/40"
+                className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100/80 dark:bg-blue-950/40 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400 font-bold text-xs transition-colors cursor-pointer border border-blue-200/60 dark:border-blue-900/40"
               >
                 <Plus className="w-4 h-4 stroke-[2.5]" />
                 <span>Add Product</span>
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </aside>
 
-        {/* MAIN ADMIN WORKSPACE (INDEPENDENTLY SCROLLABLE WITH PADDING FOR MOBILE BOTTOM NAV) */}
-        <main className="flex-1 min-w-0 h-full overflow-y-auto p-3.5 sm:p-6 lg:p-8 space-y-5 pb-24 md:pb-8">
+        {/* MAIN ADMIN WORKSPACE */}
+        <main className="flex-1 min-w-0 h-full overflow-y-auto p-3 sm:p-5 lg:p-6 space-y-3.5 sm:space-y-4 pb-20 md:pb-6">
+
+        {/* MOBILE SECTION SWITCHERS (Only inside grouped sections: Requests & Settings) */}
+        {(activeTab === 'trade_ins' || activeTab === 'repairs') && (
+          <div className="md:hidden grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-gray-100 dark:bg-gray-800/80 border border-gray-200/60 dark:border-gray-700/60">
+            <button
+              onClick={() => setActiveTab('trade_ins')}
+              className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'trade_ins'
+                  ? 'bg-white dark:bg-[#111827] text-blue-600 dark:text-blue-400 shadow-xs'
+                  : 'text-gray-600 dark:text-gray-400'
+              }`}
+            >
+              <ArrowLeftRight className="w-3.5 h-3.5" />
+              <span>Sell ({tradeInRequests.length})</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('repairs')}
+              className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'repairs'
+                  ? 'bg-white dark:bg-[#111827] text-blue-600 dark:text-blue-400 shadow-xs'
+                  : 'text-gray-600 dark:text-gray-400'
+              }`}
+            >
+              <Wrench className="w-3.5 h-3.5" />
+              <span>Repairs ({repairRequests.length})</span>
+            </button>
+          </div>
+        )}
+
+        {(activeTab === 'content' || activeTab === 'notifications' || activeTab === 'backup' || activeTab === 'security') && (
+          <div className={`md:hidden grid ${isSuperAdmin ? 'grid-cols-4' : 'grid-cols-3'} gap-1 p-1 rounded-xl bg-gray-100 dark:bg-gray-800/80 border border-gray-200/60 dark:border-gray-700/60`}>
+            {[
+              { id: 'content' as AdminTab, label: 'Banners', icon: Settings },
+              { id: 'notifications' as AdminTab, label: 'Alerts', icon: Bell },
+              { id: 'backup' as AdminTab, label: 'Backup', icon: Database },
+              ...(isSuperAdmin ? [{ id: 'security' as AdminTab, label: 'Security', icon: KeyRound }] : []),
+            ].map((sub) => {
+              const Icon = sub.icon;
+              const isSubActive = activeTab === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  onClick={() => setActiveTab(sub.id)}
+                  className={`flex items-center justify-center gap-1 py-2 px-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                    isSubActive
+                      ? 'bg-white dark:bg-[#111827] text-blue-600 dark:text-blue-400 shadow-xs'
+                      : 'text-gray-600 dark:text-gray-400'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{sub.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* ========================================================================= */}
-        {/* TAB 0: ADVANCED ANALYTICS, GRAPHS & STORE INTELLIGENCE */}
+        {/* TAB 0: ANALYTICS */}
         {/* ========================================================================= */}
         {activeTab === 'analytics' && (
           <AdminAnalytics
@@ -1189,77 +1174,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             siteConfig={siteConfig}
             onNavigateTab={(tab) => setActiveTab(tab)}
           />
-        )}
-
-        {/* EXECUTIVE KPI DASHBOARD STATS (Shown on other tabs) */}
-        {activeTab !== 'analytics' && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            
-            {/* KPI 1: Total Catalog Titles */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs relative overflow-hidden group hover:border-blue-500/40 transition-colors">
-              <div className="flex items-center justify-between text-gray-500 dark:text-gray-400 mb-2">
-                <span className="text-xs font-semibold uppercase tracking-wider">Catalog Titles</span>
-                <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                  <Package className="w-4 h-4" />
-                </div>
-              </div>
-              <div className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
-                {totalProducts}
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-blue-600 dark:text-blue-400 mt-2">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>{hardwareCount} Hardware & Accessories · {gamesCount} Games</span>
-              </div>
-            </div>
-
-            {/* KPI 2: Gross Orders Revenue */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs relative overflow-hidden group hover:border-emerald-500/40 transition-colors">
-              <div className="flex items-center justify-between text-gray-500 dark:text-gray-400 mb-2">
-                <span className="text-xs font-semibold uppercase tracking-wider">Gross Orders</span>
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                  <ShoppingBag className="w-4 h-4" />
-                </div>
-              </div>
-              <div className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight">
-                ₹{totalRevenue.toLocaleString('en-IN')}
-              </div>
-              <div className="text-[11px] font-medium text-gray-500 dark:text-gray-400 mt-2">
-                {totalOrders} customer checkouts tracked
-              </div>
-            </div>
-
-            {/* KPI 3: Store Availability */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs relative overflow-hidden group hover:border-emerald-500/40 transition-colors">
-              <div className="flex items-center justify-between text-gray-500 dark:text-gray-400 mb-2">
-                <span className="text-xs font-semibold uppercase tracking-wider">Availability</span>
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-              </div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
-                100% Available
-              </div>
-              <div className="text-[11px] text-gray-500 dark:text-gray-400 font-medium mt-2">
-                All {totalProducts} products open for checkout
-              </div>
-            </div>
-
-            {/* KPI 4: Shipping Policy */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs relative overflow-hidden group hover:border-purple-500/40 transition-colors">
-              <div className="flex items-center justify-between text-gray-500 dark:text-gray-400 mb-2">
-                <span className="text-xs font-semibold uppercase tracking-wider">Free Shipping</span>
-                <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                  <Truck className="w-4 h-4" />
-                </div>
-              </div>
-              <div className="text-xl sm:text-2xl font-black text-purple-600 dark:text-purple-400 tracking-tight">
-                Above ₹{siteConfig.freeShippingThreshold.toLocaleString('en-IN')}
-              </div>
-              <div className="text-[11px] text-gray-500 dark:text-gray-400 font-medium mt-2">
-                Standard ₹{siteConfig.standardShippingFee ?? 99} for smaller orders
-              </div>
-            </div>
-          </div>
         )}
 
         {/* ========================================================================= */}
@@ -1710,28 +1624,28 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         {/* TAB 2: CUSTOMER ORDERS MANAGEMENT */}
         {/* ========================================================================= */}
         {activeTab === 'orders' && (
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             
             {/* Orders Header & Search Toolbar */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-              <div className="flex flex-1 flex-wrap items-center gap-3">
-                <div className="relative flex-1 min-w-[240px]">
-                  <Search className="absolute left-3.5 top-2.5 w-4 h-4 text-gray-400" />
+            <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-2xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+              <div className="flex flex-1 flex-wrap items-center gap-2">
+                <div className="relative flex-1 min-w-[200px]">
+                  <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-gray-400" />
                   <input
                     type="text"
                     value={orderSearch}
                     onChange={(e) => setOrderSearch(e.target.value)}
-                    placeholder="Search by Order ID, customer name, phone, or email..."
-                    className="w-full pl-10 pr-4 py-2 rounded-xl text-xs bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Search ID, name, phone..."
+                    className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
                 <select
                   value={orderStatusFilter}
                   onChange={(e) => setOrderStatusFilter(e.target.value)}
-                  className="px-3 py-2 rounded-xl text-xs bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-xl text-xs bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                 >
-                  <option value="all">All Order Statuses</option>
+                  <option value="all">All Statuses</option>
                   <option value="Confirmed">Confirmed</option>
                   <option value="Dispatched">Dispatched</option>
                   <option value="Out for Delivery">Out for Delivery</option>
@@ -1747,50 +1661,44 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       showToast('Cleared order history');
                     }
                   }}
-                  className="px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-semibold text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
                 >
-                  Clear History
+                  Clear All
                 </button>
               )}
             </div>
 
             {/* Orders Feed */}
             {filteredOrders.length === 0 ? (
-              <div className="p-16 text-center rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs text-gray-400">
-                <ShoppingBag className="w-12 h-12 mx-auto mb-3 opacity-30 stroke-[1.5]" />
-                <p className="text-sm font-bold text-gray-700 dark:text-gray-300">No orders found</p>
-                <p className="text-xs mt-1 text-gray-500">
-                  When customers complete checkout, their order details and shipping info will appear here.
-                </p>
+              <div className="p-10 text-center rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-2xs text-gray-400">
+                <ShoppingBag className="w-9 h-9 mx-auto mb-2 opacity-30" />
+                <p className="text-xs font-bold text-gray-700 dark:text-gray-300">No orders found</p>
               </div>
             ) : (
-              <div className="space-y-3.5">
+              <div className="space-y-3">
                 {filteredOrders.map((o) => (
                   <div
                     key={o.id}
-                    className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs space-y-4 hover:border-blue-500/30 transition-colors"
+                    className="p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-2xs space-y-3 hover:border-blue-500/30 transition-colors"
                   >
                     {/* Top Row: ID, Date, Status & WhatsApp Dispatch Button */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-gray-100 dark:border-gray-800">
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono font-bold text-xs sm:text-sm text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-lg border border-blue-200/50 dark:border-blue-800/50">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-gray-100 dark:border-gray-800">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-lg border border-blue-200/50 dark:border-blue-800/50">
                           #{o.id}
                         </span>
-                        <div className="flex items-center gap-1.5 text-xs text-gray-400">
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>{o.date}</span>
-                        </div>
+                        <span className="text-[11px] text-gray-400">{o.date}</span>
                       </div>
 
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-1.5 sm:gap-2">
                         <button
                           type="button"
                           onClick={() => handleSendWhatsAppUpdate(o)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25d366]/10 text-[#25d366] hover:bg-[#25d366]/20 text-xs font-bold transition-colors cursor-pointer"
-                          title="Open WhatsApp to send customer order notification"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#25d366]/10 text-[#25d366] hover:bg-[#25d366]/20 text-[11px] font-bold transition-colors cursor-pointer"
+                          title="Send WhatsApp update"
                         >
-                          <Send className="w-3.5 h-3.5" />
-                          <span>Notify via WhatsApp</span>
+                          <Send className="w-3 h-3" />
+                          <span>WhatsApp</span>
                         </button>
 
                         <select
@@ -1798,7 +1706,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           onChange={(e) =>
                             handleUpdateOrderStatus(o.id, e.target.value as Order['status'])
                           }
-                          className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white cursor-pointer"
+                          className="px-2 py-1 rounded-lg text-[11px] font-bold bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white cursor-pointer"
                         >
                           <option value="Confirmed">Confirmed</option>
                           <option value="Dispatched">Dispatched</option>
@@ -1809,80 +1717,52 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     </div>
 
                     {/* Customer & Shipping Summary Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs">
-                      <div className="space-y-1">
-                        <span className="text-gray-400 block text-[10px] uppercase font-bold tracking-wider">
-                          Customer
-                        </span>
-                        <p className="font-bold text-gray-900 dark:text-white text-sm">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                      <div className="space-y-0.5">
+                        <p className="font-bold text-gray-900 dark:text-white">
                           {o.customer.fullName}
                         </p>
-                        <p className="text-gray-500 flex items-center gap-1">
-                          <Phone className="w-3 h-3" /> {o.customer.phone}
-                        </p>
-                        <p className="text-gray-500 flex items-center gap-1">
-                          <Mail className="w-3 h-3" /> {o.customer.email}
-                        </p>
+                        <p className="text-[11px] text-gray-500">{o.customer.phone} · {o.customer.email}</p>
                       </div>
 
-                      <div className="space-y-1">
-                        <span className="text-gray-400 block text-[10px] uppercase font-bold tracking-wider">
-                          Shipping Address
-                        </span>
-                        <p className="text-gray-800 dark:text-gray-200 leading-snug">
-                          {o.customer.address}
-                        </p>
-                        <p className="text-gray-500 font-medium">
+                      <div className="space-y-0.5 text-[11px] text-gray-600 dark:text-gray-300">
+                        <p className="leading-snug">{o.customer.address}</p>
+                        <p className="text-gray-400">
                           {o.customer.city}, {o.customer.state} - {o.customer.pincode}
                         </p>
                       </div>
 
-                      <div className="space-y-1">
-                        <span className="text-gray-400 block text-[10px] uppercase font-bold tracking-wider">
-                          Payment & Total
-                        </span>
-                        <p className="font-black text-emerald-600 dark:text-emerald-400 text-base">
+                      <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1">
+                        <p className="font-black text-emerald-600 dark:text-emerald-400 text-sm sm:text-base font-mono">
                           ₹{o.total.toLocaleString('en-IN')}
                         </p>
-                        <div className="flex items-center gap-1.5 mt-0.5">
-                          <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                              o.customer.paymentMethod === 'razorpay'
-                                ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300'
-                                : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
-                            }`}
-                          >
-                            {o.customer.paymentMethod === 'razorpay' ? 'Razorpay (Paid Online)' : o.customer.paymentMethod}
-                          </span>
-                        </div>
-                        {o.customer.paymentId && (
-                          <span className="block text-[10px] font-mono text-gray-400 mt-0.5 truncate">
-                            Txn ID: {o.customer.paymentId}
-                          </span>
-                        )}
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                            o.customer.paymentMethod === 'razorpay'
+                              ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300'
+                              : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
+                          }`}
+                        >
+                          {o.customer.paymentMethod === 'razorpay' ? 'Paid Online' : o.customer.paymentMethod}
+                        </span>
                       </div>
                     </div>
 
                     {/* Ordered Items List */}
-                    <div className="pt-2 border-t border-gray-100 dark:border-gray-800/60">
-                      <span className="text-gray-400 block text-[10px] uppercase font-bold mb-2">
-                        Purchased Items ({o.items.length})
-                      </span>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {o.items.map((item, idx) => (
-                          <div
-                            key={idx}
-                            className="flex items-center justify-between text-xs py-2 px-3 rounded-xl bg-gray-50 dark:bg-[#1a2333]/60 border border-gray-100 dark:border-gray-800"
-                          >
-                            <span className="font-medium text-gray-800 dark:text-gray-200 truncate pr-2">
-                              {item.product.name} <strong className="text-blue-600">(x{item.quantity})</strong>
-                            </span>
-                            <span className="font-bold text-gray-900 dark:text-white shrink-0">
-                              ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-2 border-t border-gray-100 dark:border-gray-800/60">
+                      {o.items.map((item, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between text-xs py-1.5 px-2.5 rounded-lg bg-gray-50 dark:bg-[#1a2333]/60 border border-gray-100 dark:border-gray-800"
+                        >
+                          <span className="font-medium text-gray-800 dark:text-gray-200 truncate pr-2">
+                            {item.product.name} <strong className="text-blue-600">×{item.quantity}</strong>
+                          </span>
+                          <span className="font-mono font-bold text-gray-900 dark:text-white shrink-0">
+                            ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
@@ -1946,27 +1826,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
             </div>
 
-            {/* Stat Summary Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800">
-                <span className="text-[11px] font-medium text-gray-500 dark:text-gray-400">Total Sell Requests</span>
-                <p className="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{tradeInRequests.length}</p>
+            {/* Compact Stat Strip */}
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 text-center">
+              <div className="p-2 sm:p-3 rounded-xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800">
+                <span className="text-[10px] font-semibold text-gray-400 block">Total</span>
+                <p className="text-sm sm:text-lg font-black text-gray-900 dark:text-white">{tradeInRequests.length}</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40">
-                <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">Pending Pickup</span>
-                <p className="text-xl font-bold text-amber-900 dark:text-amber-300 mt-0.5">
+              <div className="p-2 sm:p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40">
+                <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 block">Pickup</span>
+                <p className="text-sm sm:text-lg font-black text-amber-900 dark:text-amber-300">
                   {tradeInRequests.filter((r) => r.status === 'Pending Pickup').length}
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40">
-                <span className="text-[11px] font-medium text-blue-700 dark:text-blue-400">Inspected / Testing</span>
-                <p className="text-xl font-bold text-blue-900 dark:text-blue-300 mt-0.5">
+              <div className="p-2 sm:p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40">
+                <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-400 block">Testing</span>
+                <p className="text-sm sm:text-lg font-black text-blue-900 dark:text-blue-300">
                   {tradeInRequests.filter((r) => r.status === 'Inspected').length}
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40">
-                <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">Completed & Paid</span>
-                <p className="text-xl font-bold text-emerald-900 dark:text-emerald-300 mt-0.5">
+              <div className="p-2 sm:p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40">
+                <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 block">Paid</span>
+                <p className="text-sm sm:text-lg font-black text-emerald-900 dark:text-emerald-300">
                   {tradeInRequests.filter((r) => r.status === 'Completed').length}
                 </p>
               </div>
@@ -2349,27 +2229,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
             </div>
 
-            {/* Stat Summary Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800">
-                <span className="text-[11px] font-medium text-gray-500 dark:text-gray-400">Total Repair Jobs</span>
-                <p className="text-xl font-bold text-gray-900 dark:text-white mt-0.5">{repairRequests.length}</p>
+            {/* Compact Stat Strip */}
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5 text-center">
+              <div className="p-2 sm:p-3 rounded-xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800">
+                <span className="text-[10px] font-semibold text-gray-400 block">Total</span>
+                <p className="text-sm sm:text-lg font-black text-gray-900 dark:text-white">{repairRequests.length}</p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40">
-                <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">Requests Received</span>
-                <p className="text-xl font-bold text-amber-900 dark:text-amber-300 mt-0.5">
+              <div className="p-2 sm:p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40">
+                <span className="text-[10px] font-semibold text-amber-700 dark:text-amber-400 block">New</span>
+                <p className="text-sm sm:text-lg font-black text-amber-900 dark:text-amber-300">
                   {repairRequests.filter((r) => r.status === 'Request Received').length}
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40">
-                <span className="text-[11px] font-medium text-blue-700 dark:text-blue-400">In Bench Repair</span>
-                <p className="text-xl font-bold text-blue-900 dark:text-blue-300 mt-0.5">
+              <div className="p-2 sm:p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40">
+                <span className="text-[10px] font-semibold text-blue-700 dark:text-blue-400 block">Bench</span>
+                <p className="text-sm sm:text-lg font-black text-blue-900 dark:text-blue-300">
                   {repairRequests.filter((r) => r.status === 'In Repair').length}
                 </p>
               </div>
-              <div className="p-3.5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40">
-                <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-400">Delivered & Closed</span>
-                <p className="text-xl font-bold text-emerald-900 dark:text-emerald-300 mt-0.5">
+              <div className="p-2 sm:p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40">
+                <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 block">Done</span>
+                <p className="text-sm sm:text-lg font-black text-emerald-900 dark:text-emerald-300">
                   {repairRequests.filter((r) => r.status === 'Delivered').length}
                 </p>
               </div>
@@ -3650,71 +3530,66 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
 
       {/* ========================================================================= */}
-      {/* PRODUCT ADD / EDIT MODAL WITH LIVE CARD PREVIEW */}
+      {/* PRODUCT ADD / EDIT MODAL */}
       {/* ========================================================================= */}
       {isProductModalOpen && canManageProducts && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150">
-          <div className="relative w-full max-w-4xl max-h-[92vh] rounded-2xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 shadow-2xl flex flex-col overflow-hidden my-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-black/60 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150">
+          <div className="relative w-full max-w-3xl h-[620px] max-h-[90vh] sm:h-[620px] rounded-2xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 shadow-2xl flex flex-col overflow-hidden my-auto">
             
-            {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between shrink-0 bg-gray-50/50 dark:bg-[#161f30]">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-                  <Package className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-gray-900 dark:text-white leading-tight">
-                    {editingProduct ? `Edit: ${editingProduct.name}` : 'Add New Product to Store'}
-                  </h3>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Configure specifications, price, features, and media
-                  </p>
-                </div>
+            {/* Compact Modal Header */}
+            <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between gap-2 shrink-0 bg-gray-50/60 dark:bg-[#161f30]">
+              <div className="flex items-center gap-2 min-w-0">
+                <Package className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white truncate">
+                  {editingProduct ? editingProduct.name : 'Add Product'}
+                </h3>
               </div>
 
               <button
                 onClick={() => setIsProductModalOpen(false)}
-                className="p-1.5 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
+                className="p-1 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Modal Form Sub-Tabs */}
-            <div className="px-6 pt-3 pb-0 border-b border-gray-100 dark:border-gray-800 flex items-center gap-2 overflow-x-auto shrink-0 bg-white dark:bg-[#111827]">
-              {[
-                { id: 'basic' as const, label: '1. Basic Info & Image' },
-                { id: 'pricing' as const, label: '2. Pricing & Offers' },
-                { id: 'specs' as const, label: '3. Features & In The Box' },
-                { id: 'warranty' as const, label: '4. Warranty & Details' },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setModalTab(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-bold border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                    modalTab === tab.id
-                      ? 'border-blue-600 text-blue-600 dark:text-blue-400'
-                      : 'border-transparent text-gray-500 hover:text-gray-800 dark:hover:text-gray-200'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            {/* Compact 4-Column Segmented Sub-Tabs (No Overflow) */}
+            <div className="px-3 sm:px-4 py-2 border-b border-gray-100 dark:border-gray-800 shrink-0 bg-white dark:bg-[#111827]">
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-gray-100 dark:bg-gray-800/80">
+                {[
+                  { id: 'basic' as const, label: 'Info' },
+                  { id: 'pricing' as const, label: 'Price' },
+                  { id: 'specs' as const, label: 'Specs' },
+                  { id: 'warranty' as const, label: 'Warranty' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setModalTab(tab.id)}
+                    className={`py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
+                      modalTab === tab.id
+                        ? 'bg-white dark:bg-[#111827] text-blue-600 dark:text-blue-400 shadow-2xs'
+                        : 'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {/* Modal Body & Live Preview Split */}
-            <form id="product-admin-form" onSubmit={handleSaveProduct} className="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs overscroll-contain">
+            {/* Modal Body & Desktop Preview Split */}
+            <form id="product-admin-form" onSubmit={handleSaveProduct} className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 content-start text-xs overscroll-contain">
               
-              {/* Form Input Columns (Left / 7 cols) */}
-              <div className="lg:col-span-7 space-y-4">
+              {/* Form Inputs */}
+              <div className="lg:col-span-7 space-y-3">
                 
-                {/* SUB-TAB 1: Basic Info & Image */}
+                {/* SUB-TAB 1: Info */}
                 {modalTab === 'basic' && (
-                  <div className="space-y-4 animate-in fade-in duration-100">
+                  <div className="space-y-3 animate-in fade-in duration-100">
                     <div>
-                      <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                        Product Title *
+                      <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                        Title *
                       </label>
                       <input
                         type="text"
@@ -3722,30 +3597,30 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         value={productForm.name}
                         onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
                         placeholder="e.g. PlayStation 5 Slim (Disc Edition)"
-                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
 
                     <div>
-                      <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                        Subtitle / Highlights Line
+                      <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                        Subtitle
                       </label>
                       <input
                         type="text"
                         value={productForm.subtitle}
                         onChange={(e) => setProductForm({ ...productForm, subtitle: e.target.value })}
-                        placeholder="e.g. 1TB Custom SSD · 4K 120Hz · Ray Tracing"
-                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g. 1TB SSD · 4K 120Hz"
+                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">Category *</label>
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Category *</label>
                         <select
                           value={productForm.category}
                           onChange={(e) => setProductForm({ ...productForm, category: e.target.value as Category })}
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           <option value="consoles">Consoles</option>
                           <option value="controllers">Controllers</option>
@@ -3755,55 +3630,62 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       </div>
 
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">Platform *</label>
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Platform *</label>
                         <select
                           value={productForm.platform}
                           onChange={(e) => setProductForm({ ...productForm, platform: e.target.value as Platform })}
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
-                          <option value="PS5">PlayStation 5 (PS5)</option>
-                          <option value="PS4">PlayStation 4 (PS4)</option>
-                          <option value="Xbox">Xbox Series X|S / Xbox One</option>
-                          <option value="Switch">Nintendo Switch</option>
+                          <option value="PS5">PS5</option>
+                          <option value="PS4">PS4</option>
+                          <option value="Xbox">Xbox</option>
+                          <option value="Switch">Switch</option>
                           <option value="Universal">Universal</option>
                         </select>
                       </div>
                     </div>
 
                     <div>
-                      <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                        High-Resolution Image URL
+                      <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                        Image URL
                       </label>
-                      <input
-                        type="url"
-                        value={productForm.imageUrl || ''}
-                        onChange={(e) => setProductForm({ ...productForm, imageUrl: e.target.value })}
-                        placeholder="https://... or /hero-ps5-slim.png"
-                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                      <span className="text-[10px] text-gray-400 mt-1 block">
-                        Direct image link or local path. Instant live preview is visible on the right.
-                      </span>
+                      <div className="flex items-center gap-2">
+                        {productForm.imageUrl && (
+                          <img
+                            src={productForm.imageUrl}
+                            alt=""
+                            className="w-8 h-8 rounded-lg object-contain bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shrink-0"
+                            onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                          />
+                        )}
+                        <input
+                          type="url"
+                          value={productForm.imageUrl || ''}
+                          onChange={(e) => setProductForm({ ...productForm, imageUrl: e.target.value })}
+                          placeholder="https://... or /hero-ps5-slim.png"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">Product Badge</label>
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Badge</label>
                         <input
                           type="text"
                           value={productForm.badge || ''}
                           onChange={(e) => setProductForm({ ...productForm, badge: e.target.value })}
-                          placeholder="e.g. BESTSELLER, 4K GAMING, GOTY"
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          placeholder="BESTSELLER"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">Condition Tag</label>
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Condition</label>
                         <select
                           value={productForm.condition}
                           onChange={(e) => setProductForm({ ...productForm, condition: e.target.value as Condition })}
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           <option value="Brand New Sealed">Brand New Sealed</option>
                           <option value="Pre-Owned Grade A+">Pre-Owned Grade A+</option>
@@ -3813,18 +3695,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       </div>
                     </div>
 
-                    {/* Store Availability */}
-                    <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
-                      <div>
-                        <div className="font-bold text-gray-800 dark:text-gray-200 text-xs">
-                          Store Availability & Stock Status
-                        </div>
-                        <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                          {productForm.inStock !== false
-                            ? '🟢 Available (Item is displayed on website & customers can order)'
-                            : '🔴 Out of Stock (Item is hidden from customer browsing until restocked)'}
-                        </div>
-                      </div>
+                    {/* Compact Stock Toggle */}
+                    <div className="px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 flex items-center justify-between gap-2">
+                      <span className="font-bold text-gray-800 dark:text-gray-200 text-xs">
+                        Stock Status
+                      </span>
                       <button
                         type="button"
                         onClick={() =>
@@ -3834,24 +3709,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                             stockCount: productForm.inStock === false ? 999 : 0,
                           })
                         }
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 shadow-xs ${
+                        className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer shrink-0 ${
                           productForm.inStock !== false
                             ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                             : 'bg-rose-600 hover:bg-rose-700 text-white'
                         }`}
                       >
-                        {productForm.inStock !== false ? 'In Stock (Available)' : 'Out of Stock (Hidden)'}
+                        {productForm.inStock !== false ? 'In Stock' : 'Out of Stock'}
                       </button>
                     </div>
                   </div>
                 )}
 
-                {/* SUB-TAB 2: Pricing & Inventory */}
+                {/* SUB-TAB 2: Price */}
                 {modalTab === 'pricing' && (
-                  <div className="space-y-4 animate-in fade-in duration-100">
-                    <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-3 animate-in fade-in duration-100">
+                    <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
                           Selling Price (₹) *
                         </label>
                         <input
@@ -3860,13 +3735,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           min={0}
                           value={productForm.price}
                           onChange={(e) => setProductForm({ ...productForm, price: Number(e.target.value) })}
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-sm font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-sm font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                          Original MRP (₹) *
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                          MRP (₹) *
                         </label>
                         <input
                           type="number"
@@ -3874,133 +3749,121 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           min={0}
                           value={productForm.mrp}
                           onChange={(e) => setProductForm({ ...productForm, mrp: Number(e.target.value) })}
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-sm font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-sm font-bold text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
                     </div>
 
-                    {/* Auto-Calculated Discount Callout */}
-                    <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/50 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
-                      <span>Calculated Customer Discount:</span>
-                      <strong className="text-sm font-black">
+                    <div className="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/40 text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
+                      <span className="font-medium">Discount</span>
+                      <strong className="text-xs font-black">
                         {productForm.mrp > productForm.price
                           ? `${Math.round(((productForm.mrp - productForm.price) / productForm.mrp) * 100)}% OFF`
                           : '0% OFF'}
                       </strong>
                     </div>
-
-                    {/* Store Availability & Stock Status */}
-                    <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
-                      <div>
-                        <div className="font-bold text-gray-800 dark:text-gray-200 text-xs">
-                          Inventory Availability
-                        </div>
-                        <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
-                          {productForm.inStock !== false
-                            ? '🟢 Available (Customer can add to cart)'
-                            : '🔴 Out of Stock (Hidden from storefront)'}
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setProductForm({
-                            ...productForm,
-                            inStock: productForm.inStock === false ? true : false,
-                            stockCount: productForm.inStock === false ? 999 : 0,
-                          })
-                        }
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 shadow-xs ${
-                          productForm.inStock !== false
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-rose-600 hover:bg-rose-700 text-white'
-                        }`}
-                      >
-                        {productForm.inStock !== false ? 'In Stock (Available)' : 'Out of Stock (Hidden)'}
-                      </button>
-                    </div>
                   </div>
                 )}
 
-                {/* SUB-TAB 3: Features & In The Box */}
+                {/* SUB-TAB 3: Specs */}
                 {modalTab === 'specs' && (
-                  <div className="space-y-4 animate-in fade-in duration-100">
+                  <div className="space-y-3 animate-in fade-in duration-100">
                     <div>
-                      <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                        Bullet Features (1 per line)
+                      <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                        Features (1 per line)
                       </label>
                       <textarea
-                        rows={4}
+                        rows={5}
                         value={featuresText}
                         onChange={(e) => setFeaturesText(e.target.value)}
-                        placeholder="Slimmer design with 1TB ultra-high speed internal SSD&#10;Haptic feedback and adaptive triggers&#10;DJN Tech Store Warranty"
-                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="1TB ultra-high speed SSD&#10;Haptic feedback & triggers"
+                        className="w-full min-h-[110px] bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2.5 text-xs leading-relaxed text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
 
                     <div>
-                      <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                        In The Box Package Items (1 per line)
+                      <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                        In The Box (1 per line)
                       </label>
                       <textarea
                         rows={3}
                         value={inTheBoxText}
                         onChange={(e) => setInTheBoxText(e.target.value)}
-                        placeholder="PS5 Slim Console&#10;DualSense Wireless Controller&#10;HDMI 2.1 Cable&#10;Power Cord"
-                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Console&#10;Controller&#10;HDMI Cable"
+                        className="w-full min-h-[76px] bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2.5 text-xs leading-relaxed text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
 
                     <div>
-                      <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                        Long Product Overview / Story
+                      <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                        Description
                       </label>
                       <textarea
-                        rows={3}
+                        rows={5}
                         value={productForm.description}
                         onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full min-h-[118px] bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2.5 text-xs leading-relaxed text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
                 )}
 
-                {/* SUB-TAB 4: Warranty & QA Details */}
+                {/* SUB-TAB 4: Warranty */}
                 {modalTab === 'warranty' && (
-                  <div className="space-y-4 animate-in fade-in duration-100">
+                  <div className="space-y-3 animate-in fade-in duration-100">
                     <div>
-                      <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">
-                        Warranty Terms Text
+                      <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">
+                        Warranty
                       </label>
                       <input
                         type="text"
                         value={productForm.warranty}
                         onChange={(e) => setProductForm({ ...productForm, warranty: e.target.value })}
-                        placeholder="e.g. 1 Month Shop Warranty (Warranty does not cover physical and liquid damage)"
-                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="1 Day Testing Warranty"
+                        className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {[
+                          '1 Day Testing Warranty',
+                          '7 Days Replacement Warranty',
+                          '1 Month Shop Warranty',
+                        ].map((preset) => (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setProductForm({ ...productForm, warranty: preset })}
+                            className={`px-2 py-1 rounded-md text-[10px] font-bold border transition-colors cursor-pointer ${
+                              productForm.warranty === preset
+                                ? 'bg-blue-600 text-white border-blue-600'
+                                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:border-blue-400'
+                            }`}
+                          >
+                            {preset}
+                          </button>
+                        ))}
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">Genre / Category Tag</label>
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Genre / Tag</label>
                         <input
                           type="text"
                           value={productForm.genre || ''}
                           onChange={(e) => setProductForm({ ...productForm, genre: e.target.value })}
-                          placeholder="e.g. Next-Gen Console, Action RPG"
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          placeholder="Action RPG"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
                       <div>
-                        <label className="font-bold text-gray-800 dark:text-gray-200 block mb-1">Edition</label>
+                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Edition</label>
                         <input
                           type="text"
                           value={productForm.edition || ''}
                           onChange={(e) => setProductForm({ ...productForm, edition: e.target.value })}
-                          placeholder="e.g. Standard Disc Edition"
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-xl p-2.5 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          placeholder="Standard"
+                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
                     </div>
@@ -4008,16 +3871,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 )}
               </div>
 
-              {/* Live Preview Panel (Right / 5 cols) */}
-              <div className="lg:col-span-5 flex flex-col justify-between p-4 rounded-xl bg-gray-50 dark:bg-[#161f30] border border-gray-200 dark:border-gray-700/80">
+              {/* Live Preview Panel (Desktop Only to keep mobile ultra-compact) */}
+              <div className="hidden lg:flex lg:col-span-5 flex-col justify-between p-4 rounded-xl bg-gray-50 dark:bg-[#161f30] border border-gray-200 dark:border-gray-700/80">
                 <div>
                   <div className="flex items-center justify-between pb-2 mb-3 border-b border-gray-200 dark:border-gray-700 text-gray-400">
-                    <span className="text-[10px] uppercase font-bold tracking-wider">Live Customer Card Preview</span>
+                    <span className="text-[10px] uppercase font-bold tracking-wider">Card Preview</span>
                     <Eye className="w-3.5 h-3.5" />
                   </div>
 
                   {/* Mock Card Preview */}
-                  <div className="w-full max-w-[210px] mx-auto rounded-xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 shadow-md overflow-hidden">
+                  <div className="w-full max-w-[200px] mx-auto rounded-xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
                     <div className="relative aspect-4/3 bg-gray-100 dark:bg-gray-800 flex items-center justify-center p-2 overflow-hidden">
                       {productForm.imageUrl ? (
                         <img
@@ -4040,14 +3903,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       )}
                     </div>
 
-                    <div className="p-3 text-left">
+                    <div className="p-2.5 text-left">
                       <div className="text-[10px] text-gray-400 font-semibold mb-0.5">
                         {productForm.platform} · {productForm.condition}
                       </div>
                       <p className="font-bold text-gray-900 dark:text-white text-xs truncate">
                         {productForm.name || 'Product Title'}
                       </p>
-                      <div className="flex items-center gap-1.5 mt-1.5">
+                      <div className="flex items-center gap-1.5 mt-1">
                         <span className="font-bold text-gray-900 dark:text-white text-xs">
                           ₹{productForm.price.toLocaleString('en-IN')}
                         </span>
@@ -4063,33 +3926,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
             </form>
 
-            {/* Modal Sticky Footer Bar - ALWAYS visible and accessible on mobile & desktop */}
-            <div className="px-5 sm:px-6 py-3 border-t border-gray-100 dark:border-gray-800 bg-gray-50/95 dark:bg-[#161f30]/95 backdrop-blur-sm flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
-                <span className="font-semibold text-gray-700 dark:text-gray-300">
-                  {modalTab === 'basic' && 'Step 1/4: Basic Info'}
-                  {modalTab === 'pricing' && 'Step 2/4: Pricing & MRP'}
-                  {modalTab === 'specs' && 'Step 3/4: Specs & In The Box'}
-                  {modalTab === 'warranty' && 'Step 4/4: Warranty & Policy'}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsProductModalOpen(false)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 cursor-pointer active:scale-95"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  form="product-admin-form"
-                  className="px-4 sm:px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs shadow-md shadow-blue-600/20 transition-all cursor-pointer flex items-center gap-1.5"
-                >
-                  <Save className="w-4 h-4" />
-                  <span>Save to Store</span>
-                </button>
-              </div>
+            {/* Compact Sticky Footer */}
+            <div className="px-4 py-2.5 border-t border-gray-100 dark:border-gray-800 bg-gray-50/95 dark:bg-[#161f30]/95 flex items-center justify-end gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsProductModalOpen(false)}
+                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-800 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="product-admin-form"
+                className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>Save Product</span>
+              </button>
             </div>
           </div>
         </div>
@@ -4132,14 +3985,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         </div>
       )}
 
-      {/* MOBILE STICKY BOTTOM NAVIGATION BAR FOR ADMIN */}
+      {/* MOBILE CLEAN 5-TAB BOTTOM NAVIGATION BAR FOR ADMIN */}
       <nav
         aria-label="Admin Mobile Navigation"
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-xl border-t border-gray-200/80 dark:border-gray-800/80 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_25px_rgba(0,0,0,0.5)] transition-colors"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         <div className="grid grid-cols-5 h-14 items-center px-1">
-          {/* 1. Analytics */}
+          {/* 1. Overview */}
           <button
             onClick={() => setActiveTab('analytics')}
             className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none ${
@@ -4149,13 +4002,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             }`}
           >
             <TrendingUp className={`w-5 h-5 ${activeTab === 'analytics' ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
-            <span className="text-[10px] mt-0.5 leading-none">Analytics</span>
+            <span className="text-[10px] mt-0.5 leading-none">Overview</span>
           </button>
 
           {/* 2. Catalog */}
           <button
             onClick={() => setActiveTab('products')}
-            className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none relative ${
+            className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none ${
               activeTab === 'products'
                 ? 'text-blue-600 dark:text-blue-400 font-bold'
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
@@ -4163,7 +4016,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           >
             <div className="relative">
               <Package className={`w-5 h-5 ${activeTab === 'products' ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
-              <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-3 h-3.5 px-1 rounded-full bg-blue-600 text-white text-[8px] font-extrabold flex items-center justify-center leading-none">
                 {products.length}
               </span>
             </div>
@@ -4173,7 +4026,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
           {/* 3. Orders */}
           <button
             onClick={() => setActiveTab('orders')}
-            className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none relative ${
+            className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none ${
               activeTab === 'orders'
                 ? 'text-blue-600 dark:text-blue-400 font-bold'
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
@@ -4182,7 +4035,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <div className="relative">
               <ShoppingBag className={`w-5 h-5 ${activeTab === 'orders' ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
               {orders.length > 0 && (
-                <span className="absolute -top-1 -right-2 min-w-4 h-4 px-1 rounded-full bg-emerald-600 text-white text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-2.5 h-3.5 min-w-3.5 px-1 rounded-full bg-emerald-600 text-white text-[8px] font-extrabold flex items-center justify-center leading-none">
                   {orders.length}
                 </span>
               )}
@@ -4190,277 +4043,48 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
             <span className="text-[10px] mt-0.5 leading-none">Orders</span>
           </button>
 
-          {/* 4. Marketing */}
+          {/* 4. Requests (Sell + Repairs) */}
           <button
-            onClick={() => setActiveTab('content')}
+            onClick={() => {
+              if (activeTab !== 'trade_ins' && activeTab !== 'repairs') {
+                setActiveTab('trade_ins');
+              }
+            }}
             className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none ${
-              activeTab === 'content'
+              activeTab === 'trade_ins' || activeTab === 'repairs'
                 ? 'text-blue-600 dark:text-blue-400 font-bold'
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
-            <Settings className={`w-5 h-5 ${activeTab === 'content' ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
-            <span className="text-[10px] mt-0.5 leading-none">Banners</span>
+            <div className="relative">
+              <ArrowLeftRight className={`w-5 h-5 ${activeTab === 'trade_ins' || activeTab === 'repairs' ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+              {tradeInRequests.length + repairRequests.length > 0 && (
+                <span className="absolute -top-1 -right-2.5 h-3.5 min-w-3.5 px-1 rounded-full bg-amber-500 text-white text-[8px] font-extrabold flex items-center justify-center leading-none">
+                  {tradeInRequests.length + repairRequests.length}
+                </span>
+              )}
+            </div>
+            <span className="text-[10px] mt-0.5 leading-none">Requests</span>
           </button>
 
-          {/* 5. More */}
+          {/* 5. Settings (Banners, Alerts, Backup, Security) */}
           <button
-            onClick={() => setIsMobileMoreOpen(true)}
+            onClick={() => {
+              if (activeTab !== 'content' && activeTab !== 'notifications' && activeTab !== 'backup' && activeTab !== 'security') {
+                setActiveTab('content');
+              }
+            }}
             className={`flex flex-col items-center justify-center py-1 transition-colors cursor-pointer select-none ${
-              activeTab === 'backup' || (isSuperAdmin && activeTab === 'security') || isMobileMoreOpen
+              activeTab === 'content' || activeTab === 'notifications' || activeTab === 'backup' || activeTab === 'security'
                 ? 'text-blue-600 dark:text-blue-400 font-bold'
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
-            <Menu className="w-5 h-5 stroke-[1.8]" />
-            <span className="text-[10px] mt-0.5 leading-none">More</span>
+            <Settings className={`w-5 h-5 ${activeTab === 'content' || activeTab === 'notifications' || activeTab === 'backup' || activeTab === 'security' ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
+            <span className="text-[10px] mt-0.5 leading-none">Settings</span>
           </button>
         </div>
       </nav>
-
-      {/* MOBILE ADMINISTRATIVE BOTTOM SHEET DRAWER */}
-      {isMobileMoreOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex flex-col justify-end">
-          {/* Backdrop */}
-          <div
-            onClick={() => setIsMobileMoreOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in"
-          />
-
-          {/* Sheet */}
-          <div className="relative w-full max-h-[85vh] bg-white dark:bg-[#0f172a] rounded-t-3xl border-t border-gray-200 dark:border-gray-800 p-5 space-y-4 overflow-y-auto shadow-2xl z-10 animate-in slide-in-from-bottom duration-200">
-            {/* Sheet Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-800">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center justify-center">
-                  DJN
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-gray-900 dark:text-white leading-tight">Admin System & Controls</h3>
-                  <p className="text-[10px] text-gray-400">Settings, backup & store navigation</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsMobileMoreOpen(false)}
-                className="p-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 hover:text-gray-700 dark:hover:text-white cursor-pointer"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Quick Actions List */}
-            <div className="space-y-1.5">
-              <button
-                onClick={() => {
-                  setActiveTab('analytics');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'analytics'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <TrendingUp className="w-4 h-4 text-blue-500" />
-                  <span>Analytics & Financial Intelligence</span>
-                </div>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveTab('products');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'products'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Package className="w-4 h-4 text-indigo-500" />
-                  <span>Product Catalog</span>
-                </div>
-                <span className="text-[10px] bg-white/20 dark:bg-gray-700 px-2 py-0.5 rounded-full">
-                  {products.length} Items
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveTab('orders');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'orders'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <ShoppingBag className="w-4 h-4 text-emerald-500" />
-                  <span>Customer Orders & WhatsApp</span>
-                </div>
-                <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-bold">
-                  {orders.length}
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveTab('trade_ins');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'trade_ins'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <ArrowLeftRight className="w-4 h-4 text-blue-500" />
-                  <span>Sell & Trade-In Requests</span>
-                </div>
-                <span className="text-[10px] bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full font-bold">
-                  {tradeInRequests.length}
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveTab('repairs');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'repairs'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Wrench className="w-4 h-4 text-amber-500" />
-                  <span>Console & Controller Repairs</span>
-                </div>
-                <span className="text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full font-bold">
-                  {repairRequests.length}
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveTab('notifications');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'notifications'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <BellRing className="w-4 h-4 text-blue-500" />
-                  <span>Order Alerts &amp; Offer Broadcasts</span>
-                </div>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${isAdminPushActive ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
-                  {isAdminPushActive ? 'ON' : 'OFF'}
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveTab('content');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'content'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Settings className="w-4 h-4 text-amber-500" />
-                  <span>Banners & Marketing Settings</span>
-                </div>
-              </button>
-
-              <button
-                onClick={() => {
-                  setActiveTab('backup');
-                  setIsMobileMoreOpen(false);
-                }}
-                className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                  activeTab === 'backup'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Database className="w-4 h-4 text-purple-500" />
-                  <span>Backup & Restore (JSON Export)</span>
-                </div>
-              </button>
-
-              {isSuperAdmin && (
-                <button
-                  onClick={() => {
-                    setActiveTab('security');
-                    setIsMobileMoreOpen(false);
-                  }}
-                  className={`w-full flex items-center justify-between p-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                    activeTab === 'security'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-50 dark:bg-gray-800/60 text-gray-800 dark:text-gray-200 hover:bg-gray-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <KeyRound className="w-4 h-4 text-rose-500" />
-                    <span>Admin Security & Team Roles</span>
-                  </div>
-                </button>
-              )}
-            </div>
-
-            {/* Quick Utility Actions */}
-            <div className="pt-2 border-t border-gray-100 dark:border-gray-800 space-y-2">
-              {canManageProducts && (
-                <button
-                  onClick={() => {
-                    setIsMobileMoreOpen(false);
-                    handleOpenAddProduct();
-                  }}
-                  className="w-full py-2.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Add New Product to Store</span>
-                </button>
-              )}
-
-              <button
-                onClick={() => {
-                  setIsMobileMoreOpen(false);
-                  onExit();
-                }}
-                className="w-full py-2.5 px-3 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Return to Storefront View</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsMobileMoreOpen(false);
-                  onLogout();
-                }}
-                className="w-full py-2.5 px-3 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Lock & Logout</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* High-Resolution Image Lightbox Modal for Trade-In & Repair Photos */}
       {lightboxImage.isOpen && lightboxImage.images.length > 0 && (

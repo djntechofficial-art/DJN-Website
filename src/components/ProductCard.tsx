@@ -44,28 +44,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       >
         <ProductVisualizer product={product} size="md" />
 
-        {/* Minimal Discount Tag & Badge */}
-        <div className="absolute top-2.5 left-2.5 z-20 flex flex-col gap-1 items-start">
-          {product.discountPercent > 0 && (
-            <span className="text-[10px] font-semibold tracking-tight px-1.5 py-0.5 rounded bg-[#111827] dark:bg-white text-white dark:text-[#111827] shadow-xs">
-              -{product.discountPercent}%
-            </span>
-          )}
-          {product.badge && (
-            <span
-              className={`text-[9px] font-extrabold tracking-wider uppercase px-1.5 py-0.5 rounded shadow-xs ${
-                product.badge === 'ONLY GAME CARD'
-                  ? 'bg-amber-500 text-white dark:bg-amber-400 dark:text-gray-900'
-                  : product.badge === 'WITH BOX'
-                  ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-white'
-                  : 'bg-blue-600 text-white dark:bg-blue-500 dark:text-white'
-              }`}
-            >
-              {product.badge}
-            </span>
-          )}
-        </div>
-
         {/* Wishlist Icon */}
         <button
           onClick={(e) => {
@@ -124,14 +102,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Product Information Body */}
       <div 
         onClick={() => onSelect(product)}
-        className="p-3.5 flex-1 flex flex-col justify-between cursor-pointer text-left"
+        className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between cursor-pointer text-left"
       >
         <div className="space-y-1">
-          {/* Metadata: Platform & Condition (Unboxed text) */}
-          <div className="flex items-center gap-1.5 text-[11px] text-[#6b7280] dark:text-gray-400">
-            <span>{product.platform === 'Switch' || product.platform === 'Nintendo' ? 'Nintendo Switch' : product.platform}</span>
-            <span aria-hidden="true">·</span>
-            <span className="line-clamp-1">{product.condition}</span>
+          {/* Metadata: Platform & Condition / Packaging Tag */}
+          <div className="flex items-center justify-between gap-1.5 text-[10.5px] text-[#6b7280] dark:text-gray-400">
+            <span className="truncate font-medium">
+              {product.platform === 'Switch' || product.platform === 'Nintendo' ? 'Nintendo' : product.platform} · {product.condition}
+            </span>
+            {(product.badge === 'ONLY GAME CARD' || product.badge === 'WITH BOX') && (
+              <span
+                className={`px-1.5 py-0.2 rounded text-[9px] font-bold uppercase shrink-0 ${
+                  product.badge === 'ONLY GAME CARD'
+                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                    : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                }`}
+              >
+                {product.badge === 'ONLY GAME CARD' ? 'Card Only' : 'Boxed'}
+              </span>
+            )}
           </div>
 
           {/* Product Name */}
@@ -143,42 +132,39 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 onSelect(product);
               }
             }}
-            className="text-xs sm:text-sm font-medium text-[#111827] dark:text-gray-100 group-hover:text-[#2563eb] dark:group-hover:text-[#60a5fa] transition-colors line-clamp-2 min-h-[38px] leading-snug block"
+            className="text-xs sm:text-sm font-semibold text-[#111827] dark:text-gray-100 group-hover:text-[#2563eb] dark:group-hover:text-[#60a5fa] transition-colors line-clamp-2 min-h-[34px] leading-snug"
           >
             {product.name}
           </a>
         </div>
 
         {/* Pricing Row */}
-        <div className="mt-2.5 pt-2 border-t border-[#f3f4f6] dark:border-[#1e293b]">
+        <div className="mt-2 pt-2 border-t border-[#f3f4f6] dark:border-[#1e293b]">
           {product.isEnquiryOnly || product.price === 0 ? (
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                  Pre-Order / Enquiry
-                </span>
-              </div>
-              <span className="text-[10px] text-gray-500 dark:text-gray-400 block mt-0.5">
-                WhatsApp booking · No advance fee
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 truncate">
+                Pre-Order · WhatsApp
               </span>
             </div>
           ) : (
-            <>
-              <div className="flex items-baseline gap-2">
-                <span className="text-sm font-semibold text-[#111827] dark:text-white tabular-nums">
+            <div className="flex items-baseline justify-between gap-1.5 flex-wrap">
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-sm font-bold text-[#111827] dark:text-white tabular-nums">
                   ₹{product.price.toLocaleString('en-IN')}
                 </span>
                 {product.mrp > product.price && (
-                  <span className="text-xs text-[#9ca3af] dark:text-gray-500 line-through tabular-nums">
+                  <span className="text-[11px] text-[#9ca3af] dark:text-gray-500 line-through tabular-nums">
                     ₹{product.mrp.toLocaleString('en-IN')}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] text-[#9ca3af] dark:text-gray-400 block mt-0.5">
-                Incl. all taxes
-              </span>
-            </>
+              {product.discountPercent > 0 && (
+                <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                  {product.discountPercent}% OFF
+                </span>
+              )}
+            </div>
           )}
         </div>
       </div>

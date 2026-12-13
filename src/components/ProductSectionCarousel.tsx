@@ -155,19 +155,13 @@ export const ProductSectionCarousel: React.FC<ProductSectionCarouselProps> = ({
   }
 
   return (
-    <section id={id} className={`w-full py-10 sm:py-14 ${containerBgClass} transition-colors duration-200`}>
+    <section id={id} className={`w-full py-6 sm:py-10 ${containerBgClass} transition-colors duration-200`}>
       <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className={`flex items-end justify-between mb-5 pb-3.5 ${borderClass}`}>
+        <div className={`flex items-end justify-between mb-4 pb-2.5 ${borderClass}`}>
           <div>
-            <div className="inline-flex items-center gap-2 mb-1.5">
-              <span className={`w-2 h-2 rounded-full ${badgeDotClass}`} />
-              <span className={`text-[11px] font-bold uppercase tracking-wider ${badgeTextClass}`}>
-                {badgeText}
-              </span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#111827] dark:text-white tracking-[-0.5px] leading-tight">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#111827] dark:text-white tracking-[-0.5px] leading-tight">
               {title}
             </h2>
             <p className="hidden sm:block text-xs text-[#6b7280] dark:text-gray-400 mt-0.5">

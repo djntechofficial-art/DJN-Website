@@ -144,73 +144,73 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-500/5 dark:bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 right-10 w-[420px] h-[420px] bg-indigo-500/5 dark:bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="relative w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-3 sm:pt-6 lg:pt-8 pb-8 sm:pb-12 lg:pb-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div className="relative w-full max-w-[1720px] mx-auto px-4 sm:px-6 md:px-8 lg:px-12 pt-3 sm:pt-6 lg:pt-8 pb-6 sm:pb-10 lg:pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
           
-          {/* Left Column: Editorial Content (Moved Upwards) */}
-          <div className="lg:col-span-6 flex flex-col justify-start z-10 -mt-1 sm:-mt-3 lg:-mt-6">
+          {/* Left Column: Editorial Content */}
+          <div className="lg:col-span-6 flex flex-col justify-start z-10 lg:-mt-4">
             
             {/* Headline - Sofia Sans Condensed */}
-            <h1 className="font-sofia-condensed text-[38px] sm:text-[50px] md:text-[60px] lg:text-[68px] xl:text-[76px] font-bold text-black dark:text-white tracking-[-0.95px] leading-[1.08] sm:leading-[1.04] lg:leading-[1.02]">
-              <span className="sm:hidden">PlayStation 5 & Tested Games</span>
-              <span className="hidden sm:inline">PlayStation 5, controllers & certified games.</span>
+            <h1 className="font-sofia-condensed text-[34px] sm:text-[50px] md:text-[58px] lg:text-[66px] xl:text-[74px] font-bold text-black dark:text-white tracking-[-0.95px] leading-[1.06] sm:leading-[1.03]">
+              <span className="sm:hidden">PlayStation 5 &amp; Tested Games</span>
+              <span className="hidden sm:inline">PlayStation 5, controllers &amp; certified games.</span>
             </h1>
 
-            {/* Subline with improved contrast */}
-            <p className="mt-3 sm:mt-4 lg:mt-5 text-xs sm:text-base md:text-lg text-gray-700 dark:text-gray-200 font-medium leading-relaxed max-w-xl">
-              <span className="sm:hidden">Consoles, accessories & verified pre-owned games.</span>
-              <span className="hidden sm:inline">Brand new consoles, genuine accessories, and verified pre-owned systems with 1 Month Shop Warranty on consoles &amp; controllers (Testing Warranty on Nintendo series; Warranty does not cover physical and liquid damage).</span>
+            {/* Subline */}
+            <p className="mt-2 sm:mt-4 text-xs sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-medium leading-relaxed max-w-xl">
+              <span className="sm:hidden">Consoles, controllers &amp; verified pre-owned discs.</span>
+              <span className="hidden sm:inline">Brand new consoles, genuine accessories, and verified pre-owned games tested in-house before dispatch.</span>
             </p>
 
-            {/* Action CTA Buttons (Stacked on mobile for clean thumb alignment) */}
-            <div className="mt-5 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-5 w-full max-w-md sm:max-w-none">
+            {/* Action CTA Buttons (Side-by-side on mobile & desktop) */}
+            <div className="mt-4 sm:mt-7 grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-4 w-full max-w-md sm:max-w-none">
               {baseItem.isExternalWhatsApp ? (
                 <button
                   onClick={handleProductClick}
-                  className="w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-full transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg flex items-center gap-2 active:scale-[0.98]"
+                  className="justify-center px-4 sm:px-7 py-2.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-full transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md flex items-center gap-1.5 active:scale-[0.98]"
                 >
-                  <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>Pre-Order on WhatsApp</span>
+                  <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white shrink-0" />
+                  <span className="truncate">Pre-Order</span>
                 </button>
               ) : (
                 <button
                   onClick={onExploreConsoles}
-                  className="w-full sm:w-auto justify-center px-6 sm:px-8 py-3.5 sm:py-3 bg-[#111827] dark:bg-blue-600 hover:bg-black dark:hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-full transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg flex items-center gap-2 active:scale-[0.98]"
+                  className="justify-center px-4 sm:px-7 py-2.5 sm:py-3 bg-[#111827] dark:bg-blue-600 hover:bg-black dark:hover:bg-blue-700 text-white text-xs sm:text-sm font-bold rounded-full transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md flex items-center gap-1.5 active:scale-[0.98]"
                 >
-                  <span>Shop Consoles</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <span className="truncate">Shop Consoles</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
               )}
 
               <button
                 onClick={onExploreGames}
-                className="w-full sm:w-auto justify-center px-4 py-2 sm:py-2 text-xs sm:text-sm font-bold text-[#111827] dark:text-gray-200 hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors cursor-pointer flex items-center gap-1 group"
+                className="justify-center px-4 sm:px-6 py-2.5 sm:py-3 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111827] sm:border-transparent sm:bg-transparent text-xs sm:text-sm font-bold text-[#111827] dark:text-gray-200 hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors cursor-pointer flex items-center gap-1 group"
               >
-                <span>Browse Discs</span>
-                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5" />
+                <span className="truncate">Browse Discs</span>
+                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 shrink-0" />
               </button>
             </div>
 
             {/* Trust Pill Strip */}
-            <div className="hidden sm:flex mt-8 sm:mt-10 pt-4 sm:pt-5 border-t border-slate-200/60 dark:border-slate-800/60 flex-wrap items-center gap-x-3 sm:gap-x-5 gap-y-1.5 text-[11px] sm:text-xs text-[#9ca3af] dark:text-gray-400 font-medium">
+            <div className="hidden sm:flex mt-7 pt-4 border-t border-slate-200/60 dark:border-slate-800/60 flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500 dark:text-gray-400 font-medium">
               <span>Free delivery over ₹1,000</span>
               <span>·</span>
-              <span>1 Month Shop Warranty on Consoles &amp; Controllers (Testing Warranty on Nintendo)</span>
+              <span>1 Month Hardware Warranty</span>
               <span>·</span>
-              <span>Verified pre-owned systems</span>
+              <span>Verified Pre-Owned</span>
             </div>
 
           </div>
 
-          {/* Right Column: Frameless Floating 3D Showcase (Completely Borderless & Frameless) */}
-          <div className="lg:col-span-6 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[440px] lg:min-h-[520px]">
+          {/* Right Column: Frameless Floating 3D Showcase */}
+          <div className="lg:col-span-6 relative flex flex-col items-center justify-center min-h-[255px] sm:min-h-[380px] lg:min-h-[460px]">
             
-            {/* Dynamic Ambient Glow Behind Product (Pure Soft Light Aura) */}
+            {/* Dynamic Ambient Glow */}
             <div
-              className={`absolute w-[280px] sm:w-[400px] lg:w-[460px] h-[280px] sm:h-[400px] lg:h-[460px] rounded-full blur-[90px] opacity-60 dark:opacity-75 pointer-events-none transition-all duration-700 ${currentItem.ambientGlow}`}
+              className={`absolute w-[240px] sm:w-[360px] lg:w-[430px] h-[240px] sm:h-[360px] lg:h-[430px] rounded-full blur-[85px] opacity-60 dark:opacity-75 pointer-events-none transition-all duration-700 ${currentItem.ambientGlow}`}
             />
 
-            {/* Interactive Floating Product (Completely Frameless) */}
+            {/* Interactive Floating Product */}
             <div
               onClick={handleProductClick}
               className="relative z-10 w-full flex flex-col items-center justify-center cursor-pointer group select-none"
@@ -219,25 +219,24 @@ export const Hero: React.FC<HeroProps> = ({
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentItem.id}
-                  initial={{ opacity: 0, scale: 0.94, y: 14 }}
+                  initial={{ opacity: 0, scale: 0.94, y: 12 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 1.04, y: -14 }}
-                  transition={{ duration: 0.45, ease: 'easeOut' }}
-                  className="relative flex items-center justify-center py-2 sm:py-4"
+                  exit={{ opacity: 0, scale: 1.04, y: -12 }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                  className="relative flex items-center justify-center py-1 sm:py-3"
                 >
-                  {/* Floating Product Image with realistic studio drop-shadow */}
                   <motion.img
                     src={currentItem.image}
                     alt={currentItem.title}
                     animate={{
-                      y: [0, -10, 0],
+                      y: [0, -8, 0],
                     }}
                     transition={{
                       duration: 4.5,
                       repeat: Infinity,
                       ease: 'easeInOut',
                     }}
-                    className="w-auto h-[270px] sm:h-[370px] md:h-[420px] lg:h-[470px] max-w-full object-contain filter drop-shadow-[0_22px_36px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_28px_50px_rgba(0,0,0,0.7)] transition-transform duration-500 group-hover:scale-105"
+                    className="w-auto h-[210px] sm:h-[330px] md:h-[380px] lg:h-[430px] max-w-full object-contain filter drop-shadow-[0_20px_32px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_24px_44px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:scale-105"
                     loading="eager"
                     fetchPriority="high"
                     decoding="async"
@@ -245,36 +244,27 @@ export const Hero: React.FC<HeroProps> = ({
                 </motion.div>
               </AnimatePresence>
 
-              {/* Product Price Card / WhatsApp Pre-Order Action Pill */}
+              {/* Compact Product Pill */}
               {baseItem.isExternalWhatsApp ? (
                 <motion.div
                   key={`pill-${currentItem.id}`}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="mt-2 sm:mt-3 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl sm:rounded-full bg-white/95 dark:bg-[#111827]/95 backdrop-blur-xl border border-emerald-500/30 dark:border-emerald-500/40 shadow-[0_12px_36px_rgba(16,185,129,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)] transition-all group-hover:scale-105 group-hover:shadow-xl max-w-[94vw] sm:max-w-none text-center sm:text-left cursor-pointer"
+                  className="mt-2 inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-5 py-2 rounded-full bg-white/95 dark:bg-[#111827]/95 backdrop-blur-xl border border-emerald-500/30 dark:border-emerald-500/40 shadow-lg transition-all group-hover:scale-105 max-w-[94vw] sm:max-w-none cursor-pointer"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5 shrink-0">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                    </span>
-                    <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white leading-tight">
-                      {currentItem.title}
-                    </span>
-                  </div>
-
-                  <div className="hidden sm:block h-3.5 w-px bg-slate-300/60 dark:bg-slate-700/60" />
-
-                  <div className="flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/60 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 font-extrabold text-xs sm:text-sm">
-                    <MessageCircle className="w-4 h-4 fill-emerald-500 text-white dark:text-emerald-950" />
-                    <span>Order on WhatsApp: +91 84464 39374</span>
-                  </div>
-
-                  <div className="hidden sm:flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 pl-1 group-hover:translate-x-0.5 transition-transform">
-                    <span>Chat Now</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </div>
+                  <span className="relative flex h-2 w-2 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span className="text-[11px] sm:text-sm font-bold text-gray-900 dark:text-white truncate">
+                    {currentItem.title}
+                  </span>
+                  <div className="h-3.5 w-px bg-slate-300/60 dark:bg-slate-700/60 shrink-0" />
+                  <span className="flex items-center gap-1 shrink-0 text-emerald-700 dark:text-emerald-400 font-extrabold text-[11px] sm:text-xs">
+                    <MessageCircle className="w-3.5 h-3.5 fill-emerald-500 text-white dark:text-emerald-950" />
+                    <span>WhatsApp</span>
+                  </span>
                 </motion.div>
               ) : (
                 <motion.div
@@ -282,36 +272,22 @@ export const Hero: React.FC<HeroProps> = ({
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="mt-2 sm:mt-3 inline-flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3 px-4 sm:px-5 py-2 sm:py-2.5 rounded-2xl sm:rounded-full bg-white/90 dark:bg-[#111827]/90 backdrop-blur-xl border border-gray-100 dark:border-gray-800 shadow-[0_12px_36px_rgba(0,0,0,0.10)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.55)] transition-all group-hover:scale-105 group-hover:shadow-xl max-w-[94vw] sm:max-w-none text-center sm:text-left"
+                  className="mt-2 inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-5 py-2 rounded-full bg-white/95 dark:bg-[#111827]/95 backdrop-blur-xl border border-gray-200/80 dark:border-gray-800 shadow-lg transition-all group-hover:scale-105 max-w-[94vw] sm:max-w-none"
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                    <span className="text-xs sm:text-sm font-bold text-gray-900 dark:text-white leading-tight">
-                      {currentItem.title}
-                    </span>
-                  </div>
-
-                  <div className="hidden sm:block h-3.5 w-px bg-slate-300/60 dark:bg-slate-700/60" />
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-sm sm:text-base font-black text-blue-600 dark:text-blue-400 font-mono tracking-tight">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="text-[11px] sm:text-sm font-bold text-gray-900 dark:text-white truncate">
+                    {currentItem.title}
+                  </span>
+                  <div className="h-3.5 w-px bg-slate-300/60 dark:bg-slate-700/60 shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="text-xs sm:text-sm font-black text-blue-600 dark:text-blue-400 font-mono">
                       {currentItem.price}
                     </span>
-                    {currentItem.mrp && (
-                      <span className="text-xs text-gray-400 line-through">
-                        {currentItem.mrp}
-                      </span>
-                    )}
                     {currentItem.discount && (
                       <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded-md">
                         {currentItem.discount}
                       </span>
                     )}
-                  </div>
-
-                  <div className="hidden sm:flex items-center gap-1 text-[11px] font-bold text-gray-700 dark:text-gray-300 pl-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    <span>View</span>
-                    <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </motion.div>
               )}

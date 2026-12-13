@@ -112,58 +112,50 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
         if (selectedPlatform === 'PS5') {
           return {
             title: 'PlayStation 5 Consoles',
-            subtitle: 'Brand new factory-sealed and verified pre-owned PS5 consoles with 1 Month Shop Warranty (Warranty does not cover physical and liquid damage).',
-            tag: 'PlayStation 5 Consoles'
+            subtitle: 'Sealed and tested pre-owned PS5 systems with 1 Month Shop Warranty.',
           };
         }
         if (selectedPlatform === 'PS4') {
           return {
             title: 'PlayStation 4 Consoles',
-            subtitle: 'Tested pre-owned PS4 consoles with 1 Month Shop Warranty (Warranty does not cover physical and liquid damage).',
-            tag: 'PlayStation 4 Consoles'
+            subtitle: 'Tested pre-owned PS4 systems with 1 Month Shop Warranty.',
           };
         }
         if (selectedPlatform === 'Xbox') {
           return {
             title: 'Xbox Consoles',
-            subtitle: 'Xbox Series X and Series S consoles with 1 Month Shop Warranty (Warranty does not cover physical and liquid damage).',
-            tag: 'Xbox Consoles'
+            subtitle: 'Xbox Series X & Series S consoles with 1 Month Shop Warranty.',
           };
         }
         if (selectedPlatform === 'Nintendo' || selectedPlatform === 'Switch') {
           return {
             title: 'Nintendo Consoles',
-            subtitle: 'Certified Pre-Owned Nintendo Switch systems with Testing Warranty (Warranty does not cover physical and liquid damage).',
-            tag: 'Nintendo Consoles'
+            subtitle: 'Pre-owned Nintendo Switch systems with Testing Warranty.',
           };
         }
         return {
           title: 'PlayStation, Xbox & Nintendo Consoles',
-          subtitle: 'Certified pre-owned and sealed consoles with 1 Month Shop Warranty on PlayStation & Xbox, and Testing Warranty on Nintendo series (Warranty does not cover physical and liquid damage).',
-          tag: 'Consoles'
+          subtitle: 'Sealed and verified pre-owned consoles with shop warranty coverage.',
         };
       case 'controllers':
         return {
           title: 'Wireless Controllers',
-          subtitle: 'Original DualSense and Xbox wireless controllers with 1 Month Shop Warranty (Warranty does not cover physical and liquid damage).',
-          tag: 'Controllers'
+          subtitle: 'Original DualSense and Xbox controllers with 1 Month Shop Warranty.',
         };
       case 'accessories':
         return {
           title: 'Gaming Accessories',
-          subtitle: 'Charging stations, stands, cables, and essential gaming accessories.',
-          tag: 'Accessories'
+          subtitle: 'Charging stations, stands, cables, and essential gear.',
         };
       default:
         return {
           title: 'All Products',
-          subtitle: 'Browse consoles, controllers, and tested pre-owned games.',
-          tag: 'Store Catalog'
+          subtitle: 'Consoles, controllers, accessories, and tested pre-owned games.',
         };
     }
   };
 
-  const { title, subtitle, tag } = getCategoryDetails();
+  const { title, subtitle } = getCategoryDetails();
   const showPlatformFilter = category === 'consoles' || category === 'preowned_games' || category === 'all';
 
   return (
@@ -200,16 +192,13 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
         </div>
 
         {/* Category Header Banner */}
-        <div className="bg-white dark:bg-[#111827] rounded-2xl border border-[#e5e7eb] dark:border-[#1e293b] p-4 sm:p-8 mb-5 sm:mb-8 shadow-xs">
+        <div className="bg-white dark:bg-[#111827] rounded-2xl border border-[#e5e7eb] dark:border-[#1e293b] p-4 sm:p-6 mb-5 sm:mb-6 shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
             <div>
-              <span className="text-[11px] sm:text-xs font-bold text-[#1a73e8] dark:text-[#60a5fa] uppercase tracking-wider block mb-1">
-                {tag}
-              </span>
               <h1 className="text-xl sm:text-3xl font-extrabold text-[#111827] dark:text-white tracking-tight">
                 {title}
               </h1>
-              <p className="hidden sm:block text-xs sm:text-sm text-[#6b7280] dark:text-gray-300 mt-1.5 max-w-2xl leading-relaxed">
+              <p className="hidden sm:block text-xs sm:text-sm text-[#6b7280] dark:text-gray-300 mt-1 max-w-2xl leading-relaxed">
                 {subtitle}
               </p>
             </div>
