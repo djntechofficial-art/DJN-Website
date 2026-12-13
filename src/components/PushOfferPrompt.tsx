@@ -7,6 +7,9 @@ import {
   getActivePushSubscription,
   subscribeToPush,
   unsubscribeFromPush,
+  subscribeToInstallPrompt,
+  promptPWAInstall,
+  BeforeInstallPromptEvent,
 } from '../lib/push';
 
 interface PushOfferModalProps {
@@ -25,15 +28,12 @@ export const PushOfferModal: React.FC<PushOfferModalProps> = ({
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-    };
-    window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
+    return subscribeToInstallPrompt((promptEvent) => {
+      setDeferredPrompt(promptEvent);
+    });
   }, []);
 
   useEffect(() => {
@@ -76,10 +76,7 @@ export const PushOfferModal: React.FC<PushOfferModalProps> = ({
   };
 
   const handleInstallPWA = async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    setDeferredPrompt(null);
+    await promptPWAInstall();
   };
 
   return (

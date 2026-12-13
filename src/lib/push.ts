@@ -4,6 +4,53 @@ export const VAPID_PUBLIC_KEY =
   import.meta.env.VITE_VAPID_PUBLIC_KEY ||
   'BALJO6bAaT3wpsfKyVvxGUfPJmc-HNz215o_c5GgA84JGu9rOmwI5sHsugXGoJiZlB7zcppUpZxCzhqr-V5RkdE';
 
+export interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+const installListeners = new Set<(prompt: BeforeInstallPromptEvent | null) => void>();
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e: Event) => {
+    e.preventDefault();
+    deferredInstallPrompt = e as BeforeInstallPromptEvent;
+    installListeners.forEach((cb) => cb(deferredInstallPrompt));
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installListeners.forEach((cb) => cb(null));
+  });
+}
+
+export function getDeferredInstallPrompt(): BeforeInstallPromptEvent | null {
+  return deferredInstallPrompt;
+}
+
+export function subscribeToInstallPrompt(
+  cb: (prompt: BeforeInstallPromptEvent | null) => void
+): () => void {
+  installListeners.add(cb);
+  cb(deferredInstallPrompt);
+  return () => {
+    installListeners.delete(cb);
+  };
+}
+
+export async function promptPWAInstall(): Promise<'accepted' | 'dismissed' | 'unavailable'> {
+  if (!deferredInstallPrompt) return 'unavailable';
+  const promptEvent = deferredInstallPrompt;
+  await promptEvent.prompt();
+  const choice = await promptEvent.userChoice;
+  if (choice.outcome === 'accepted') {
+    deferredInstallPrompt = null;
+    installListeners.forEach((cb) => cb(null));
+  }
+  return choice.outcome;
+}
+
 export interface OfferNotificationRecord {
   id: string;
   title: string;

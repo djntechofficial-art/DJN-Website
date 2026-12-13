@@ -32,6 +32,7 @@ const AuthModal = React.lazy(() => import('./components/AuthModal').then(m => ({
 const UserOrdersModal = React.lazy(() => import('./components/UserOrdersModal').then(m => ({ default: m.UserOrdersModal })));
 const MaintenancePage = React.lazy(() => import('./components/MaintenancePage').then(m => ({ default: m.MaintenancePage })));
 const PushOfferModal = React.lazy(() => import('./components/PushOfferPrompt').then(m => ({ default: m.PushOfferModal })));
+const PwaInstallBanner = React.lazy(() => import('./components/PwaInstallBanner').then(m => ({ default: m.PwaInstallBanner })));
 import { DEFAULT_SITE_CONFIG } from './data/siteConfig';
 import {
   fetchProductsFromDB,
@@ -1599,6 +1600,11 @@ export default function App() {
           />
         </React.Suspense>
       )}
+
+      {/* PWA Install Popup Banner (Android/Desktop 1-click install & iOS Add to Home Screen guide) */}
+      <React.Suspense fallback={null}>
+        <PwaInstallBanner ready={!isSiteLoading} />
+      </React.Suspense>
 
       {/* Mobile Sticky Bottom Icon Navigation Bar */}
       <MobileBottomNav
