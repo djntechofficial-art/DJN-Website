@@ -566,6 +566,12 @@ export const Header: React.FC<HeaderProps> = ({
                 isActive: currentPage === 'consoles'
               },
               {
+                id: 'playstation-handheld',
+                label: 'PlayStation Handheld',
+                onClick: () => onSelectCategory('playstation_handheld', 'all'),
+                isActive: currentPage === 'playstation_handheld'
+              },
+              {
                 id: 'controllers',
                 label: 'Controllers',
                 onClick: () => onSelectCategory('controllers', 'all'),
@@ -722,6 +728,16 @@ export const Header: React.FC<HeaderProps> = ({
                     setIsMobileMenuOpen(false);
                   },
                   isActive: currentPage === 'consoles'
+                },
+                {
+                  id: 'playstation-handheld',
+                  label: 'PlayStation Handheld',
+                  icon: Gamepad2,
+                  onClick: () => {
+                    onSelectCategory('playstation_handheld', 'all');
+                    setIsMobileMenuOpen(false);
+                  },
+                  isActive: currentPage === 'playstation_handheld'
                 },
                 {
                   id: 'controllers',

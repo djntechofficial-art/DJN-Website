@@ -106,7 +106,7 @@ export function resolveRouteFromUrl(availableProducts: Product[]): ResolvedRoute
       'admin', 'cart', 'wishlist', 'orders', 'my-orders', 'sell', 'sell-consoles',
       'repair', 'repair-console', 'specials', 'deals', 'terms', 'privacy',
       'shipping', 'refund', 'contact', 'about', 'grievance', 'consoles',
-      'controllers', 'games', 'preowned_games', 'preowned-games', 'accessories',
+      'controllers', 'playstation_handheld', 'playstation-handheld', 'handheld', 'psp', 'ps-vita', 'ps-portal', 'games', 'preowned_games', 'preowned-games', 'accessories',
       'shop', 'all', 'store', 'catalog', 'nintendo-games', 'switch-games',
       'ps5-games', 'ps4-games', 'xbox-games', 'console-games', 'nintendo', 'switch'
     ];
@@ -159,6 +159,17 @@ export function resolveRouteFromUrl(availableProducts: Product[]): ResolvedRoute
   }
   if (catSlug === 'xbox-games' || rawHash === '#xbox-games') {
     return { page: 'preowned_games', category: 'preowned_games', platform: 'Xbox', product: null, policy: null };
+  }
+  if (
+    catSlug === 'playstation_handheld' ||
+    catSlug === 'playstation-handheld' ||
+    catSlug === 'handheld' ||
+    catSlug === 'psp' ||
+    catSlug === 'ps-vita' ||
+    catSlug === 'ps-portal' ||
+    rawHash === '#playstation-handheld'
+  ) {
+    return { page: 'playstation_handheld', category: 'playstation_handheld', platform: 'all', product: null, policy: null };
   }
   if (catSlug === 'controllers' || rawHash === '#controllers') {
     return { page: 'controllers', category: 'controllers', platform: 'all', product: null, policy: null };
@@ -245,9 +256,18 @@ export default function App() {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
+        const isLegacyUneditedHero =
+          !Array.isArray(parsed.heroSlides) &&
+          parsed.heroHeadline === 'Consoles, Controllers & Pre-Owned Games';
         return {
           ...DEFAULT_SITE_CONFIG,
           ...parsed,
+          heroHeadline: isLegacyUneditedHero
+            ? DEFAULT_SITE_CONFIG.heroHeadline
+            : parsed.heroHeadline || DEFAULT_SITE_CONFIG.heroHeadline,
+          heroSubheadline: isLegacyUneditedHero
+            ? DEFAULT_SITE_CONFIG.heroSubheadline
+            : parsed.heroSubheadline || DEFAULT_SITE_CONFIG.heroSubheadline,
           maintenanceMode:
             parsed.maintenanceMode !== undefined
               ? parsed.maintenanceMode
@@ -757,6 +777,8 @@ export default function App() {
       ? `${plat} Games`
       : cat === 'preowned_games'
       ? 'Console Games'
+      : cat === 'playstation_handheld'
+      ? 'PlayStation Handheld'
       : cat.replace('_', ' ').toUpperCase();
     document.title = `${catLabel} | DJN Tech Online Store`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1028,9 +1050,9 @@ export default function App() {
 
   // Section collections for Home page: Distinct, non-overlapping, and thematic catalogs
   const featuredProducts = useMemo(() => {
-    // 1. Hardware first (consoles & controllers)
+    // 1. Hardware first (consoles, PlayStation handhelds & controllers)
     const hardware = visibleProducts.filter(
-      (p) => p.category === 'consoles' || p.category === 'controllers'
+      (p) => p.category === 'consoles' || p.category === 'playstation_handheld' || p.category === 'controllers'
     );
 
     // 2. High-profile flagship blockbusters & GOTY masterpieces
@@ -1451,6 +1473,7 @@ export default function App() {
               featuredProduct={visibleProducts.find((p) => !isTestProduct(p)) || visibleProducts[0]}
               onSelectProduct={handleSelectProduct}
               products={visibleProducts}
+              siteConfig={siteConfig}
             />
 
             {/* Infinite Running Marquee Ticker */}

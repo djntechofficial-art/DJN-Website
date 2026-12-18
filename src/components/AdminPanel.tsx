@@ -16,7 +16,7 @@ import {
   upsertProductToDB,
   deleteProductFromDB,
   toggleProductAvailabilityInDB,
-  upsertSiteConfigToDB,
+  upsertSiteConfigDetailed,
   updateOrderStatusInDB,
   updateAdminCredentials,
   parseMaintenanceReturn,
@@ -39,6 +39,7 @@ import {
 } from '../lib/supabase';
 import { AdminAnalytics } from './AdminAnalytics';
 import { AdminNotificationsTab } from './AdminNotificationsTab';
+import { AdminHeroEditor } from './AdminHeroEditor';
 import { getActivePushSubscription, playNotificationChime } from '../lib/push';
 import {
   Package,
@@ -129,6 +130,7 @@ type AdminTab =
 type ProductNavTab =
   | 'all'
   | 'consoles'
+  | 'playstation_handheld'
   | 'controllers'
   | 'accessories'
   | 'ps5_games'
@@ -571,6 +573,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         count: products.filter((p) => p.category === 'consoles').length,
       },
       {
+        id: 'playstation_handheld' as ProductNavTab,
+        label: 'PS Handheld',
+        icon: Gamepad2,
+        count: products.filter((p) => p.category === 'playstation_handheld').length,
+      },
+      {
         id: 'controllers' as ProductNavTab,
         label: 'Controllers',
         icon: Gamepad2,
@@ -617,6 +625,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         // Tab filter
         let matchesTab = true;
         if (activeProductTab === 'consoles') matchesTab = p.category === 'consoles';
+        else if (activeProductTab === 'playstation_handheld') matchesTab = p.category === 'playstation_handheld';
         else if (activeProductTab === 'controllers') matchesTab = p.category === 'controllers';
         else if (activeProductTab === 'accessories') matchesTab = p.category === 'accessories';
         else if (activeProductTab === 'ps5_games') matchesTab = p.category === 'preowned_games' && p.platform === 'PS5';
@@ -673,6 +682,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
     if (activeProductTab === 'consoles') {
       initialCategory = 'consoles';
+      initialPlatform = 'PS5';
+    } else if (activeProductTab === 'playstation_handheld') {
+      initialCategory = 'playstation_handheld';
       initialPlatform = 'PS5';
     } else if (activeProductTab === 'controllers') {
       initialCategory = 'controllers';
@@ -855,11 +867,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const handleSaveSiteConfig = (e: React.FormEvent) => {
     e.preventDefault();
     onUpdateSiteConfig(configForm);
-    upsertSiteConfigToDB(configForm).then((success) => {
+    upsertSiteConfigDetailed(configForm).then(({ success, schemaOutdated }) => {
       if (!success) {
         showToast('Site settings update blocked by server security policy.');
+      } else if (schemaOutdated) {
+        showToast('Saved locally! Run add_hero_customization.sql in Supabase to sync hero slides remotely.');
       } else {
-        showToast('Website settings saved successfully.');
+        showToast('Website settings & hero saved successfully.');
       }
     });
   };
@@ -2548,7 +2562,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         {/* ========================================================================= */}
         {activeTab === 'content' && (
           <form onSubmit={handleSaveSiteConfig} className="space-y-6">
-            
+
+            {/* Hero Section & Showcase Customizer */}
+            <AdminHeroEditor
+              configForm={configForm}
+              setConfigForm={setConfigForm}
+              products={products}
+              showToast={showToast}
+              onToggleProductStock={(prod) => handleToggleProductAvailability(prod)}
+            />
+
             {/* Contact Details Card */}
             <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111827] border border-gray-200/80 dark:border-gray-800 shadow-xs space-y-4">
               <div className="flex items-center gap-2.5 pb-2 border-b border-gray-100 dark:border-gray-800">
@@ -3623,6 +3646,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           <option value="consoles">Consoles</option>
+                          <option value="playstation_handheld">PlayStation Handheld</option>
                           <option value="controllers">Controllers</option>
                           <option value="preowned_games">Pre-Owned Games</option>
                           <option value="accessories">Accessories</option>

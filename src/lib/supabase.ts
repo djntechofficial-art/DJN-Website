@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { Product, Order, SiteConfig, UserRole, UserRoleRecord } from '../types/store';
 import { PRODUCTS } from '../data/products';
-import { DEFAULT_SITE_CONFIG } from '../data/siteConfig';
+import { DEFAULT_SITE_CONFIG, DEFAULT_HERO_SLIDES } from '../data/siteConfig';
 import type { GoogleReview } from '../data/googleReviews';
 
 // Environment variables or fallback credentials
@@ -153,10 +153,15 @@ export function mapOrderToRow(order: Order) {
   };
 }
 
+const LEGACY_HERO_HEADLINE = 'Consoles, Controllers & Pre-Owned Games';
+
 /**
  * Maps database row to SiteConfig type
  */
 export function mapRowToSiteConfig(row: any): SiteConfig {
+  const hasCustomSlides = Array.isArray(row.hero_slides) && row.hero_slides.length > 0;
+  const isLegacyUneditedHero = !hasCustomSlides && row.hero_headline === LEGACY_HERO_HEADLINE;
+
   return {
     storeName: row.store_name || DEFAULT_SITE_CONFIG.storeName,
     phone: row.phone || DEFAULT_SITE_CONFIG.phone,
@@ -166,8 +171,15 @@ export function mapRowToSiteConfig(row: any): SiteConfig {
     supportHours: row.support_hours || DEFAULT_SITE_CONFIG.supportHours,
     address: row.address || DEFAULT_SITE_CONFIG.address,
     marqueeAnnouncement: row.marquee_announcement || DEFAULT_SITE_CONFIG.marqueeAnnouncement,
-    heroHeadline: row.hero_headline || DEFAULT_SITE_CONFIG.heroHeadline,
-    heroSubheadline: row.hero_subheadline || DEFAULT_SITE_CONFIG.heroSubheadline,
+    heroHeadline: isLegacyUneditedHero
+      ? DEFAULT_SITE_CONFIG.heroHeadline
+      : row.hero_headline || DEFAULT_SITE_CONFIG.heroHeadline,
+    heroSubheadline: isLegacyUneditedHero
+      ? DEFAULT_SITE_CONFIG.heroSubheadline
+      : row.hero_subheadline || DEFAULT_SITE_CONFIG.heroSubheadline,
+    heroPrimaryCta: row.hero_primary_cta || DEFAULT_SITE_CONFIG.heroPrimaryCta,
+    heroSecondaryCta: row.hero_secondary_cta || DEFAULT_SITE_CONFIG.heroSecondaryCta,
+    heroSlides: hasCustomSlides ? row.hero_slides : DEFAULT_HERO_SLIDES,
     promoCode: row.promo_code || DEFAULT_SITE_CONFIG.promoCode,
     promoDiscountPercent: Number(row.promo_discount_percent) || DEFAULT_SITE_CONFIG.promoDiscountPercent,
     freeShippingThreshold: Number(row.free_shipping_threshold) || DEFAULT_SITE_CONFIG.freeShippingThreshold,
@@ -197,6 +209,11 @@ export function mapSiteConfigToRow(config: SiteConfig) {
     marquee_announcement: config.marqueeAnnouncement,
     hero_headline: config.heroHeadline,
     hero_subheadline: config.heroSubheadline,
+    hero_primary_cta: config.heroPrimaryCta || DEFAULT_SITE_CONFIG.heroPrimaryCta,
+    hero_secondary_cta: config.heroSecondaryCta || DEFAULT_SITE_CONFIG.heroSecondaryCta,
+    hero_slides: Array.isArray(config.heroSlides) && config.heroSlides.length > 0
+      ? config.heroSlides
+      : DEFAULT_HERO_SLIDES,
     promo_code: config.promoCode,
     promo_discount_percent: config.promoDiscountPercent,
     free_shipping_threshold: config.freeShippingThreshold,
@@ -405,19 +422,51 @@ export async function fetchSiteConfigFromDB(): Promise<SiteConfig> {
   }
 }
 
-export async function upsertSiteConfigToDB(config: SiteConfig): Promise<boolean> {
+export async function upsertSiteConfigDetailed(
+  config: SiteConfig
+): Promise<{ success: boolean; schemaOutdated?: boolean }> {
+  try {
+    localStorage.setItem('djn_site_config', JSON.stringify(config));
+  } catch {
+    // ignore storage quota errors
+  }
+
   try {
     const row = mapSiteConfigToRow(config);
     const { error } = await supabase.from('site_config').upsert(row);
-    if (error) {
-      console.error('[Supabase] Upsert config error:', error);
-      return false;
+    if (!error) return { success: true };
+
+    const msg = `${error.message || ''} ${error.details || ''}`.toLowerCase();
+    const isMissingNewColumn =
+      error.code === 'PGRST204' ||
+      msg.includes('hero_slides') ||
+      msg.includes('hero_primary_cta') ||
+      msg.includes('hero_secondary_cta');
+
+    if (isMissingNewColumn) {
+      const { hero_primary_cta, hero_secondary_cta, hero_slides, ...legacyRow } = row;
+      void hero_primary_cta;
+      void hero_secondary_cta;
+      void hero_slides;
+      const { error: fallbackError } = await supabase.from('site_config').upsert(legacyRow);
+      if (!fallbackError) {
+        return { success: true, schemaOutdated: true };
+      }
+      console.error('[Supabase] Upsert legacy site_config error:', fallbackError);
+      return { success: false };
     }
-    return true;
+
+    console.error('[Supabase] Upsert config error:', error);
+    return { success: false };
   } catch (err) {
     console.error('[Supabase] Failed to upsert site config:', err);
-    return false;
+    return { success: false };
   }
+}
+
+export async function upsertSiteConfigToDB(config: SiteConfig): Promise<boolean> {
+  const res = await upsertSiteConfigDetailed(config);
+  return res.success;
 }
 
 export async function fetchOrdersFromDB(): Promise<Order[]> {
@@ -696,6 +745,52 @@ export async function uploadRequestPhotos(
   }
 
   return uploadedUrls;
+}
+
+const blobToDataUrl = (blob: Blob): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string') resolve(reader.result);
+      else reject(new Error('Failed to encode image'));
+    };
+    reader.onerror = () => reject(new Error('Failed to read image blob'));
+    reader.readAsDataURL(blob);
+  });
+
+/**
+ * Uploads a custom Hero Showcase image to Supabase Storage ('site-assets' -> 'review-photos' fallback)
+ * and falls back to an inline compressed WebP data URL if storage buckets aren't writable yet.
+ */
+export async function uploadHeroBannerImage(
+  file: File
+): Promise<{ url: string; storedInCloud: boolean }> {
+  const compressedBlob = await compressImageToWebP(file, 1400, 1400, 0.85);
+  const cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_').replace(/\.[^/.]+$/, '').toLowerCase();
+  const ext = compressedBlob.type === 'image/webp' ? 'webp' : 'png';
+  const filePath = `hero/hero_${Date.now()}_${cleanName}.${ext}`;
+
+  for (const bucket of ['site-assets', 'review-photos']) {
+    try {
+      const { error } = await supabase.storage.from(bucket).upload(filePath, compressedBlob, {
+        contentType: compressedBlob.type || 'image/webp',
+        upsert: true,
+      });
+      if (!error) {
+        const { data: pubData } = supabase.storage.from(bucket).getPublicUrl(filePath);
+        if (pubData?.publicUrl) {
+          return { url: pubData.publicUrl, storedInCloud: true };
+        }
+      }
+    } catch {
+      // try next fallback
+    }
+  }
+
+  // Fallback to compact WebP data URL when storage bucket policy isn't created yet
+  const compactBlob = await compressImageToWebP(file, 900, 900, 0.78);
+  const dataUrl = await blobToDataUrl(compactBlob);
+  return { url: dataUrl, storedInCloud: false };
 }
 
 export async function submitTradeInRequestToDB(tradeInData: {

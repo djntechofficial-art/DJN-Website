@@ -38,6 +38,8 @@ const getCategoryLabel = (cat: Product['category']) => {
   switch (cat) {
     case 'consoles':
       return 'Consoles';
+    case 'playstation_handheld':
+      return 'PlayStation Handheld';
     case 'controllers':
       return 'Controllers';
     case 'preowned_games':
@@ -55,7 +57,8 @@ const getWarrantyText = (product: Product) => {
     (product.platform === 'Switch' || product.name.toLowerCase().includes('nintendo')) &&
     product.category === 'consoles';
   if (isNintendoConsole) return 'Testing Warranty';
-  if (product.category === 'consoles' || product.category === 'controllers') return '1 Month Shop Warranty';
+  if (product.category === 'consoles' || product.category === 'playstation_handheld' || product.category === 'controllers')
+    return '1 Month Shop Warranty';
   if (product.category === 'preowned_games') return '1 Day Testing Warranty';
   return 'DJN Tech Warranty';
 };

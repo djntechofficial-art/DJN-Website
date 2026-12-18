@@ -81,7 +81,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <span className="hover:text-[#1a73e8] cursor-pointer" onClick={onClose}>Home</span>
           <ChevronRight className="w-3 h-3 text-[#94a3b8]" />
           <span className="hover:text-[#1a73e8] cursor-pointer" onClick={onClose}>
-            {product.category === 'preowned_games' ? 'Pre-Owned Games' : product.category}
+            {product.category === 'preowned_games'
+              ? 'Pre-Owned Games'
+              : product.category === 'playstation_handheld'
+              ? 'PlayStation Handheld'
+              : product.category}
           </span>
           <ChevronRight className="w-3 h-3 text-[#94a3b8]" />
           <span className="text-[#212121] font-semibold truncate max-w-xs">{product.name}</span>
@@ -104,7 +108,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         ? product.warranty
                         : (product.platform === 'Switch' || product.name.toLowerCase().includes('nintendo')) && product.category === 'consoles'
                         ? 'Testing Warranty (Warranty does not cover physical and liquid damage).'
-                        : (product.category === 'consoles' || product.category === 'controllers')
+                        : (product.category === 'consoles' || product.category === 'playstation_handheld' || product.category === 'controllers')
                         ? '1 Month Shop Warranty (Warranty does not cover physical and liquid damage).'
                         : '1 Day Testing Warranty: 100% optical laser tested on retail console.'}
                   </p>

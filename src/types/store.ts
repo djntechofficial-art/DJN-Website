@@ -1,6 +1,6 @@
 export type Platform = 'PS5' | 'PS4' | 'Xbox' | 'Switch' | 'Nintendo' | 'Universal';
 
-export type Category = 'consoles' | 'controllers' | 'preowned_games' | 'accessories';
+export type Category = 'consoles' | 'playstation_handheld' | 'controllers' | 'preowned_games' | 'accessories';
 
 export type Condition = 'Brand New Sealed' | 'Pre-Owned Grade A+' | 'Pre-Owned Grade A' | 'DJN Certified Refurbished';
 
@@ -112,6 +112,23 @@ export interface TradeInItem {
   estimatedStoreCredit: number;
 }
 
+export type HeroSlideMode = 'product' | 'custom_image';
+
+export type HeroAmbientColor = 'blue' | 'purple' | 'pink' | 'emerald' | 'amber';
+
+export interface HeroSlide {
+  id: string;
+  mode: HeroSlideMode;
+  productId?: string;
+  imageUrl?: string;
+  title?: string;
+  badgeText?: string;
+  isWhatsAppPreOrder?: boolean;
+  whatsappMessage?: string;
+  ambientGlow?: HeroAmbientColor | string;
+  hidden?: boolean;
+}
+
 export interface SiteConfig {
   storeName: string;
   phone: string;
@@ -123,6 +140,9 @@ export interface SiteConfig {
   marqueeAnnouncement: string;
   heroHeadline: string;
   heroSubheadline: string;
+  heroPrimaryCta?: string;
+  heroSecondaryCta?: string;
+  heroSlides?: HeroSlide[];
   promoCode: string;
   promoDiscountPercent: number;
   freeShippingThreshold: number;

@@ -410,6 +410,7 @@ export const AdminNotificationsTab: React.FC<AdminNotificationsTabProps> = ({
                 >
                   <option value="/">Home Storefront (/)</option>
                   <option value="/category/consoles">Consoles (/category/consoles)</option>
+                  <option value="/category/playstation_handheld">PlayStation Handheld (/category/playstation_handheld)</option>
                   <option value="/category/preowned_games">Pre-Owned Games (/category/preowned_games)</option>
                   <option value="/category/controllers">Controllers (/category/controllers)</option>
                   <option value="/category/accessories">Accessories (/category/accessories)</option>
