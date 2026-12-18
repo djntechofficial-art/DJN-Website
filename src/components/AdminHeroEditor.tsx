@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDown,
   ArrowUp,
+  Check,
   Eye,
   EyeOff,
+  Gamepad2,
   Image as ImageIcon,
   Link2,
   Loader2,
@@ -16,10 +18,22 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  X,
 } from 'lucide-react';
-import { HeroAmbientColor, HeroSlide, Product, SiteConfig } from '../types/store';
+import { Category, HeroAmbientColor, HeroSlide, Product, SiteConfig } from '../types/store';
 import { DEFAULT_HERO_SLIDES, DEFAULT_SITE_CONFIG } from '../data/siteConfig';
 import { uploadHeroBannerImage } from '../lib/supabase';
+
+type PickerCategoryTab = 'all' | Category;
+
+const PICKER_CATEGORY_TABS: { id: PickerCategoryTab; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'consoles', label: 'Consoles' },
+  { id: 'playstation_handheld', label: 'PS Handheld' },
+  { id: 'controllers', label: 'Controllers' },
+  { id: 'preowned_games', label: 'Games' },
+  { id: 'accessories', label: 'Accessories' },
+];
 
 interface AdminHeroEditorProps {
   configForm: SiteConfig;
@@ -51,7 +65,70 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
   const visibleSlidesCount = slides.filter((s) => !s.hidden).length;
 
   const [uploadingSlideId, setUploadingSlideId] = useState<string | null>(null);
-  const [productSearchBySlide, setProductSearchBySlide] = useState<Record<string, string>>({});
+  const [pickerSlideIndex, setPickerSlideIndex] = useState<number | null>(null);
+  const [pickerCategory, setPickerCategory] = useState<PickerCategoryTab>('all');
+  const [pickerSearch, setPickerSearch] = useState('');
+  const [pickerInStockOnly, setPickerInStockOnly] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const selectableCatalog = useMemo(
+    () =>
+      products
+        .filter((p) => p.price > 1 && !p.name.toLowerCase().includes('gateway test'))
+        .sort((a, b) => Number(b.inStock !== false) - Number(a.inStock !== false)),
+    [products]
+  );
+
+  const pickerCategoryCounts = useMemo(() => {
+    const counts: Record<PickerCategoryTab, number> = {
+      all: selectableCatalog.length,
+      consoles: 0,
+      playstation_handheld: 0,
+      controllers: 0,
+      preowned_games: 0,
+      accessories: 0,
+    };
+    selectableCatalog.forEach((p) => {
+      if (counts[p.category] !== undefined) counts[p.category] += 1;
+    });
+    return counts;
+  }, [selectableCatalog]);
+
+  const pickerFilteredProducts = useMemo(() => {
+    const q = pickerSearch.trim().toLowerCase();
+    return selectableCatalog.filter((p) => {
+      if (pickerInStockOnly && p.inStock === false) return false;
+      if (pickerCategory !== 'all' && p.category !== pickerCategory) return false;
+      if (!q) return true;
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.platform.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.badge && p.badge.toLowerCase().includes(q)) ||
+        (p.subtitle && p.subtitle.toLowerCase().includes(q))
+      );
+    });
+  }, [selectableCatalog, pickerCategory, pickerSearch, pickerInStockOnly]);
+
+  const openProductPicker = (slideIdx: number) => {
+    const currentProd = products.find((p) => p.id === slides[slideIdx]?.productId);
+    setPickerCategory(currentProd?.category || 'all');
+    setPickerSearch('');
+    setPickerSlideIndex(slideIdx);
+  };
+
+  useEffect(() => {
+    if (pickerSlideIndex === null) return;
+    const t = setTimeout(() => searchInputRef.current?.focus(), 60);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPickerSlideIndex(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [pickerSlideIndex]);
 
   const updateSlides = (nextSlides: HeroSlide[]) => {
     setConfigForm((prev) => ({ ...prev, heroSlides: nextSlides }));
@@ -237,25 +314,6 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
         <div className="space-y-3">
           {slides.map((slide, index) => {
             const matchedProduct = products.find((p) => p.id === slide.productId);
-            const searchQuery = (productSearchBySlide[slide.id] || '').trim().toLowerCase();
-            const selectableCatalog = products
-              .filter((p) => p.price > 1 && !p.name.toLowerCase().includes('gateway test'))
-              .sort((a, b) => Number(b.inStock !== false) - Number(a.inStock !== false));
-
-            const filteredCatalog = searchQuery
-              ? selectableCatalog.filter(
-                  (p) =>
-                    p.name.toLowerCase().includes(searchQuery) ||
-                    p.platform.toLowerCase().includes(searchQuery) ||
-                    p.category.toLowerCase().includes(searchQuery)
-                )
-              : selectableCatalog;
-
-            // Ensure currently linked product stays selectable even while searching
-            const selectOptions =
-              matchedProduct && !filteredCatalog.some((p) => p.id === matchedProduct.id)
-                ? [matchedProduct, ...filteredCatalog]
-                : filteredCatalog;
 
             const previewImage =
               slide.mode === 'custom_image'
@@ -454,54 +512,69 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
                       </div>
                     )}
 
-                    {/* Product Picker (Display Product OR Linked Redirect Product) */}
+                    {/* Visual Product Picker Trigger */}
                     <div className="p-2.5 rounded-xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-700 space-y-2">
                       <label className="font-semibold text-[11px] text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
                         <Link2 className="w-3.5 h-3.5 text-blue-600" />
                         <span>
                           {slide.mode === 'product'
-                            ? 'Select Website Product to Display'
-                            : 'Link Website Product (Redirects on Click)'}
+                            ? 'Website Product to Display'
+                            : 'Linked Website Product (Redirects on Click)'}
                         </span>
                       </label>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <div className="sm:col-span-5 relative">
-                          <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                          <input
-                            type="text"
-                            value={productSearchBySlide[slide.id] || ''}
-                            onChange={(e) =>
-                              setProductSearchBySlide((prev) => ({
-                                ...prev,
-                                [slide.id]: e.target.value,
-                              }))
-                            }
-                            placeholder="Filter products..."
-                            className="w-full pl-8 pr-2.5 py-2 rounded-lg bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          />
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-2 rounded-xl bg-gray-50 dark:bg-[#1a2333] border border-gray-200/80 dark:border-gray-700">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-11 h-11 rounded-lg bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-700 flex items-center justify-center shrink-0 overflow-hidden p-1">
+                            {matchedProduct?.imageUrl ? (
+                              <img
+                                src={matchedProduct.imageUrl}
+                                alt={matchedProduct.name}
+                                className="w-full h-full object-contain"
+                              />
+                            ) : (
+                              <Gamepad2 className="w-5 h-5 text-gray-400" />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <div className="font-bold text-xs text-gray-900 dark:text-white truncate">
+                              {matchedProduct ? matchedProduct.name : 'No product selected'}
+                            </div>
+                            {matchedProduct ? (
+                              <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10px]">
+                                <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
+                                  ₹{matchedProduct.price.toLocaleString('en-IN')}
+                                </span>
+                                <span className="text-gray-400">·</span>
+                                <span className="text-gray-600 dark:text-gray-300 font-semibold">
+                                  {matchedProduct.platform}
+                                </span>
+                                <span
+                                  className={`px-1.5 py-0.5 rounded font-bold ${
+                                    matchedProduct.inStock === false
+                                      ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                                      : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+                                  }`}
+                                >
+                                  {matchedProduct.inStock === false ? 'Out of Stock' : 'In Stock'}
+                                </span>
+                              </div>
+                            ) : (
+                              <div className="text-[11px] text-gray-400">
+                                Browse products visually by category
+                              </div>
+                            )}
+                          </div>
                         </div>
 
-                        <div className="sm:col-span-7">
-                          <select
-                            value={slide.productId || ''}
-                            onChange={(e) =>
-                              updateSlide(index, {
-                                productId: e.target.value,
-                                ...(slide.mode === 'product' ? { imageUrl: undefined } : {}),
-                              })
-                            }
-                            className="w-full py-2 px-2.5 rounded-lg bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          >
-                            <option value="">-- Select Product --</option>
-                            {selectOptions.map((prod) => (
-                              <option key={prod.id} value={prod.id}>
-                                {prod.inStock === false ? '[Out of Stock] ' : ''}
-                                {prod.name} — ₹{prod.price.toLocaleString('en-IN')} ({prod.platform})
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => openProductPicker(index)}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer shrink-0"
+                        >
+                          <Search className="w-3.5 h-3.5" />
+                          <span>{matchedProduct ? 'Change Product' : 'Choose Product'}</span>
+                        </button>
                       </div>
 
                       {matchedProduct && matchedProduct.inStock === false && (
@@ -607,6 +680,218 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
           <span>Save Hero &amp; Site Settings</span>
         </button>
       </div>
+
+      {/* Visual Product Picker Modal */}
+      {pickerSlideIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/60 backdrop-blur-xs"
+          onClick={() => setPickerSlideIndex(null)}
+        >
+          <div
+            className="w-full max-w-4xl h-[85vh] max-h-[680px] rounded-2xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-700 shadow-2xl flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="px-4 sm:px-5 py-3.5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between gap-3 shrink-0">
+              <div>
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white">
+                  Select Product for Slide #{pickerSlideIndex + 1}
+                </h4>
+                <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                  Showing {pickerFilteredProducts.length} of {selectableCatalog.length} catalog products
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPickerSlideIndex(null)}
+                className="p-1.5 rounded-lg bg-gray-100 dark:bg-[#1a2333] text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer"
+                aria-label="Close product picker"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Category Tabs & Search Controls */}
+            <div className="px-4 sm:px-5 py-3 border-b border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-[#0d1320] space-y-2.5 shrink-0">
+              {/* Category Tabs */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                {PICKER_CATEGORY_TABS.map((tab) => {
+                  const isActive = pickerCategory === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setPickerCategory(tab.id)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                        isActive
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : 'bg-white dark:bg-[#111827] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:border-blue-400'
+                      }`}
+                    >
+                      <span>{tab.label}</span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-gray-100 dark:bg-[#1a2333] text-gray-500 dark:text-gray-400'
+                        }`}
+                      >
+                        {pickerCategoryCounts[tab.id]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Search Input + In Stock Filter */}
+              <div className="flex flex-col sm:flex-row gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    value={pickerSearch}
+                    onChange={(e) => setPickerSearch(e.target.value)}
+                    placeholder="Search by product name, PS5, PS4, Xbox, Switch, edition..."
+                    className="w-full pl-9 pr-8 py-2 rounded-xl bg-white dark:bg-[#111827] border border-gray-200 dark:border-gray-700 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  {pickerSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setPickerSearch('')}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
+                      aria-label="Clear search"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPickerInStockOnly((v) => !v)}
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-colors cursor-pointer shrink-0 ${
+                    pickerInStockOnly
+                      ? 'bg-emerald-600 border-emerald-600 text-white'
+                      : 'bg-white dark:bg-[#111827] border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-emerald-500'
+                  }`}
+                >
+                  <Check className={`w-3.5 h-3.5 ${pickerInStockOnly ? 'opacity-100' : 'opacity-40'}`} />
+                  <span>In Stock Only</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Visual Product Grid */}
+            <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+              {pickerFilteredProducts.length === 0 ? (
+                <div className="h-full flex flex-col items-center justify-center text-center py-12 text-gray-500 dark:text-gray-400">
+                  <Package className="w-10 h-10 mb-2 opacity-40" />
+                  <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
+                    No matching products found
+                  </p>
+                  <p className="text-xs mt-1">
+                    Try another category tab or clear your search filter.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                  {pickerFilteredProducts.map((prod) => {
+                    const activeSlide = slides[pickerSlideIndex];
+                    const isSelected = activeSlide?.productId === prod.id;
+                    const isOutOfStock = prod.inStock === false;
+
+                    return (
+                      <button
+                        key={prod.id}
+                        type="button"
+                        onClick={() => {
+                          updateSlide(pickerSlideIndex, {
+                            productId: prod.id,
+                            ...(activeSlide?.mode === 'product' ? { imageUrl: undefined } : {}),
+                          });
+                          setPickerSlideIndex(null);
+                        }}
+                        className={`group text-left rounded-xl border p-2.5 flex flex-col transition-all cursor-pointer relative ${
+                          isSelected
+                            ? 'border-blue-600 ring-2 ring-blue-500/30 bg-blue-50/50 dark:bg-blue-950/20'
+                            : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-[#161e2e] hover:border-blue-400 hover:shadow-md'
+                        }`}
+                      >
+                        {/* Top Badges */}
+                        <div className="flex items-center justify-between gap-1 mb-2">
+                          <span className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-[#111827] text-gray-700 dark:text-gray-300 text-[10px] font-bold">
+                            {prod.platform}
+                          </span>
+                          {isSelected ? (
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">
+                              <Check className="w-2.5 h-2.5" />
+                              Selected
+                            </span>
+                          ) : isOutOfStock ? (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
+                              Out of Stock
+                            </span>
+                          ) : prod.discountPercent > 0 ? (
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                              {prod.discountPercent}% OFF
+                            </span>
+                          ) : null}
+                        </div>
+
+                        {/* Product Image */}
+                        <div className="w-full h-28 rounded-lg bg-gray-50 dark:bg-[#0f1624] flex items-center justify-center p-2 overflow-hidden mb-2">
+                          {prod.imageUrl ? (
+                            <img
+                              src={prod.imageUrl}
+                              alt={prod.name}
+                              loading="lazy"
+                              className={`max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-105 ${
+                                isOutOfStock ? 'opacity-60' : ''
+                              }`}
+                            />
+                          ) : (
+                            <Gamepad2 className="w-8 h-8 text-gray-300 dark:text-gray-600" />
+                          )}
+                        </div>
+
+                        {/* Title & Price */}
+                        <div className="mt-auto space-y-1">
+                          <div className="text-xs font-bold text-gray-900 dark:text-white line-clamp-2 leading-snug">
+                            {prod.name}
+                          </div>
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="text-xs font-black font-mono text-blue-600 dark:text-blue-400">
+                              ₹{prod.price.toLocaleString('en-IN')}
+                            </span>
+                            {prod.mrp > prod.price && (
+                              <span className="text-[10px] font-mono text-gray-400 line-through">
+                                ₹{prod.mrp.toLocaleString('en-IN')}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-4 sm:px-5 py-2.5 border-t border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-[#0d1320] flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 shrink-0">
+              <span>Tip: Click any product card to assign it to Slide #{pickerSlideIndex + 1}.</span>
+              <button
+                type="button"
+                onClick={() => setPickerSlideIndex(null)}
+                className="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111827] text-gray-700 dark:text-gray-200 font-bold cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
