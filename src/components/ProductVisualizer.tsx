@@ -31,6 +31,7 @@ export const ProductVisualizer: React.FC<VisualizerProps> = ({
     playstation_handheld: 'https://psxgaming.com/wp-content/uploads/2025/03/game-console-300x300.png',
     controllers: 'https://psxgaming.com/wp-content/uploads/2025/03/joystick-300x300.png',
     preowned_games: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900.jpg',
+    gamesloaded: 'https://psxgaming.com/wp-content/uploads/2025/03/game-console-300x300.png',
     accessories: 'https://psxgaming.com/wp-content/uploads/2025/03/vr-300x300.png',
   };
 

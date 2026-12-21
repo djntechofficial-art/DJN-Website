@@ -151,6 +151,14 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
+                  onClick={() => onSelectCategory('gamesloaded')}
+                  className="hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors cursor-pointer text-left"
+                >
+                  Games Loaded
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onSelectCategory('accessories')}
                   className="hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors cursor-pointer text-left"
                 >

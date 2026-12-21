@@ -108,7 +108,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Metadata: Platform & Condition / Packaging Tag */}
           <div className="flex items-center justify-between gap-1.5 text-[10.5px] text-[#6b7280] dark:text-gray-400">
             <span className="truncate font-medium">
-              {product.platform === 'Switch' || product.platform === 'Nintendo' ? 'Nintendo' : product.platform} · {product.condition}
+              {product.category === 'gamesloaded'
+                ? 'Games Loaded'
+                : product.platform === 'Switch' || product.platform === 'Nintendo'
+                ? 'Nintendo'
+                : product.platform}{' '}
+              · {product.condition}
             </span>
             {(product.badge === 'ONLY GAME CARD' || product.badge === 'WITH BOX') && (
               <span

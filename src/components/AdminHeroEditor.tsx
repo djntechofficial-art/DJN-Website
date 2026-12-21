@@ -32,6 +32,7 @@ const PICKER_CATEGORY_TABS: { id: PickerCategoryTab; label: string }[] = [
   { id: 'playstation_handheld', label: 'PS Handheld' },
   { id: 'controllers', label: 'Controllers' },
   { id: 'preowned_games', label: 'Games' },
+  { id: 'gamesloaded', label: 'Games Loaded' },
   { id: 'accessories', label: 'Accessories' },
 ];
 
@@ -86,6 +87,7 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
       playstation_handheld: 0,
       controllers: 0,
       preowned_games: 0,
+      gamesloaded: 0,
       accessories: 0,
     };
     selectableCatalog.forEach((p) => {
@@ -547,7 +549,7 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
                                 </span>
                                 <span className="text-gray-400">·</span>
                                 <span className="text-gray-600 dark:text-gray-300 font-semibold">
-                                  {matchedProduct.platform}
+                                  {matchedProduct.category === 'gamesloaded' ? 'Games Loaded' : matchedProduct.platform}
                                 </span>
                                 <span
                                   className={`px-1.5 py-0.5 rounded font-bold ${
@@ -821,7 +823,7 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
                         {/* Top Badges */}
                         <div className="flex items-center justify-between gap-1 mb-2">
                           <span className="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-[#111827] text-gray-700 dark:text-gray-300 text-[10px] font-bold">
-                            {prod.platform}
+                            {prod.category === 'gamesloaded' ? 'Games Loaded' : prod.platform}
                           </span>
                           {isSelected ? (
                             <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">

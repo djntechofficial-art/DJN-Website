@@ -85,6 +85,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               ? 'Pre-Owned Games'
               : product.category === 'playstation_handheld'
               ? 'PlayStation Handheld'
+              : product.category === 'gamesloaded'
+              ? 'Games Loaded'
               : product.category}
           </span>
           <ChevronRight className="w-3 h-3 text-[#94a3b8]" />
@@ -108,7 +110,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         ? product.warranty
                         : (product.platform === 'Switch' || product.name.toLowerCase().includes('nintendo')) && product.category === 'consoles'
                         ? 'Testing Warranty (Warranty does not cover physical and liquid damage).'
-                        : (product.category === 'consoles' || product.category === 'playstation_handheld' || product.category === 'controllers')
+                        : (product.category === 'consoles' || product.category === 'playstation_handheld' || product.category === 'controllers' || product.category === 'gamesloaded')
                         ? '1 Month Shop Warranty (Warranty does not cover physical and liquid damage).'
                         : '1 Day Testing Warranty: 100% optical laser tested on retail console.'}
                   </p>
@@ -121,7 +123,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <div className="md:col-span-6 flex flex-col justify-between space-y-5">
             <div>
               <span className="text-xs font-mono font-bold text-[#1a73e8] uppercase tracking-wider">
-                {product.platform} · {product.condition}
+                {product.category === 'gamesloaded' ? 'Games Loaded' : product.platform} · {product.condition}
               </span>
               
               <h1 className="text-2xl sm:text-3xl font-extrabold text-[#212121] mt-1 font-display leading-tight">

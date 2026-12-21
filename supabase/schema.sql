@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS public.products (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
     subtitle TEXT,
-    category TEXT NOT NULL CHECK (category IN ('consoles', 'playstation_handheld', 'controllers', 'preowned_games', 'accessories')),
+    category TEXT NOT NULL CHECK (category IN ('consoles', 'playstation_handheld', 'controllers', 'preowned_games', 'accessories', 'gamesloaded')),
     platform TEXT NOT NULL CHECK (platform IN ('PS5', 'PS4', 'Xbox', 'Switch', 'Universal')),
     condition TEXT NOT NULL,
     mrp NUMERIC NOT NULL,

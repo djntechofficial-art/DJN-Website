@@ -152,6 +152,11 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
           title: 'Gaming Accessories',
           subtitle: 'Charging stations, stands, cables, and essential gear.',
         };
+      case 'gamesloaded':
+        return {
+          title: 'Games Loaded',
+          subtitle: 'Pre-loaded gaming systems, storage drives, and game-loaded bundles ready to play.',
+        };
       default:
         return {
           title: 'All Products',
@@ -221,6 +226,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                 { id: 'playstation_handheld' as Category, label: 'PS Handheld', fullLabel: 'PlayStation Handheld', icon: Gamepad2 },
                 { id: 'controllers' as Category, label: 'Controllers', icon: Gamepad },
                 { id: 'preowned_games' as Category, label: 'Games', fullLabel: 'Pre-Owned Games', icon: Disc },
+                { id: 'gamesloaded' as Category, label: 'Games Loaded', icon: Sparkles },
                 { id: 'accessories' as Category, label: 'Accessories', icon: Layers },
               ].map((cat) => {
                 const Icon = cat.icon;

@@ -590,6 +590,12 @@ export const Header: React.FC<HeaderProps> = ({
                 isActive: currentPage === 'preowned_games'
               },
               {
+                id: 'gamesloaded',
+                label: 'Games Loaded',
+                onClick: () => onSelectCategory('gamesloaded', 'all'),
+                isActive: currentPage === 'gamesloaded'
+              },
+              {
                 id: 'sell-consoles',
                 label: 'Sell Your Consoles',
                 onClick: onNavigateSellConsoles,
@@ -768,6 +774,16 @@ export const Header: React.FC<HeaderProps> = ({
                     setIsMobileMenuOpen(false);
                   },
                   isActive: currentPage === 'preowned_games'
+                },
+                {
+                  id: 'gamesloaded',
+                  label: 'Games Loaded',
+                  icon: Layers,
+                  onClick: () => {
+                    onSelectCategory('gamesloaded', 'all');
+                    setIsMobileMenuOpen(false);
+                  },
+                  isActive: currentPage === 'gamesloaded'
                 },
                 {
                   id: 'sell-consoles',

@@ -44,6 +44,8 @@ const getCategoryLabel = (cat: Product['category']) => {
       return 'Controllers';
     case 'preowned_games':
       return 'Pre-Owned Games';
+    case 'gamesloaded':
+      return 'Games Loaded';
     case 'accessories':
       return 'Accessories';
     default:
@@ -57,7 +59,12 @@ const getWarrantyText = (product: Product) => {
     (product.platform === 'Switch' || product.name.toLowerCase().includes('nintendo')) &&
     product.category === 'consoles';
   if (isNintendoConsole) return 'Testing Warranty';
-  if (product.category === 'consoles' || product.category === 'playstation_handheld' || product.category === 'controllers')
+  if (
+    product.category === 'consoles' ||
+    product.category === 'playstation_handheld' ||
+    product.category === 'controllers' ||
+    product.category === 'gamesloaded'
+  )
     return '1 Month Shop Warranty';
   if (product.category === 'preowned_games') return '1 Day Testing Warranty';
   return 'DJN Tech Warranty';
@@ -343,7 +350,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-[11px] font-bold text-[#1a73e8] dark:text-[#60a5fa] uppercase tracking-wider">
-                    {product.platform === 'Switch' || product.platform === 'Nintendo' ? 'Nintendo Switch' : product.platform} · {getCategoryLabel(product.category)}
+                    {product.category === 'gamesloaded'
+                      ? 'Games Loaded'
+                      : `${product.platform === 'Switch' || product.platform === 'Nintendo' ? 'Nintendo Switch' : product.platform} · ${getCategoryLabel(product.category)}`}
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
                     {product.condition}

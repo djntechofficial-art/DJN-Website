@@ -106,7 +106,7 @@ export function resolveRouteFromUrl(availableProducts: Product[]): ResolvedRoute
       'admin', 'cart', 'wishlist', 'orders', 'my-orders', 'sell', 'sell-consoles',
       'repair', 'repair-console', 'specials', 'deals', 'terms', 'privacy',
       'shipping', 'refund', 'contact', 'about', 'grievance', 'consoles',
-      'controllers', 'playstation_handheld', 'playstation-handheld', 'handheld', 'psp', 'ps-vita', 'ps-portal', 'games', 'preowned_games', 'preowned-games', 'accessories',
+      'controllers', 'playstation_handheld', 'playstation-handheld', 'handheld', 'psp', 'ps-vita', 'ps-portal', 'games', 'preowned_games', 'preowned-games', 'accessories', 'gamesloaded', 'games-loaded',
       'shop', 'all', 'store', 'catalog', 'nintendo-games', 'switch-games',
       'ps5-games', 'ps4-games', 'xbox-games', 'console-games', 'nintendo', 'switch'
     ];
@@ -170,6 +170,14 @@ export function resolveRouteFromUrl(availableProducts: Product[]): ResolvedRoute
     rawHash === '#playstation-handheld'
   ) {
     return { page: 'playstation_handheld', category: 'playstation_handheld', platform: 'all', product: null, policy: null };
+  }
+  if (
+    catSlug === 'gamesloaded' ||
+    catSlug === 'games-loaded' ||
+    rawHash === '#gamesloaded' ||
+    rawHash === '#games-loaded'
+  ) {
+    return { page: 'gamesloaded', category: 'gamesloaded', platform: 'all', product: null, policy: null };
   }
   if (catSlug === 'controllers' || rawHash === '#controllers') {
     return { page: 'controllers', category: 'controllers', platform: 'all', product: null, policy: null };
@@ -779,6 +787,8 @@ export default function App() {
       ? 'Console Games'
       : cat === 'playstation_handheld'
       ? 'PlayStation Handheld'
+      : cat === 'gamesloaded'
+      ? 'Games Loaded'
       : cat.replace('_', ' ').toUpperCase();
     document.title = `${catLabel} | DJN Tech Online Store`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1052,7 +1062,11 @@ export default function App() {
   const featuredProducts = useMemo(() => {
     // 1. Hardware first (consoles, PlayStation handhelds & controllers)
     const hardware = visibleProducts.filter(
-      (p) => p.category === 'consoles' || p.category === 'playstation_handheld' || p.category === 'controllers'
+      (p) =>
+        p.category === 'consoles' ||
+        p.category === 'playstation_handheld' ||
+        p.category === 'controllers' ||
+        p.category === 'gamesloaded'
     );
 
     // 2. High-profile flagship blockbusters & GOTY masterpieces

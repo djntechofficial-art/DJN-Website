@@ -133,6 +133,7 @@ type ProductNavTab =
   | 'playstation_handheld'
   | 'controllers'
   | 'accessories'
+  | 'gamesloaded'
   | 'ps5_games'
   | 'ps4_games'
   | 'xbox_games';
@@ -591,6 +592,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         count: products.filter((p) => p.category === 'accessories').length,
       },
       {
+        id: 'gamesloaded' as ProductNavTab,
+        label: 'Games Loaded',
+        icon: Layers,
+        count: products.filter((p) => p.category === 'gamesloaded').length,
+      },
+      {
         id: 'ps5_games' as ProductNavTab,
         label: 'PS5 Games',
         icon: Disc,
@@ -628,6 +635,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         else if (activeProductTab === 'playstation_handheld') matchesTab = p.category === 'playstation_handheld';
         else if (activeProductTab === 'controllers') matchesTab = p.category === 'controllers';
         else if (activeProductTab === 'accessories') matchesTab = p.category === 'accessories';
+        else if (activeProductTab === 'gamesloaded') matchesTab = p.category === 'gamesloaded';
         else if (activeProductTab === 'ps5_games') matchesTab = p.category === 'preowned_games' && p.platform === 'PS5';
         else if (activeProductTab === 'ps4_games') matchesTab = p.category === 'preowned_games' && p.platform === 'PS4';
         else if (activeProductTab === 'xbox_games') matchesTab = p.category === 'preowned_games' && p.platform === 'Xbox';
@@ -691,6 +699,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       initialPlatform = 'PS5';
     } else if (activeProductTab === 'accessories') {
       initialCategory = 'accessories';
+      initialPlatform = 'Universal';
+    } else if (activeProductTab === 'gamesloaded') {
+      initialCategory = 'gamesloaded';
       initialPlatform = 'Universal';
     } else if (activeProductTab === 'ps5_games') {
       initialCategory = 'preowned_games';
@@ -3638,35 +3649,50 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div>
+                      <div className={productForm.category === 'gamesloaded' ? 'col-span-2' : ''}>
                         <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Category *</label>
                         <select
                           value={productForm.category}
-                          onChange={(e) => setProductForm({ ...productForm, category: e.target.value as Category })}
+                          onChange={(e) => {
+                            const nextCat = e.target.value as Category;
+                            setProductForm({
+                              ...productForm,
+                              category: nextCat,
+                              ...(nextCat === 'gamesloaded' ? { platform: 'Universal' } : {}),
+                            });
+                          }}
                           className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           <option value="consoles">Consoles</option>
                           <option value="playstation_handheld">PlayStation Handheld</option>
                           <option value="controllers">Controllers</option>
                           <option value="preowned_games">Pre-Owned Games</option>
+                          <option value="gamesloaded">Games Loaded</option>
                           <option value="accessories">Accessories</option>
                         </select>
+                        {productForm.category === 'gamesloaded' && (
+                          <span className="text-[10px] text-gray-400 mt-1 block">
+                            Standalone category — no PS4, PS5, or Xbox sub-category.
+                          </span>
+                        )}
                       </div>
 
-                      <div>
-                        <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Platform *</label>
-                        <select
-                          value={productForm.platform}
-                          onChange={(e) => setProductForm({ ...productForm, platform: e.target.value as Platform })}
-                          className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                          <option value="PS5">PS5</option>
-                          <option value="PS4">PS4</option>
-                          <option value="Xbox">Xbox</option>
-                          <option value="Switch">Switch</option>
-                          <option value="Universal">Universal</option>
-                        </select>
-                      </div>
+                      {productForm.category !== 'gamesloaded' && (
+                        <div>
+                          <label className="font-semibold text-[11px] text-gray-600 dark:text-gray-300 block mb-1">Platform *</label>
+                          <select
+                            value={productForm.platform}
+                            onChange={(e) => setProductForm({ ...productForm, platform: e.target.value as Platform })}
+                            className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          >
+                            <option value="PS5">PS5</option>
+                            <option value="PS4">PS4</option>
+                            <option value="Xbox">Xbox</option>
+                            <option value="Switch">Switch</option>
+                            <option value="Universal">Universal</option>
+                          </select>
+                        </div>
+                      )}
                     </div>
 
                     <div>
