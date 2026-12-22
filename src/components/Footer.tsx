@@ -146,7 +146,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={() => onSelectCategory('preowned_games')}
                   className="hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors cursor-pointer text-left"
                 >
-                  Pre-Owned Game Discs
+                  Console Games
                 </button>
               </li>
               <li>

@@ -3666,7 +3666,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           <option value="consoles">Consoles</option>
                           <option value="playstation_handheld">PlayStation Handheld</option>
                           <option value="controllers">Controllers</option>
-                          <option value="preowned_games">Pre-Owned Games</option>
+                          <option value="preowned_games">Console Games</option>
                           <option value="gamesloaded">Games Loaded</option>
                           <option value="accessories">Accessories</option>
                         </select>

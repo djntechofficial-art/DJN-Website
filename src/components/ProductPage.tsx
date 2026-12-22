@@ -43,7 +43,7 @@ const getCategoryLabel = (cat: Product['category']) => {
     case 'controllers':
       return 'Controllers';
     case 'preowned_games':
-      return 'Pre-Owned Games';
+      return 'Console Games';
     case 'gamesloaded':
       return 'Games Loaded';
     case 'accessories':

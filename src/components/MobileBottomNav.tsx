@@ -73,7 +73,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               ? 'text-blue-600 dark:text-blue-400 font-bold'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
           }`}
-          aria-label="Browse Pre-Owned Games"
+          aria-label="Browse Console Games"
         >
           <Disc className={`w-5 h-5 ${isGamesActive ? 'stroke-[2.5]' : 'stroke-[1.8]'}`} />
           <span className="text-[10px] mt-0.5 leading-none">Games</span>

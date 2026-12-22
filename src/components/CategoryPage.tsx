@@ -225,7 +225,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
                 { id: 'consoles' as Category, label: 'Consoles', icon: Gamepad2 },
                 { id: 'playstation_handheld' as Category, label: 'PS Handheld', fullLabel: 'PlayStation Handheld', icon: Gamepad2 },
                 { id: 'controllers' as Category, label: 'Controllers', icon: Gamepad },
-                { id: 'preowned_games' as Category, label: 'Games', fullLabel: 'Pre-Owned Games', icon: Disc },
+                { id: 'preowned_games' as Category, label: 'Games', fullLabel: 'Console Games', icon: Disc },
                 { id: 'gamesloaded' as Category, label: 'Games Loaded', icon: Sparkles },
                 { id: 'accessories' as Category, label: 'Accessories', icon: Layers },
               ].map((cat) => {

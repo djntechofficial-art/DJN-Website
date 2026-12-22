@@ -82,7 +82,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <ChevronRight className="w-3 h-3 text-[#94a3b8]" />
           <span className="hover:text-[#1a73e8] cursor-pointer" onClick={onClose}>
             {product.category === 'preowned_games'
-              ? 'Pre-Owned Games'
+              ? 'Console Games'
               : product.category === 'playstation_handheld'
               ? 'PlayStation Handheld'
               : product.category === 'gamesloaded'
