@@ -83,8 +83,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           <span className="hover:text-[#1a73e8] cursor-pointer" onClick={onClose}>
             {product.category === 'preowned_games'
               ? 'Console Games'
-              : product.category === 'playstation_handheld'
-              ? 'PlayStation Handheld'
               : product.category === 'gamesloaded'
               ? 'Games Loaded'
               : product.category}
@@ -110,7 +108,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         ? product.warranty
                         : (product.platform === 'Switch' || product.name.toLowerCase().includes('nintendo')) && product.category === 'consoles'
                         ? 'Testing Warranty (Warranty does not cover physical and liquid damage).'
-                        : (product.category === 'consoles' || product.category === 'playstation_handheld' || product.category === 'controllers' || product.category === 'gamesloaded')
+                        : (product.category === 'consoles' || product.category === 'controllers' || product.category === 'gamesloaded')
                         ? '1 Month Shop Warranty (Warranty does not cover physical and liquid damage).'
                         : '1 Day Testing Warranty: 100% optical laser tested on retail console.'}
                   </p>

@@ -130,7 +130,6 @@ type AdminTab =
 type ProductNavTab =
   | 'all'
   | 'consoles'
-  | 'playstation_handheld'
   | 'controllers'
   | 'accessories'
   | 'gamesloaded'
@@ -574,12 +573,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         count: products.filter((p) => p.category === 'consoles').length,
       },
       {
-        id: 'playstation_handheld' as ProductNavTab,
-        label: 'PS Handheld',
-        icon: Gamepad2,
-        count: products.filter((p) => p.category === 'playstation_handheld').length,
-      },
-      {
         id: 'controllers' as ProductNavTab,
         label: 'Controllers',
         icon: Gamepad2,
@@ -632,7 +625,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
         // Tab filter
         let matchesTab = true;
         if (activeProductTab === 'consoles') matchesTab = p.category === 'consoles';
-        else if (activeProductTab === 'playstation_handheld') matchesTab = p.category === 'playstation_handheld';
         else if (activeProductTab === 'controllers') matchesTab = p.category === 'controllers';
         else if (activeProductTab === 'accessories') matchesTab = p.category === 'accessories';
         else if (activeProductTab === 'gamesloaded') matchesTab = p.category === 'gamesloaded';
@@ -690,9 +682,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
     if (activeProductTab === 'consoles') {
       initialCategory = 'consoles';
-      initialPlatform = 'PS5';
-    } else if (activeProductTab === 'playstation_handheld') {
-      initialCategory = 'playstation_handheld';
       initialPlatform = 'PS5';
     } else if (activeProductTab === 'controllers') {
       initialCategory = 'controllers';
@@ -3664,7 +3653,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                           className="w-full bg-gray-50 dark:bg-[#1a2333] border border-gray-200 dark:border-gray-700 rounded-lg p-2 text-xs text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                         >
                           <option value="consoles">Consoles</option>
-                          <option value="playstation_handheld">PlayStation Handheld</option>
                           <option value="controllers">Controllers</option>
                           <option value="preowned_games">Console Games</option>
                           <option value="gamesloaded">Games Loaded</option>

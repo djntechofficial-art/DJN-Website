@@ -152,14 +152,12 @@ export const AdminAnalytics: React.FC<AdminAnalyticsProps> = ({
 
     // 6. INVENTORY CATEGORY BREAKDOWN
     const consoles = products.filter((p) => p.category === 'consoles');
-    const handhelds = products.filter((p) => p.category === 'playstation_handheld');
     const controllers = products.filter((p) => p.category === 'controllers');
     const games = products.filter((p) => p.category === 'preowned_games');
     const gamesLoaded = products.filter((p) => p.category === 'gamesloaded');
     const accessories = products.filter((p) => p.category === 'accessories');
 
     const consolesVal = consoles.reduce((s, p) => s + p.price, 0);
-    const handheldsVal = handhelds.reduce((s, p) => s + p.price, 0);
     const controllersVal = controllers.reduce((s, p) => s + p.price, 0);
     const gamesVal = games.reduce((s, p) => s + p.price, 0);
     const gamesLoadedVal = gamesLoaded.reduce((s, p) => s + p.price, 0);
@@ -320,13 +318,11 @@ export const AdminAnalytics: React.FC<AdminAnalyticsProps> = ({
       totalItemsSold,
       topCities,
       consoles,
-      handhelds,
       controllers,
       games,
       gamesLoaded,
       accessories,
       consolesVal,
-      handheldsVal,
       controllersVal,
       gamesVal,
       gamesLoadedVal,
@@ -893,7 +889,7 @@ export const AdminAnalytics: React.FC<AdminAnalyticsProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
           
           <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#1a2333] border border-gray-100 dark:border-gray-800 space-y-1">
             <div className="flex items-center justify-between">
@@ -928,18 +924,6 @@ export const AdminAnalytics: React.FC<AdminAnalyticsProps> = ({
             </div>
             <div className="text-base sm:text-lg font-black text-gray-900 dark:text-white font-mono">
               ₹{stats.consolesVal.toLocaleString('en-IN')}
-            </div>
-          </div>
-
-          <div className="p-3 rounded-xl bg-gray-50 dark:bg-[#1a2333] border border-gray-100 dark:border-gray-800 space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="font-bold text-gray-800 dark:text-white">PS Handheld</span>
-              <span className="px-1.5 py-0.5 rounded bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-bold text-[10px]">
-                {stats.handhelds.length}
-              </span>
-            </div>
-            <div className="text-base sm:text-lg font-black text-gray-900 dark:text-white font-mono">
-              ₹{stats.handheldsVal.toLocaleString('en-IN')}
             </div>
           </div>
 

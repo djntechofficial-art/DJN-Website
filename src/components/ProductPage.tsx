@@ -38,8 +38,6 @@ const getCategoryLabel = (cat: Product['category']) => {
   switch (cat) {
     case 'consoles':
       return 'Consoles';
-    case 'playstation_handheld':
-      return 'PlayStation Handheld';
     case 'controllers':
       return 'Controllers';
     case 'preowned_games':
@@ -61,7 +59,6 @@ const getWarrantyText = (product: Product) => {
   if (isNintendoConsole) return 'Testing Warranty';
   if (
     product.category === 'consoles' ||
-    product.category === 'playstation_handheld' ||
     product.category === 'controllers' ||
     product.category === 'gamesloaded'
   )

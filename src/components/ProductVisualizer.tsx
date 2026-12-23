@@ -28,7 +28,6 @@ export const ProductVisualizer: React.FC<VisualizerProps> = ({
   // Specific fallback image URLs if primary fails
   const fallbackImages: Record<string, string> = {
     consoles: 'https://psxgaming.com/wp-content/uploads/2025/03/game-console-300x300.png',
-    playstation_handheld: 'https://psxgaming.com/wp-content/uploads/2025/03/game-console-300x300.png',
     controllers: 'https://psxgaming.com/wp-content/uploads/2025/03/joystick-300x300.png',
     preowned_games: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900.jpg',
     gamesloaded: 'https://psxgaming.com/wp-content/uploads/2025/03/game-console-300x300.png',

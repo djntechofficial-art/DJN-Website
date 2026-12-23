@@ -137,11 +137,6 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
           title: 'PlayStation, Xbox & Nintendo Consoles',
           subtitle: 'Sealed and verified pre-owned consoles with shop warranty coverage.',
         };
-      case 'playstation_handheld':
-        return {
-          title: 'PlayStation Handheld',
-          subtitle: 'PlayStation Portal, PSP & PS Vita handheld systems with shop warranty.',
-        };
       case 'controllers':
         return {
           title: 'Wireless Controllers',
@@ -223,7 +218,6 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
             <div className="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[#f3f4f6] dark:border-[#1e293b]">
               {[
                 { id: 'consoles' as Category, label: 'Consoles', icon: Gamepad2 },
-                { id: 'playstation_handheld' as Category, label: 'PS Handheld', fullLabel: 'PlayStation Handheld', icon: Gamepad2 },
                 { id: 'controllers' as Category, label: 'Controllers', icon: Gamepad },
                 { id: 'preowned_games' as Category, label: 'Games', fullLabel: 'Console Games', icon: Disc },
                 { id: 'gamesloaded' as Category, label: 'Games Loaded', icon: Sparkles },

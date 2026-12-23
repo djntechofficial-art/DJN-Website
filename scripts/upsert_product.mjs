@@ -52,7 +52,7 @@ Options:
   --name            Full product title (Required)
   --price           Store selling price in INR (Required)
   --mrp             Original MRP (defaults to price * 1.35)
-  --category        Category (consoles | playstation_handheld | preowned_games | gamesloaded | controllers | accessories)
+  --category        Category (consoles | preowned_games | gamesloaded | controllers | accessories)
   --platform        Platform (PS5 | PS4 | Xbox | Nintendo Switch | Switch | Universal)
   --condition       Condition (Pre-Owned Grade A+ | Brand New Sealed)
   --badge           Card badge (e.g. ONLY GAME CARD | WITH BOX | NEW ARRIVAL | POPULAR)

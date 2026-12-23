@@ -1,6 +1,6 @@
 export type Platform = 'PS5' | 'PS4' | 'Xbox' | 'Switch' | 'Nintendo' | 'Universal';
 
-export type Category = 'consoles' | 'playstation_handheld' | 'controllers' | 'preowned_games' | 'accessories' | 'gamesloaded';
+export type Category = 'consoles' | 'controllers' | 'preowned_games' | 'accessories' | 'gamesloaded';
 
 export type Condition = 'Brand New Sealed' | 'Pre-Owned Grade A+' | 'Pre-Owned Grade A' | 'DJN Certified Refurbished';
 

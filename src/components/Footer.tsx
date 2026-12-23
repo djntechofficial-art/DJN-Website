@@ -127,14 +127,6 @@ export const Footer: React.FC<FooterProps> = ({
               </li>
               <li>
                 <button
-                  onClick={() => onSelectCategory('playstation_handheld')}
-                  className="hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors cursor-pointer text-left"
-                >
-                  PlayStation Handheld (Portal, PSP & Vita)
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => onSelectCategory('controllers')}
                   className="hover:text-[#1a73e8] dark:hover:text-[#60a5fa] transition-colors cursor-pointer text-left"
                 >

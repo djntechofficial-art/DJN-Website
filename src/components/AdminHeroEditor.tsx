@@ -29,7 +29,6 @@ type PickerCategoryTab = 'all' | Category;
 const PICKER_CATEGORY_TABS: { id: PickerCategoryTab; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'consoles', label: 'Consoles' },
-  { id: 'playstation_handheld', label: 'PS Handheld' },
   { id: 'controllers', label: 'Controllers' },
   { id: 'preowned_games', label: 'Games' },
   { id: 'gamesloaded', label: 'Games Loaded' },
@@ -84,7 +83,6 @@ export const AdminHeroEditor: React.FC<AdminHeroEditorProps> = ({
     const counts: Record<PickerCategoryTab, number> = {
       all: selectableCatalog.length,
       consoles: 0,
-      playstation_handheld: 0,
       controllers: 0,
       preowned_games: 0,
       gamesloaded: 0,

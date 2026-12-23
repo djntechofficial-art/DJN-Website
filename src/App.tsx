@@ -106,7 +106,7 @@ export function resolveRouteFromUrl(availableProducts: Product[]): ResolvedRoute
       'admin', 'cart', 'wishlist', 'orders', 'my-orders', 'sell', 'sell-consoles',
       'repair', 'repair-console', 'specials', 'deals', 'terms', 'privacy',
       'shipping', 'refund', 'contact', 'about', 'grievance', 'consoles',
-      'controllers', 'playstation_handheld', 'playstation-handheld', 'handheld', 'psp', 'ps-vita', 'ps-portal', 'games', 'preowned_games', 'preowned-games', 'accessories', 'gamesloaded', 'games-loaded',
+      'controllers', 'games', 'preowned_games', 'preowned-games', 'accessories', 'gamesloaded', 'games-loaded',
       'shop', 'all', 'store', 'catalog', 'nintendo-games', 'switch-games',
       'ps5-games', 'ps4-games', 'xbox-games', 'console-games', 'nintendo', 'switch'
     ];
@@ -159,17 +159,6 @@ export function resolveRouteFromUrl(availableProducts: Product[]): ResolvedRoute
   }
   if (catSlug === 'xbox-games' || rawHash === '#xbox-games') {
     return { page: 'preowned_games', category: 'preowned_games', platform: 'Xbox', product: null, policy: null };
-  }
-  if (
-    catSlug === 'playstation_handheld' ||
-    catSlug === 'playstation-handheld' ||
-    catSlug === 'handheld' ||
-    catSlug === 'psp' ||
-    catSlug === 'ps-vita' ||
-    catSlug === 'ps-portal' ||
-    rawHash === '#playstation-handheld'
-  ) {
-    return { page: 'playstation_handheld', category: 'playstation_handheld', platform: 'all', product: null, policy: null };
   }
   if (
     catSlug === 'gamesloaded' ||
@@ -785,8 +774,6 @@ export default function App() {
       ? `${plat} Games`
       : cat === 'preowned_games'
       ? 'Console Games'
-      : cat === 'playstation_handheld'
-      ? 'PlayStation Handheld'
       : cat === 'gamesloaded'
       ? 'Games Loaded'
       : cat.replace('_', ' ').toUpperCase();
@@ -1060,11 +1047,10 @@ export default function App() {
 
   // Section collections for Home page: Distinct, non-overlapping, and thematic catalogs
   const featuredProducts = useMemo(() => {
-    // 1. Hardware first (consoles, PlayStation handhelds & controllers)
+    // 1. Hardware first (consoles, controllers & games loaded)
     const hardware = visibleProducts.filter(
       (p) =>
         p.category === 'consoles' ||
-        p.category === 'playstation_handheld' ||
         p.category === 'controllers' ||
         p.category === 'gamesloaded'
     );

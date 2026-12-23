@@ -18,4 +18,4 @@ END $$;
 
 ALTER TABLE public.products
   ADD CONSTRAINT products_category_check
-  CHECK (category IN ('consoles', 'playstation_handheld', 'controllers', 'preowned_games', 'accessories', 'gamesloaded'));
+  CHECK (category IN ('consoles', 'controllers', 'preowned_games', 'accessories', 'gamesloaded'));
